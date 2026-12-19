@@ -1,10 +1,10 @@
-// The site's content, copied from v1 (../index.html): the groups, the About
-// text, the research organisations and every theorist's definitions.
-// Fields as in v1: a theorist's further definitions are in `also`; `quote`
+// The site's content: the groups, the About text, the research
+// organisations and every theorist's definitions. Edit them here.
+// Fields: a theorist's further definitions are in `also`; `quote`
 // marks a definition quoted in its theorist's own words; `source.short` is the
 // short title shown beside its numeral; `numeralsOnly` shows numerals alone.
-// (v1's display settings, such as width, box and the cycling times, are not
-// used here.)
+// (width, box and the cycling times were display settings of the earlier
+// design, kept at /v1/; this design does not use them.)
 
 var GROUPS = {
   'The Holists': {

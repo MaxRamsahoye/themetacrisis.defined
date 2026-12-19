@@ -1,0 +1,1947 @@
+<!DOCTYPE html>
+<!-- The article is hidden while the class "no-article" is here: its button,
+     the links to it and its address. Remove the class to bring it back. -->
+<html lang="en-GB" class="no-article">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The Metacrisis Defined</title>
+<meta name="description" content="Definitions of the metacrisis from the theorists who have employed the concept, read side by side. A project by Max Ramsahoye.">
+<!-- Preview card for links shared on social media and in messaging apps -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="themetacrisisdefined">
+<meta property="og:title" content="The Metacrisis">
+<meta property="og:description" content="Definitions of the metacrisis from the theorists who have employed the concept, read side by side. A project by Max Ramsahoye.">
+<meta property="og:url" content="https://maxramsahoye.github.io/themetacrisisdefined/">
+<meta property="og:image" content="https://maxramsahoye.github.io/themetacrisisdefined/preview-card.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="themetacrisisdefined: The Metacrisis. Definitions from the theorists who have employed the concept.">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The Metacrisis">
+<meta name="twitter:description" content="Definitions of the metacrisis from the theorists who have employed the concept, read side by side. A project by Max Ramsahoye.">
+<meta name="twitter:image" content="https://maxramsahoye.github.io/themetacrisisdefined/preview-card.png?v=2">
+<meta name="theme-color" content="#151515">
+<link rel="canonical" href="https://maxramsahoye.github.io/themetacrisisdefined/">
+<link id="favicon-png" rel="icon" type="image/png" sizes="32x32" href="../favicon-light.png">
+<link id="favicon-svg" rel="icon" type="image/svg+xml" href="../favicon-light.svg">
+<script>
+/* Five themes: the Civilisational Map's palettes (charcoal, white, sepia,
+   blue) and pure black. With no saved choice, the device's light/dark setting
+   picks white or charcoal, and the page follows it if it changes.
+   The favicon M is black on the light pair, white on the dark pair. */
+var THEMES = ['dark', 'light', 'sepia', 'midnight', 'black'];
+var systemDark = window.matchMedia && matchMedia('(prefers-color-scheme: dark)');
+function systemTheme(){ return systemDark && !systemDark.matches ? 'light' : 'dark'; }
+function setFavicon(theme){
+  var tone = theme === 'dark' || theme === 'midnight' || theme === 'black' ? 'dark' : 'light';
+  document.getElementById('favicon-png').href = '../favicon-' + tone + '.png';
+  document.getElementById('favicon-svg').href = '../favicon-' + tone + '.svg';
+}
+(function(){
+  var saved;
+  try {
+    saved = localStorage.getItem('site-theme');
+    if (!saved) {
+      // Earlier two-theme setting: its light was sepia, its dark midnight.
+      var old = localStorage.getItem('theme');
+      saved = old === 'dark' ? 'midnight' : old === 'light' ? 'sepia' : null;
+    }
+  } catch (e) {}
+  var theme = THEMES.indexOf(saved) >= 0 ? saved : systemTheme();
+  document.documentElement.setAttribute('data-theme', theme);
+  setFavicon(theme);
+})();
+</script>
+<style>
+@font-face {
+  font-family: "ET Bembo";
+  src: url("../fonts/et-book/et-book-roman-old-style-figures.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "ET Bembo";
+  src: url("../fonts/et-book/et-book-display-italic-old-style-figures.woff") format("woff");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "ET Bembo";
+  src: url("../fonts/et-book/et-book-semi-bold-old-style-figures.woff") format("woff");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "ET Bembo";
+  src: url("../fonts/et-book/et-book-bold-line-figures.woff") format("woff");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --bg: #F3EAD7;
+  --ink: #3A2E21;
+  --ink-soft: #6E5D48;
+  --rule: #D9CBAE;
+  --serif: "ET Bembo", "Bembo", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  /* The Civilisational Map's arrow cursors: outline by default, filled
+     over anything clickable. */
+  --cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'><g stroke-linejoin='miter' stroke-linecap='square'><polygon points='2.0,2.0 6.84,16.99 9.01,9.01 16.99,6.84' fill='%23f3ead7' stroke='%23f3ead7' stroke-width='3.4'/><polygon points='2.0,2.0 6.84,16.99 9.01,9.01 16.99,6.84' fill='none' stroke='%233a2e21' stroke-width='1.4'/><line x1='2.0' y1='2.0' x2='9.01' y2='9.01' stroke='%233a2e21' stroke-width='1.4'/></g></svg>") 2 2, auto;
+  --cursor-link: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'><g stroke-linejoin='miter' stroke-linecap='square'><polygon points='2.0,2.0 6.84,16.99 9.01,9.01 16.99,6.84' fill='%23f3ead7' stroke='%23f3ead7' stroke-width='3.4'/><polygon points='2.0,2.0 6.84,16.99 9.01,9.01 16.99,6.84' fill='%233a2e21' stroke='%233a2e21' stroke-width='1.4'/><line x1='2.0' y1='2.0' x2='9.01' y2='9.01' stroke='%23f3ead7' stroke-width='1.4'/></g></svg>") 2 2, pointer;
+  color-scheme: light;
+}
+:root[data-theme="midnight"] {
+  --bg: #0F1A2E;
+  --ink: #E6DFCF;
+  --ink-soft: #A9A391;
+  --rule: #26334D;
+  --cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'><g stroke-linejoin='miter' stroke-linecap='square'><polygon points='2.0,2.0 6.84,16.99 9.01,9.01 16.99,6.84' fill='%230f1a2e' stroke='%230f1a2e' stroke-width='3.4'/><polygon points='2.0,2.0 6.84,16.99 9.01,9.01 16.99,6.84' fill='none' stroke='%23e6dfcf' stroke-width='1.4'/><line x1='2.0' y1='2.0' x2='9.01' y2='9.01' stroke='%23e6dfcf' stroke-width='1.4'/></g></svg>") 2 2, auto;
+  --cursor-link: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'><g stroke-linejoin='miter' stroke-linecap='square'><polygon points='2.0,2.0 6.84,16.99 9.01,9.01 16.99,6.84' fill='%230f1a2e' stroke='%230f1a2e' stroke-width='3.4'/><polygon points='2.0,2.0 6.84,16.99 9.01,9.01 16.99,6.84' fill='%23e6dfcf' stroke='%23e6dfcf' stroke-width='1.4'/><line x1='2.0' y1='2.0' x2='9.01' y2='9.01' stroke='%230f1a2e' stroke-width='1.4'/></g></svg>") 2 2, pointer;
+  color-scheme: dark;
+}
+:root[data-theme="light"] {
+  --bg: #FFFFF8;
+  --ink: #111111;
+  --ink-soft: #6B6B64;
+  --rule: #DCDAD0;
+  --cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'><g stroke-linejoin='miter' stroke-linecap='square'><polygon points='2.0,2.0 6.84,16.99 9.01,9.01 16.99,6.84' fill='%23fffff8' stroke='%23fffff8' stroke-width='3.4'/><polygon points='2.0,2.0 6.84,16.99 9.01,9.01 16.99,6.84' fill='none' stroke='%23111111' stroke-width='1.4'/><line x1='2.0' y1='2.0' x2='9.01' y2='9.01' stroke='%23111111' stroke-width='1.4'/></g></svg>") 2 2, auto;
+  --cursor-link: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'><g stroke-linejoin='miter' stroke-linecap='square'><polygon points='2.0,2.0 6.84,16.99 9.01,9.01 16.99,6.84' fill='%23fffff8' stroke='%23fffff8' stroke-width='3.4'/><polygon points='2.0,2.0 6.84,16.99 9.01,9.01 16.99,6.84' fill='%23111111' stroke='%23111111' stroke-width='1.4'/><line x1='2.0' y1='2.0' x2='9.01' y2='9.01' stroke='%23fffff8' stroke-width='1.4'/></g></svg>") 2 2, pointer;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #151515;
+  --ink: #E8E6DE;
+  --ink-soft: #8F8D85;
+  --rule: #333330;
+  --cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'><g stroke-linejoin='miter' stroke-linecap='square'><polygon points='2.0,2.0 6.84,16.99 9.01,9.01 16.99,6.84' fill='%23151515' stroke='%23151515' stroke-width='3.4'/><polygon points='2.0,2.0 6.84,16.99 9.01,9.01 16.99,6.84' fill='none' stroke='%23e8e6de' stroke-width='1.4'/><line x1='2.0' y1='2.0' x2='9.01' y2='9.01' stroke='%23e8e6de' stroke-width='1.4'/></g></svg>") 2 2, auto;
+  --cursor-link: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'><g stroke-linejoin='miter' stroke-linecap='square'><polygon points='2.0,2.0 6.84,16.99 9.01,9.01 16.99,6.84' fill='%23151515' stroke='%23151515' stroke-width='3.4'/><polygon points='2.0,2.0 6.84,16.99 9.01,9.01 16.99,6.84' fill='%23e8e6de' stroke='%23e8e6de' stroke-width='1.4'/><line x1='2.0' y1='2.0' x2='9.01' y2='9.01' stroke='%23151515' stroke-width='1.4'/></g></svg>") 2 2, pointer;
+  color-scheme: dark;
+}
+:root[data-theme="black"] {
+  --bg: #000000;
+  --ink: #E8E6DE;
+  --ink-soft: #8A8881;
+  --rule: #2A2A28;
+  --cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'><g stroke-linejoin='miter' stroke-linecap='square'><polygon points='2.0,2.0 6.84,16.99 9.01,9.01 16.99,6.84' fill='%23000000' stroke='%23000000' stroke-width='3.4'/><polygon points='2.0,2.0 6.84,16.99 9.01,9.01 16.99,6.84' fill='none' stroke='%23e8e6de' stroke-width='1.4'/><line x1='2.0' y1='2.0' x2='9.01' y2='9.01' stroke='%23e8e6de' stroke-width='1.4'/></g></svg>") 2 2, auto;
+  --cursor-link: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'><g stroke-linejoin='miter' stroke-linecap='square'><polygon points='2.0,2.0 6.84,16.99 9.01,9.01 16.99,6.84' fill='%23000000' stroke='%23000000' stroke-width='3.4'/><polygon points='2.0,2.0 6.84,16.99 9.01,9.01 16.99,6.84' fill='%23e8e6de' stroke='%23e8e6de' stroke-width='1.4'/><line x1='2.0' y1='2.0' x2='9.01' y2='9.01' stroke='%23000000' stroke-width='1.4'/></g></svg>") 2 2, pointer;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html, body { cursor: var(--cursor); }
+a, button, [role="button"], summary, label, select, [data-sound],
+a *, button *, [role="button"] *, summary *, label *, [data-sound] * { cursor: var(--cursor-link); }
+html, body { margin: 0; height: 100%; }
+/* Keep phones from enlarging small text on their own (font boosting). */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  transition: background-color .4s ease, color .4s ease;
+}
+
+.theme-toggle, .info-toggle, .article-toggle {
+  position: fixed;
+  top: 1.25rem;
+  right: 1.25rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  display: grid;
+  place-items: center;
+  z-index: 10;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink-soft);
+  cursor: var(--cursor-link);
+  transition: color .2s ease;
+}
+.theme-toggle:hover, .info-toggle:hover, .info-toggle[aria-pressed="true"], .article-toggle:hover, .article-toggle[aria-pressed="true"] { color: var(--ink); }
+.theme-toggle:focus-visible, .info-toggle:focus-visible, .article-toggle:focus-visible { outline: 2px solid var(--ink-soft); outline-offset: 3px; }
+/* The info button sits one button's width to the left of the theme toggle. */
+.info-toggle { right: 3.75rem; }
+/* The article button sits to the left of the info button. */
+.article-toggle { right: 6.25rem; }
+/* The Civilisational Map's icons: hairline strokes that stay 1.4px at any size. */
+.theme-toggle svg, .info-toggle svg, .article-toggle svg {
+  display: none;
+  width: 1.15rem;
+  height: 1.15rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4px;
+  stroke-linejoin: miter;
+  overflow: visible;
+}
+.info-toggle svg, .article-toggle svg { display: block; }
+.theme-toggle svg *, .info-toggle svg *, .article-toggle svg * { vector-effect: non-scaling-stroke; }
+.theme-toggle .fill, .info-toggle .fill, .article-toggle .fill { fill: currentColor; stroke: none; }
+:root[data-theme="light"] .theme-toggle .i-light,
+:root[data-theme="dark"] .theme-toggle .i-dark,
+:root[data-theme="sepia"] .theme-toggle .i-sepia,
+:root[data-theme="midnight"] .theme-toggle .i-midnight,
+:root[data-theme="black"] .theme-toggle .i-black { display: block; }
+
+/* Masthead: wordmark (its line level with the theme toggle) and the credit
+   beneath it, top-left; scrolls with the page. */
+.masthead {
+  position: absolute;
+  top: 1.25rem;
+  left: 1.5rem;
+  z-index: 1;
+}
+.wordmark {
+  display: block;
+  color: var(--ink);
+  /* Shrinks on narrow phones so it stays clear of the three icons. */
+  font-size: clamp(.95rem, calc((100vw - 11.25rem) / 8.5), 2rem);
+  font-weight: 700;
+  line-height: 2.5rem;
+  letter-spacing: .01em;
+  text-decoration: none;
+}
+.wordmark:focus-visible { outline: none; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .25em; }
+
+.layout {
+  min-height: 100%;
+  display: grid;
+  --measure: 50rem;
+  grid-template-columns: minmax(max-content, 1fr) minmax(0, var(--measure)) minmax(max-content, 1fr);
+  align-items: center;
+  padding: 6rem 1.5rem;
+  position: relative;
+}
+
+/* The epigraph: italic, centred at the top of the page, level with the
+   wordmark. Where the window is too narrow to centre it clear of the
+   wordmark, it is centred in the space between the wordmark and the icons;
+   on phones it sits beneath the credit. */
+.epigraph {
+  position: absolute;
+  z-index: 1;
+  top: 1.25rem;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  padding-top: .26rem;
+  font-size: 1.4rem;
+  font-style: italic;
+  line-height: 2.5rem;
+  white-space: nowrap;
+  text-align: center;
+  color: var(--ink);
+}
+/* Italic leans into the opening mark: give it more room. */
+.epigraph .qm-open { margin-right: .22em; }
+@media (min-width: 901px) and (max-width: 1219px) {
+  .epigraph { left: 20.5rem; right: 9.5rem; transform: none; white-space: normal; text-wrap: balance; font-size: 1.15rem; line-height: 1.4; padding-top: .8rem; }
+}
+@media (max-width: 900px) {
+  .epigraph { top: 6.6rem; left: 1.25rem; right: 1.25rem; transform: none; white-space: normal; text-wrap: balance; font-size: 1.3rem; line-height: 1.4; padding-top: 0; }
+}
+.credit {
+  margin: .4rem 0 0;
+  font-size: 1.15rem;
+  line-height: 1.4;
+  color: var(--ink);
+}
+.credit a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--rule);
+  text-decoration-thickness: 1px;
+  text-underline-offset: .2em;
+  transition: color .2s ease, text-decoration-color .2s ease;
+}
+.credit a:hover { color: var(--ink); text-decoration-color: var(--ink-soft); }
+.credit a:focus-visible { outline: none; color: var(--ink); text-decoration-color: currentColor; }
+
+/* Dominoes: the book-stack bars from maxramsahoye.github.io/max's loading
+   screen. The script lays them out in 10 x 50px units. */
+.dominoes { height: 50px; pointer-events: none; }
+.domino {
+  position: absolute;
+  bottom: 0;
+  width: 10px;
+  height: 50px;
+  border-radius: 2px;
+  background: var(--ink);
+  transform-origin: 100% 100%;
+  transition: background-color .4s ease;
+}
+.dominoes.is-rising .domino { transition: transform .5s cubic-bezier(.3, 0, .2, 1), background-color .4s ease; }
+
+/* Loading screen: the books fall once, left to right, then the screen fades
+   away. Here they are drawn larger. */
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: var(--bg);
+  transition: opacity .6s ease, visibility 0s linear .6s;
+}
+.loader.is-done { opacity: 0; visibility: hidden; }
+.loader-dominoes {
+  --scale: 1.6;
+  position: relative;
+  width: min(440px, calc((100vw - 2rem) / var(--scale)));
+  transform: scale(var(--scale));
+}
+
+/* Page row (desktop only): across the middle third of the bottom, cycling. */
+.page-dominoes {
+  position: absolute;
+  right: calc(100% / 3);
+  bottom: 1.5rem;
+  left: calc(100% / 3);
+}
+@media (max-width: 900px) {
+  .page-dominoes { display: none; }
+  .loader-dominoes { --scale: 1.3; }
+}
+main {
+  grid-column: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* Thinkers menu: names, each joined by a short rule to one vertical line. */
+/* A full-screen-height sticky column (the negative margins reach through
+   the layout's 6rem padding) with the list centred inside it, so the menu
+   stays put while the page scrolls and when a longer or shorter definition
+   loads. A list taller than the screen scrolls within the column. */
+.thinkers {
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: start;
+  align-self: start;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  margin-block: -6rem;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  /* Top room keeps a long list clear of the masthead. */
+  padding: 6.5rem 2.5rem 1.5rem 1rem;
+}
+.thinker-sections {
+  list-style: none;
+  margin: auto 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+/* Each section has its own stretch of the vertical rule, so the rule breaks
+   between sections. */
+.thinker-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding-bottom: 1.25rem;
+  border-right: 1px solid var(--rule);
+}
+.thinker-names {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.thinker {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: .75rem;
+  width: 100%;
+  padding: .2rem 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 1.15rem;
+  line-height: 1.3;
+  text-align: right;
+  white-space: nowrap;
+  cursor: var(--cursor-link);
+  transition: color .25s ease;
+}
+/* The tick always occupies 2.5rem and grows inside it, so names never reflow. */
+.thinker::after {
+  content: "";
+  flex: none;
+  width: 2.5rem;
+  height: 1px;
+  background: var(--rule);
+  transform: scaleX(.5);
+  transform-origin: right center;
+  transition: transform .25s ease, background-color .25s ease;
+}
+.thinker:hover { color: var(--ink); }
+.thinker:hover::after { transform: scaleX(.7); background: var(--ink-soft); }
+.thinker[aria-pressed="true"] { color: var(--ink); }
+/* The hidden bold copy reserves each name's bold width, so selecting a name
+   never widens the menu or nudges the page. */
+.thinker-name { display: inline-grid; }
+.thinker-name::after {
+  content: attr(data-name);
+  font-weight: 700;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+}
+.thinker[aria-pressed="true"] .thinker-name {
+  font-weight: 700;
+}
+.thinker[aria-pressed="true"] .thinker-text {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .3em;
+}
+.thinker[aria-pressed="true"]::after { transform: scaleX(1); background: var(--ink); }
+.thinker:focus-visible { outline: none; }
+.thinker:focus-visible .thinker-text {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .3em;
+}
+/* Section label: italic, at the head of its section, with a full-length
+   rule that meets the vertical line exactly as the names' ticks do. It opens
+   the group's own entry; selected, it thickens with a fine outline (ET Bembo
+   has no bold italic) and is underlined like a name. */
+.thinker.thinker-group {
+  padding: 0;
+  font-style: italic;
+  font-synthesis: none;
+}
+.thinker-group::after,
+.thinker-group:hover::after,
+.thinker-group[aria-pressed="true"]::after { transform: none; background: var(--ink); }
+.thinker-group .thinker-name::after { font-weight: 400; }
+.thinker-group[aria-pressed="true"] .thinker-name {
+  font-weight: 400;
+  -webkit-text-stroke: .028em currentColor;
+}
+
+.supertitle {
+  min-height: 1.5em;
+  margin: 0 0 1.5rem;
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.supertitle, .definition, .source, .orgs { transition: opacity .2s ease; }
+.is-swapping .supertitle, .is-swapping .definition, .is-swapping .source, .is-swapping .orgs { opacity: 0; }
+/* A theorist's definitions cycle with a slower fade-out and fade-in. */
+.is-slow .supertitle, .is-slow .definition, .is-slow .source { transition-duration: .6s; }
+.is-cycling .supertitle, .is-cycling .definition, .is-cycling .source { opacity: 0; }
+
+/* Numerals menu, right: one numeral per definition when a theorist has more
+   than one. It mirrors the names menu: the vertical rule on its left, a tick
+   from it to each numeral. It keeps its width when empty, so the definition
+   stays put. */
+.versions {
+  grid-column: 3;
+  grid-row: 1;
+  justify-self: end;
+  align-self: start;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  margin-block: -6rem;
+  display: flex;
+  flex-direction: column;
+  padding: 6.5rem 1rem 1.5rem 2.5rem;
+  transition: opacity .2s ease;
+}
+.versions.is-empty { visibility: hidden; }
+.is-swapping ~ .versions { opacity: 0; }
+.version-list {
+  margin: auto 0;
+  padding-bottom: 1.25rem;
+  border-left: 1px solid var(--rule);
+}
+.version-list > li { min-width: 3rem; }
+/* Each item: the numeral, then the source's title, which wraps. */
+.thinker.version { white-space: normal; align-items: flex-start; }
+.thinker.version::after { margin-top: .65em; }
+/* Narrower desktop windows: numerals only, so the definition keeps its
+   width; the title shows on hover. */
+@media (min-width: 901px) and (max-width: 1399px) {
+  .version-title { display: none; }
+  .version-label { grid-template-columns: auto; }
+}
+.version-label {
+  display: grid;
+  grid-template-columns: 1.6rem auto;
+  column-gap: .35rem;
+  max-width: 13.5rem;
+}
+.version[aria-pressed="true"] .version-num { font-weight: 700; }
+.version[aria-pressed="true"] .version-title {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .3em;
+}
+.version:focus-visible .version-title { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .3em; }
+@media (min-width: 901px) {
+  .thinker.version { flex-direction: row-reverse; justify-content: flex-end; text-align: left; }
+  .thinker.version::after { transform-origin: left center; }
+}
+
+/* About entry: the research organisations represented, in a row. Picking one
+   rings its theorists in the menu with a rounded rectangle; picking it again
+   clears them. The same ring marks the organisation that is picked. */
+/* Rules divide the About entry: description, organisations, counters. */
+.orgs {
+  width: 100%;
+  margin: 1.75rem 0 0;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--rule);
+  transition: opacity .2s ease, border-color .4s ease;
+}
+.orgs[hidden] { display: none; }
+.orgs-label {
+  margin: 0 0 1rem;
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  font-style: italic;
+}
+.orgs-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .75rem 1.75rem;
+}
+/* Counters beneath the organisations: theorists and definitions, counted
+   from the data, rising from zero when the About entry opens. */
+.stats {
+  display: flex;
+  justify-content: center;
+  gap: 4rem;
+  margin: 1.75rem 0 0;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--rule);
+}
+.stat {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .4rem;
+}
+.stat-num {
+  font-size: clamp(2.75rem, 5.5vw, 3.75rem);
+  line-height: 1;
+}
+.stat-label {
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  font-style: italic;
+}
+.org {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: clamp(1.05rem, 2.1vw, 1.3rem);
+  line-height: 1.3;
+  white-space: nowrap;
+  cursor: var(--cursor-link);
+}
+.org, .thinker-name {
+  --ring-fill: transparent;
+  border-radius: .4em;
+  outline: 1px solid transparent;
+  outline-offset: .3em;
+  /* The fill runs out to the ring: the shadow extends the background by the
+     same distance as the outline's offset. */
+  background: var(--ring-fill);
+  box-shadow: 0 0 0 .3em var(--ring-fill);
+  transition: outline-color .25s ease, background-color .25s ease, box-shadow .25s ease;
+}
+.org.is-ringed, .thinker.is-org .thinker-name {
+  --ring-fill: color-mix(in srgb, var(--ink) 14%, transparent);
+  outline-color: var(--ink);
+}
+.org:focus-visible { outline-color: var(--ink-soft); }
+/* The source shrinks with the definition (about two-thirds its size), so on
+   phones it stays clearly smaller than the definition. */
+.source {
+  margin: 1.5rem 0 0;
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  line-height: 1.5;
+  text-wrap: balance;
+  color: var(--ink);
+}
+.source:empty { display: none; }
+/* A link on from the source, on its own line beneath it. */
+.source-more { display: block; margin-top: .5rem; }
+.source a, .supertitle a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--rule);
+  text-decoration-thickness: 1px;
+  text-underline-offset: .2em;
+  transition: color .2s ease, text-decoration-color .2s ease;
+}
+.supertitle a { text-underline-offset: .25em; }
+.source a:hover, .supertitle a:hover { color: var(--ink); text-decoration-color: var(--ink-soft); }
+.source a:focus-visible, .supertitle a:focus-visible { outline: none; color: var(--ink); text-decoration-color: currentColor; }
+.qm {
+  font-size: 1.45em;
+  line-height: 0;
+  vertical-align: -.16em;
+  color: var(--ink);
+}
+.qm-open { margin-right: .12em; }
+.qm-close { margin-left: .1em; }
+
+h1 {
+  margin: 0;
+  font-weight: 400;
+  font-size: clamp(3rem, 9vw, 5.25rem);
+  line-height: 1.05;
+  letter-spacing: .01em;
+}
+.definition {
+  max-width: 44rem;
+  margin: 2rem 0 0;
+  font-size: clamp(1.25rem, 2.65vw, 1.6rem);
+  line-height: 1.42;
+  text-wrap: pretty;
+}
+/* ET Bembo's bold is light beside its roman, so bold passages are thickened
+   with a fine outline to stand clearly apart. It has no bold italic, and the
+   browser's faux bold blurs on phones, so italics inside bold passages take a
+   heavier outline instead. */
+.definition strong { -webkit-text-stroke: .02em currentColor; }
+.definition strong i {
+  font-synthesis: none;
+  -webkit-text-stroke: .045em currentColor;
+}
+.definition a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--rule);
+  text-decoration-thickness: 1px;
+  text-underline-offset: .18em;
+  transition: text-decoration-color .2s ease;
+}
+.definition a:hover { text-decoration-color: var(--ink-soft); }
+.definition a:focus-visible { outline: none; text-decoration-color: currentColor; }
+/* Quoted definitions run longer, so they get a wider measure. */
+.is-quote .definition { max-width: var(--measure); }
+.nowrap { white-space: nowrap; }
+@media (max-width: 1000px) {
+  .definition { text-wrap: balance; }
+}
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+    row-gap: 2.75rem;
+    padding: 13.5rem 1.25rem 3rem;
+  }
+  .masthead { left: 1.25rem; }
+  /* On phones the definition comes first and the menu strip follows it. */
+  main { grid-column: 1; grid-row: 1; }
+  /* The menu as rows: each section's label heads its own row, and its names
+     follow in centred rows that wrap onto new lines instead of scrolling
+     sideways. Each name carries its own stretch of baseline, so every row
+     has a continuous rule beneath it. */
+  .thinkers {
+    grid-column: 1;
+    grid-row: 2;
+    justify-self: stretch;
+    align-self: auto;
+    position: static;
+    height: auto;
+    margin-block: 4.5rem 0;
+    display: block;
+    padding: 0;
+    overflow: visible;
+  }
+  .thinker-sections { flex-direction: column; gap: 1.75rem; }
+  .thinker-section { gap: .6rem; padding-bottom: 0; border-right: 0; align-items: center; }
+  .thinker-names {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem 0;
+  }
+  .thinker-names > li { padding: 0 .85rem; border-bottom: 1px solid var(--rule); }
+  .thinker {
+    flex-direction: column;
+    gap: .35rem;
+    white-space: nowrap;
+    text-align: center;
+  }
+  .thinker::after { width: 1px; height: 1rem; transform: scaleY(.5); transform-origin: center bottom; }
+  .thinker:hover::after { transform: scaleY(.7); }
+  .thinker[aria-pressed="true"]::after { transform: scaleY(1); }
+  .thinker.thinker-group { align-items: center; font-size: 1.05rem; }
+  .thinker-group::after { display: none; }
+  .versions {
+    grid-column: 1;
+    grid-row: 2;
+    justify-self: stretch;
+    position: static;
+    height: auto;
+    margin-block: -.5rem 0;
+    padding: 0;
+  }
+  .versions.is-empty { display: none; }
+  .version-list { padding-bottom: 0; border-left: 0; flex-direction: column; align-items: center; }
+  .version-list > li { min-width: 0; }
+  .thinker.version { align-items: center; }
+  .thinker.version::after { margin-top: 0; }
+  .version-label { max-width: 18rem; text-align: left; }
+  .thinkers { grid-row: 3; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body, .theme-toggle, .info-toggle, .article-toggle, .essay, .thinker, .thinker::after, .supertitle, .definition, .source, .source a { transition: none; }
+}
+/* Short desktop screens: tighter menu spacing so the whole list fits. */
+@media (min-width: 901px) and (max-height: 880px) {
+  .thinkers { padding-top: 6.5rem; padding-bottom: .75rem; }
+  .thinker-sections { gap: 1rem; }
+  .thinker-section { gap: .6rem; padding-bottom: .75rem; }
+  .thinker-names { gap: .5rem; }
+}
+/* The article: a long read in the middle column, set left like a page of
+   prose, with the name and title above the definitions put away. */
+.is-article .supertitle, .is-article h1, .is-article .definition, .is-article .source { display: none; }
+.essay {
+  width: 100%;
+  max-width: 50rem;
+  text-align: left;
+  font-size: clamp(1.15rem, 1.6vw, 1.3rem);
+  line-height: 1.55;
+  /* Room after the last paragraph before the page ends. */
+  padding-bottom: 6rem;
+  transition: opacity .2s ease;
+}
+.essay[hidden] { display: none; }
+/* The closing diagram: drawn in the theme's ink, hairline rules. On narrow
+   screens it keeps a legible size and scrolls sideways within its frame. */
+.essay-figure { margin: 4rem 0 0; padding: 4rem 0 0; border-top: 1px solid var(--rule); }
+.essay .figure-title { margin: 0; font-weight: 600; font-size: 1.45em; line-height: 1.3; text-align: center; text-wrap: balance; }
+.essay .figure-subtitle { margin: .4rem 0 2rem; font-size: 1.2em; font-style: italic; color: var(--ink-soft); text-align: center; }
+.figure-scroll { overflow-x: auto; }
+.diagram { display: block; width: 100%; max-width: 48rem; margin: 0 auto; min-width: 31rem; height: auto; overflow: visible; }
+.diagram line, .diagram path { fill: none; stroke: currentColor; stroke-width: 1px; vector-effect: non-scaling-stroke; }
+.diagram .d-dots { stroke: var(--ink-soft); stroke-dasharray: 2 4; stroke-linecap: butt; }
+.diagram .d-head { stroke: var(--ink-soft); stroke-linejoin: miter; }
+.diagram text { fill: currentColor; stroke: none; }
+.diagram .d-label { font-size: 17px; }
+.diagram .d-date { font-size: 13px; fill: var(--ink-soft); font-variant-numeric: lining-nums; }
+.diagram .d-stage { font-size: 18px; font-style: italic; }
+.diagram .d-note { font-size: 15px; fill: var(--ink-soft); }
+.diagram .d-axis { font-size: 15px; font-style: italic; fill: var(--ink-soft); }
+.essay-figure figcaption { margin-top: 1.75rem; font-size: 1em; line-height: 1.5; color: var(--ink-soft); text-align: center; text-wrap: balance; }
+/* Models of the Metacrisis: the views as a list, each with its sub-views
+   indented beneath it on a fine rule. */
+.essay-models, .essay-models ul { list-style: none; margin: 0; padding: 0; }
+.essay-models > li { margin: 0 0 1.75rem; }
+.essay-models ul { margin: .75rem 0 0; padding-left: 1.25rem; border-left: 1px solid var(--rule); }
+.essay-models ul p { margin: 0; }
+.essay-models .model-name { font-weight: 600; }
+.essay-models .model-gloss { font-style: italic; color: var(--ink-soft); }
+/* While the article is open, the names menu fades away on desktop and comes
+   back while the pointer is anywhere left of the article's text (or while
+   the menu has keyboard focus). */
+@media (min-width: 901px) and (hover: hover) {
+  .thinkers { transition: opacity .4s ease; }
+  .layout.is-article .thinkers { opacity: 0; }
+  .layout.is-article.nav-awake .thinkers, .layout.is-article .thinkers:focus-within { opacity: 1; }
+}
+/* On phones the names menu follows the article, which has room of its own. */
+@media (max-width: 900px) { .essay { padding-bottom: 2.5rem; } .essay-head { margin-top: 1.5rem; } }
+.is-swapping .essay { opacity: 0; }
+.essay p { margin: 0 0 1em; text-wrap: pretty; }
+.essay-head { text-align: center; margin: 3.5rem 0 2.25rem; }
+.essay-title {
+  margin: 0;
+  font-weight: 400;
+  font-size: clamp(2.1rem, 4.4vw, 3rem);
+  line-height: 1.12;
+  text-wrap: balance;
+}
+.essay-mark { font-size: .55em; vertical-align: .9em; line-height: 0; margin-left: .05em; }
+.essay-notes .essay-mark { font-size: 1em; vertical-align: 0; margin: 0; }
+.essay-head .essay-subtitle { margin: 1rem 0 0; font-style: italic; font-size: 1.2em; line-height: 1.4; text-wrap: balance; }
+.essay-head .essay-byline { margin: 1rem 0 0; letter-spacing: .14em; text-transform: uppercase; font-size: .8em; font-weight: 600; }
+.essay h3 {
+  margin: 2.5rem 0 1rem;
+  font-weight: 600;
+  font-size: 1.35em;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+.essay-notes, .essay-note, .essay-proponents { font-size: .82em; color: var(--ink-soft); }
+.essay-notes { margin: 1.75rem 0 0; padding-top: 1.25rem; border-top: 1px solid var(--rule); }
+.essay-notes p { margin-bottom: .7em; }
+.essay-views { margin: 1.25rem 0 1.5rem; padding-left: 1.25rem; border-left: 1px solid var(--rule); }
+.essay-views .essay-proponents { margin-top: -.6em; }
+.essay strong { -webkit-text-stroke: .02em currentColor; }
+.essay blockquote {
+  margin: 1.5rem 0;
+  padding-left: 1.25rem;
+  border-left: 1px solid var(--rule);
+  font-size: .94em;
+}
+.essay-cite { font-size: .9em; color: var(--ink-soft); }
+.essay-cite::before { content: '— '; }
+.essay a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--rule);
+  text-decoration-thickness: 1px;
+  text-underline-offset: .18em;
+  transition: text-decoration-color .2s ease;
+}
+.essay a:hover { text-decoration-color: var(--ink-soft); }
+.essay a:focus-visible { outline: none; text-decoration-color: currentColor; }
+
+/* The article hidden (html.no-article): no button, no links to it, and the
+   wordmark and epigraph take back the button's room. */
+.no-article .article-toggle, .no-article .source-more, .no-article .article-mention { display: none; }
+.no-article .wordmark { font-size: clamp(.95rem, calc((100vw - 8.75rem) / 8.5), 2rem); }
+@media (min-width: 901px) and (max-width: 1219px) {
+  .no-article .epigraph { right: 7rem; }
+}
+
+/* Phones: larger description and source for easier reading. */
+@media (max-width: 600px) {
+  .definition { font-size: 1.375rem; }
+  .source { font-size: 1.1rem; }
+}
+</style>
+</head>
+<body>
+<div class="loader" id="loader" aria-hidden="true"><div class="dominoes loader-dominoes" id="loader-dominoes"></div></div>
+<button class="info-toggle" id="info-toggle" type="button" aria-label="About this project" aria-pressed="false" title="About this project">
+  <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40"/><circle class="fill" cx="50" cy="31" r="4.5"/><line x1="50" y1="44" x2="50" y2="72"/></svg>
+</button>
+<button class="article-toggle" id="article-toggle" type="button" aria-label="Article: What is the Metacrisis and What Should it Be?" aria-pressed="false" title="Article">
+  <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M26 10 H61 L76 25 V90 H26 Z"/><path d="M61 10 V25 H76"/><line x1="37" y1="44" x2="65" y2="44"/><line x1="37" y1="56" x2="65" y2="56"/><line x1="37" y1="68" x2="65" y2="68"/><line x1="37" y1="80" x2="54" y2="80"/></svg>
+</button>
+<button class="theme-toggle" id="theme-toggle" type="button" aria-label="Change theme (charcoal, white, sepia, blue, black)" aria-keyshortcuts="T" title="Change theme (T)">
+  <svg class="i-light" viewBox="-3.7 -3.7 107.3 107.3" aria-hidden="true"><circle cx="50" cy="50" r="18"/><line x1="81.0" y1="50.0" x2="94.0" y2="50.0"/><line x1="71.9" y1="71.9" x2="81.1" y2="81.1"/><line x1="50.0" y1="81.0" x2="50.0" y2="94.0"/><line x1="28.1" y1="71.9" x2="18.9" y2="81.1"/><line x1="19.0" y1="50.0" x2="6.0" y2="50.0"/><line x1="28.1" y1="28.1" x2="18.9" y2="18.9"/><line x1="50.0" y1="19.0" x2="50.0" y2="6.0"/><line x1="71.9" y1="28.1" x2="81.1" y2="18.9"/></svg>
+  <svg class="i-dark" viewBox="-5.4 2.6 102.9 102.9" aria-hidden="true"><path class="fill" d="M40.3 18.4 A36 36 0 1 0 81.6 59.7 A30 30 0 0 1 40.3 18.4 Z"/></svg>
+  <svg class="i-sepia" viewBox="-3.7 -3.7 107.3 107.3" aria-hidden="true"><circle class="fill" cx="50" cy="50" r="21.5"/><line x1="81.0" y1="50.0" x2="94.0" y2="50.0"/><line x1="71.9" y1="71.9" x2="81.1" y2="81.1"/><line x1="50.0" y1="81.0" x2="50.0" y2="94.0"/><line x1="28.1" y1="71.9" x2="18.9" y2="81.1"/><line x1="19.0" y1="50.0" x2="6.0" y2="50.0"/><line x1="28.1" y1="28.1" x2="18.9" y2="18.9"/><line x1="50.0" y1="19.0" x2="50.0" y2="6.0"/><line x1="71.9" y1="28.1" x2="81.1" y2="18.9"/></svg>
+  <svg class="i-black" viewBox="-3.7 -3.7 107.3 107.3" aria-hidden="true"><circle cx="50" cy="50" r="40"/><circle class="fill" cx="50" cy="50" r="29"/></svg>
+  <svg class="i-midnight" viewBox="-2.8 4.7 98.6 98.6" aria-hidden="true"><path d="M40.3 18.4 A36 36 0 1 0 81.6 59.7 A30 30 0 0 1 40.3 18.4 Z"/><path class="fill" d="M72 21 L75.2 28.8 L83 32 L75.2 35.2 L72 43 L68.8 35.2 L61 32 L68.8 28.8 Z"/></svg>
+</button>
+
+<header class="masthead">
+  <a class="wordmark" href="./">themetacrisisdefined</a>
+  <p class="credit"><a href="#about" id="about-link">a project</a> by <a href="https://maxramsahoye.github.io/max/" target="_blank" rel="noopener">Max Ramsahoye</a></p>
+</header>
+<p class="epigraph"><span class="qm qm-open" aria-hidden="true">“</span>We live in the interregnum between worlds, between&nbsp;paradigms<span class="qm qm-close" aria-hidden="true">”</span></p>
+
+<div class="layout">
+  <nav class="thinkers" aria-label="Definitions by thinker">
+    <ol id="thinker-list" class="thinker-sections"></ol>
+  </nav>
+  <main id="definition-panel">
+    <p class="supertitle" id="supertitle" aria-live="polite"><a href="https://maxramsahoye.github.io/max/" target="_blank" rel="noopener">Max Ramsahoye</a></p>
+    <h1>The Metacrisis</h1>
+    <p class="definition" id="definition"><a href="https://maxramsahoye.github.io/civilisationtheory/#metacrisis" target="_blank" rel="noopener">The Metacrisis</a> is (a conceptual frame for capturing) civilisation’s total <strong><a href="https://maxramsahoye.github.io/civilisationtheory/#problem-complex" target="_blank" rel="noopener"><i class="nowrap">problem complex</i></a></strong>, the <strong><a href="https://maxramsahoye.github.io/civilisationtheory/#generative-dynamics" target="_blank" rel="noopener"><i class="nowrap">generative dynamics</i></a></strong> that (re)produce it and the <strong><a href="https://maxramsahoye.github.io/civilisationtheory/#attractor-states" target="_blank" rel="noopener"><i class="nowrap">attractor states</i></a></strong> it vectors towards. It marks the terminal phase in the developmental process of the current <strong><a href="https://globalmaximum.substack.com/p/the-life-world-system-on-the-universal" target="_blank" rel="noopener"><span class="nowrap">life-world-system</span></a></strong>, which is now emergently posing an existential risk to humanity. It is a historical period in which the future of civilisation will be determined: exhibiting concurrent tendencies of collapse and catastrophe, dystopia and suffering, protopia and flourishing. The metacrisis results from a <strong><a href="https://maxramsahoye.github.io/civilisationtheory/#scarcity-rivalry-orientation" target="_blank" rel="noopener">fundamental orientation</a></strong> (separate, rivalrous, instrumentalising) operationalised in dominant <strong>institutional structures</strong> (nation-states, market-capitalism, corporations) and enacted in the dominant <strong><a href="https://www.civilizationresearchinstitute.org/research/reality-check/#:~:text=motivated%20by%20power.-,Nature%20of%20Mind%20and%20Moloch,-The%20nature%20of" target="_blank" rel="noopener">second nature of minds</a></strong> (self-preservation, resource-acquisition,&nbsp;power-seeking).</p>
+    <p class="source" id="source"></p>
+    <article class="essay" id="essay" hidden>
+      <header class="essay-head">
+        <h2 class="essay-title">What is the <i>Metacrisis</i> and What Should it Be?<sup class="essay-mark">*</sup></h2>
+        <p class="essay-subtitle">Using conceptual engineering to arrive at a clearer definition of the metacrisis</p>
+        <p class="essay-byline">by <a href="https://maxramsahoye.github.io/max/" target="_blank" rel="noopener">Max Ramsahoye</a></p>
+      </header>
+      <p class="essay-abstract">The ‘metacrisis’ is a nascent frame pointing towards the total landscape of interacting crises, the critical trajectories of technological civilisation and the causal mechanisms from which they emerge. Whilst the concept is now employed by a range of interdisciplinary theorists – across existential risk studies (Kemp, Hagens), social philosophy (Schmachtenberger, Rowson) and cognitive psychology (McGilchrist, Vervaeke) – it remains relatively underdeveloped, lacking a substantial literature, a canonical definition and an integrated meta-theory. This article identifies two prominent views of what the metacrisis is and what is causing it – (1) the Modernist-Idealist view and (2) the Civilisational-Materialist view – as well as conceptual confusions regarding cause and effect with the <i>-meta</i> in metacrisis.</p>
+      <div class="essay-notes">
+        <p><span class="essay-mark">*</span> The title follows the form of David Chalmers’ paper <a href="https://philarchive.org/rec/CHAWIC-3" target="_blank" rel="noopener">‘What is Conceptual Engineering and What Should it Be’</a>, which itself pays tribute to Sally Haslanger’s paper <a href="https://philpapers.org/rec/HASGAR" target="_blank" rel="noopener">‘Gender and Race: What are they? What do we want them to be?’</a>.</p>
+        <p>This is in large part a successor to Jonah Wilberg’s excellent in-depth article <a href="https://thewiderangle.substack.com/p/metacrisis-an-overview" target="_blank" rel="noopener">‘Metacrisis: an Overview’</a>.</p>
+        <p>This question was the premise of a session we ran at the Sensemaking summer school 2025; with most participants defining the Metacrisis as a 20–21st century phenomenon vs my own civilisation-scale view that it extends across macrohistorical time; giving rise to an early stage and late stage or developmental/endgame model of the Metacrisis.</p>
+      </div>
+
+      <h3>When is the Metacrisis and What Caused it?</h3>
+      <p>A major point of contention within the discourse surrounding the metacrisis pertains to where to situate its emergence within world-history and, inextricably bound with this, what its initial generative conditions were. Here there are two main views:</p>
+      <div class="essay-views">
+        <p><strong>(1) The Modernist-Idealist view:</strong> the metacrisis is a product of modernity, set in motion by the period and thought of the Enlightenment.</p>
+        <p class="essay-proponents"><i>Proponents:</i> Pollock, Rowson, McGilchrist, Vervaeke; <i>related:</i> Adorno/Horkheimer</p>
+        <p><strong>(2) The Civilisational-Materialist view:</strong> the metacrisis originates with the neolithic revolution, the transition from nomadic hunter-gatherer societies to settled agricultural civilisations, later exacerbated by the industrial and information revolutions.</p>
+        <p class="essay-proponents"><i>Proponents:</i> Kemp, Hagens, (Peter) Joseph; <i>informed by:</i> Diamond, Graeber, Sapolsky</p>
+      </div>
+      <p>To provide a brief (oversimplified) characterisation, the modernist view is more of a proximate and idealist theory of causation locating the metacrisis in recent history and in the realm of ideas. Whereas the civilisational view is more macrohistorical and materialist, identifying the economic and evolutionary constraints and subsequent developmental process of early proto-state-market complexes as the cause.</p>
+      <p class="essay-note">*There may also be a modernist-materialist view and a civilisational-idealist view.</p>
+
+      <h3>The Modernist-Idealist View</h3>
+      <p>Exemplifying the modernist view is a recent whitepaper <a href="https://metacrisis.info/paper" target="_blank" rel="noopener"><i>‘From Polycrisis to Metacrisis: a Short Introduction’</i></a> by Pollock and Bell (Life Itself, 2025),</p>
+      <blockquote>
+        <p>Throughout the modern age, a cultural paradigm rooted in the embrace of empiricism, reductionism and rationalism has come to dominate a globalised, market-based civilisation…over the four centuries since the European ‘Enlightenment’…Most theorists of the metacrisis identify our root condition with the dying paradigm and / or its manifestations in particular systemic effects and behaviours…Systems of knowledge, ways of life, structures and institutions built on modern principles reproduce our metacrisis…</p>
+        <p>…intermediate [structural] dysfunctions are in turn rooted in deeper cultural-ideological and psychological substrates. The root layer of our crises consists of foundational ideologies (cultural paradigms) interacting with deep human tendencies. For example: Core ideological features of modernity such as anthropocentrism, individualism, mechanistic reductionism, rationalism. Potential human tendencies such as greed, fear and control, amplified by systemic factors…it makes sense to understand shared worldviews as directly foundational to structures and behaviors (including institutions and technologies).</p>
+      </blockquote>
+
+      <h3>The Civilisational-Materialist View</h3>
+      <p>Representing the civilisational view is a recent book <a href="https://www.penguin.co.uk/books/321192/goliaths-curse-by-kemp-luke/9781405974899" target="_blank" rel="noopener"><i>‘Goliath’s Curse: The History &amp; Future of Civilisational Collapse’</i></a> by Luke Kemp (CSER, 2025).</p>
+      <blockquote>
+        <p>The root causes of our endgame [metacrisis] were put down when the darker angels of our nature (status competition, power corrupting, the dark triad, and the authoritarian impulse) met the new environmental conditions of the Holocene (such as lootable resources). Goliaths began to emerge. At the individual level, those who were the strongest status seekers (and often the most adept at violence and manipulation) were selected for. At the group level, communities that were more effective at conquest tended to outcompete their neighbours and grow. It was multi-level selection. These new groups even invented myths to valorize growth and conquest. From the civilizing mission of European colonizers to the jihad of the Islamic caliphate, dominance hierarchies have had ideologies which justify universal expansion.</p>
+        <p>These new Goliaths amplified our darker angels. They fell into competitive ‘Goliath traps’: arms races, races to the bottom, and status races using conspicuous consumption. Yet these weren’t just races; they were rackets. Groups who were competing to extract resources from a given population would regularly trade (as with the Late Bronze Age or today) and band together when necessary. Those races/rackets, whether it be for protection or the extraction of data or fossil fuels, are the main drivers of our endgame today.</p>
+        <p>Goliath fuel and our darker angels are the root causes of our endgame. They spurred the creation of Goliath systems which became stuck in different, interlinked races whether it be for status, security, or a competitive advantage. Today these Goliath traps have branched out into all the contributors to global catastrophic risk: nuclear weapons, AI, killer robots, climate change, the infringement of planetary boundaries, and others. This tree, from the root causes to our unfolding endgame, is still growing. Unfortunately, it’s difficult to see how this thousand-year-old process is going to end well.</p>
+      </blockquote>
+      <p>Each view has a different emphasis. The macrohistorical conception emphasises drivers and causes (continuous across time); the evolutionary, developmental and recurring nature of the metacrisis. The modernity view emphasises amplification and consequences (distinct to the contemporary period); the global, critical and terminal nature of the metacrisis.</p>
+      <p>There is an asymmetry between the two views such that the big history view can incorporate the modernist view, but the modernist view cannot extend back to the civilisational view.</p>
+      <p>A complete meta-theory of the metacrisis integrates these two views into a holistic theory of history and causation. (CosmoErotic Humanism: ‘the metacrisis, understanding existential and catastrophic risks as rooted not only in failures of economics, governments, and technology, but in failed worldviews’).</p>
+
+      <h3>The Deep Anthropocene View</h3>
+      <p>There is a third ‘deep anthropocene’ view that the metacrisis originated in the human capacity for tool-making and iterative improvement that outpaced the natural equilibrium between predator and prey.</p>
+      <blockquote>
+        <p>I wouldn’t describe the agricultural revolution as the beginning of Game A … In a way you could say it was a major step function in the beginning of the anthropocene … But I would take it back to stone tools and fire …</p>
+        <p class="essay-cite">Daniel Schmachtenberger, <a href="https://youtu.be/PKz9TAsqsRo?t=2921" target="_blank" rel="noopener"><i>Game B Dialogos</i>, 48:30</a></p>
+      </blockquote>
+
+      <h3>Cause and Effect</h3>
+      <p>There is a potential conceptual confusion here between whether the <i>-meta</i> crisis encompasses the ‘root causes’ or is an (branch?) ‘effect’ of them.</p>
+      <p>In the former case, the metacrisis can be classified into early-stage and late-stage variants with the root causes and developmental trajectory across hundreds or thousands of years, leading to a more critical and terminal stage in the 21st century.</p>
+      <p>In the latter case, it could be stated that the initial conditions existed in the Enlightenment or Neolithic, but that the metacrisis itself did not develop until later – perhaps with the Industrial Revolution (1800s), the Great Acceleration (1950s+), or the Atomic Age (1945) – with the rise of advanced, technological, globalised civilisation, planetary-scale interference with the biosphere (climate change) and the first civilisation-terminating technology (nuclear weapons).</p>
+      <figure class="essay-figure">
+        <p class="figure-title">The Macrohistorical Civilisational Process of the Metacrisis:</p>
+        <p class="figure-subtitle">From Protocrisis to Hypercrisis</p>
+        <div class="figure-scroll">
+          <svg class="diagram" viewBox="0 0 678 703" role="img" aria-label="Timeline of the metacrisis from the Neolithic Revolution (12,000 years ago) to the Intelligence Revolution (2025 onwards). The protocrisis runs from the Neolithic, Urban Revolution and Classical Antiquity and the Axial Age up to 1500; the hypercrisis runs from Proto-Globalisation (1500) through Technological Modernity (1800) and the Great Acceleration (1950) to the Intelligence Revolution (2025+). An arrow alongside reads: Military-Economic Adaptationism and Cultural Evolution.">
+          <line x1="326" y1="40" x2="326" y2="655"/>
+          <line x1="326" y1="40" x2="342" y2="40"/>
+          <text class="d-date" x="308" y="40" text-anchor="end" dominant-baseline="middle">2025+</text>
+          <text class="d-stage" x="352" y="40" dominant-baseline="middle">S3 – (Artificial) Intelligence Revolution</text>
+          <line x1="326" y1="144" x2="342" y2="144"/>
+          <text class="d-date" x="308" y="144" text-anchor="end" dominant-baseline="middle">1950</text>
+          <text class="d-stage" x="352" y="144" dominant-baseline="middle">S2 – The Great Acceleration</text>
+          <text class="d-note" x="358" y="170" dominant-baseline="middle">– Twin Nuclei Problem (Nuclear, Bio tech)</text>
+          <text class="d-note" x="358" y="190" dominant-baseline="middle">– World War I &amp; II</text>
+          <line x1="326" y1="249" x2="342" y2="249"/>
+          <text class="d-date" x="308" y="249" text-anchor="end" dominant-baseline="middle">1800</text>
+          <text class="d-stage" x="352" y="249" dominant-baseline="middle">S1 – Technological Modernity</text>
+          <text class="d-note" x="358" y="275" dominant-baseline="middle">– Industrial Revolution</text>
+          <text class="d-note" x="358" y="295" dominant-baseline="middle">– Age of Enlightenment</text>
+          <line x1="326" y1="353" x2="342" y2="353"/>
+          <text class="d-date" x="308" y="353" text-anchor="end" dominant-baseline="middle">1500</text>
+          <text class="d-stage" x="352" y="353" dominant-baseline="middle">S.0 – Proto-Globalisation</text>
+          <text class="d-note" x="358" y="379" dominant-baseline="middle">– Peace of Westphalia</text>
+          <text class="d-note" x="358" y="399" dominant-baseline="middle">– East India Company</text>
+          <line x1="326" y1="458" x2="342" y2="458"/>
+          <text class="d-stage" x="352" y="458" dominant-baseline="middle">Classical Antiquity &amp; The Axial Age</text>
+          <text class="d-note" x="358" y="484" dominant-baseline="middle">– Ancient Philosophy: Western, Eastern</text>
+          <text class="d-note" x="358" y="504" dominant-baseline="middle">– World-Religions: Buddhism, Confucianism,</text>
+          <text class="d-note" x="367" y="524" dominant-baseline="middle">Judaism, Christianity, Islam</text>
+          <line x1="326" y1="574" x2="342" y2="574"/>
+          <text class="d-stage" x="352" y="574" dominant-baseline="middle">Urban Revolution</text>
+          <text class="d-note" x="358" y="600" dominant-baseline="middle">– Ancient Civilisations: Egypt, India, China</text>
+          <line x1="326" y1="655" x2="342" y2="655"/>
+          <text class="d-date" x="308" y="655" text-anchor="end" dominant-baseline="middle">−12,000</text>
+          <text class="d-stage" x="352" y="655" dominant-baseline="middle">Neolithic (Agricultural) Revolution</text>
+          <text class="d-note" x="358" y="16" dominant-baseline="middle">– AI-Exterminism</text>
+          <path d="M114 40 H98 V655 H114"/>
+          <line x1="80" y1="347.5" x2="98" y2="347.5"/>
+          <text class="d-label" x="72" y="347.5" text-anchor="end" dominant-baseline="middle">Metacrisis</text>
+          <path d="M248 40 H232 V353 H248"/>
+          <line x1="214" y1="196.5" x2="232" y2="196.5"/>
+          <text class="d-label" x="206" y="196.5" text-anchor="end" dominant-baseline="middle">Hypercrisis</text>
+          <path d="M248 369 H232 V655 H248"/>
+          <line x1="214" y1="512.0" x2="232" y2="512.0"/>
+          <text class="d-label" x="206" y="512.0" text-anchor="end" dominant-baseline="middle">Protocrisis</text>
+          <line class="d-dots" x1="664" y1="18" x2="664" y2="655"/>
+          <path class="d-head" d="M659.5 27 L664 18 L668.5 27"/>
+          <text class="d-axis" x="664" y="689" text-anchor="end" dominant-baseline="middle">Military-Economic Adaptationism &amp; Cultural Evolution</text>
+          </svg>
+        </div>
+        <figcaption>A diagram introducing the neologisms of the protocrisis and the hypercrisis to indicate the early-stage and late-stage of the metacrisis and represent a synthesis of the civilisational and modernist views.</figcaption>
+      </figure>
+
+    </article>
+    <article class="essay" id="models-page" hidden>
+      <header class="essay-head">
+        <h2 class="essay-title">Models of the <i>Metacrisis</i></h2>
+      </header>
+      <ul class="essay-models">
+        <li>
+          <p><a class="model-name" href="#structuralists">The Structuralists</a> <span class="model-gloss">(classically materialists)</span>: those who claim that it is political economy and game-theory, institutions and incentives, that are driving global problems. On this view, the metacrisis lies in the <i>external</i> dynamics of civilisation: the economic, technological and geopolitical structures, and the incentives built into them, that generate catastrophic and existential risk. Addressing it means redesigning the world-system that produces it.</p>
+          <ul>
+            <li><p><span class="model-name">The Civilisational-Materialists</span>: the metacrisis originates with the neolithic revolution, the transition from nomadic hunter-gatherer societies to settled agricultural civilisations, later exacerbated by the industrial and information revolutions.</p></li>
+          </ul>
+        </li>
+        <li>
+          <p><a class="model-name" href="#culturalists">The Culturalists</a> <span class="model-gloss">(classically idealists)</span>: those who believe that it is the epistemology, axiology and phenomenology, the ‘collective consciousness’, of modernity that is responsible. On this view, the visible crises are symptoms of a deeper crisis of meaning, perception and understanding in the <i>inner</i> dimension of civilisation: the worldviews, modes of attention, education and psychological dynamics through which humans understand themselves and the world.</p>
+          <ul>
+            <li><p><span class="model-name">The Modernist-Idealists</span>: the metacrisis is a product of modernity, set in motion by the period and thought of the Enlightenment. Locating its causes in recent history and in the realm of ideas, they trace our crises to a cultural paradigm rooted in empiricism, reductionism and rationalism, and to modernity’s core ideological features, such as anthropocentrism, individualism and mechanistic reductionism.</p></li>
+          </ul>
+        </li>
+        <li>
+          <p><a class="model-name" href="#holists">The Holists</a>: those who treat the metacrisis as a unified phenomenon that cannot be reduced to any one of its domains. Rather than locating its root on either side of the divide between <i>internal</i> and <i>external</i>, they hold the psychological and cultural together with the economic and structural, as integrated aspects of one civilisational whole: the <span class="nowrap">life-world-system</span>.</p>
+        </li>
+      </ul>
+    </article>
+    <div class="orgs" id="orgs" hidden>
+      <p class="orgs-label">Research organisations represented</p>
+      <ul class="orgs-list" id="orgs-list"></ul>
+      <div class="stats">
+        <p class="stat"><span class="stat-num" id="stat-theorists">0</span><span class="stat-label">Theorists</span></p>
+        <p class="stat"><span class="stat-num" id="stat-definitions">0</span><span class="stat-label">Definitions</span></p>
+      </div>
+    </div>
+  </main>
+  <nav class="versions is-empty" id="versions" aria-label="Definitions by this theorist">
+    <ol class="thinker-names version-list" id="version-list"></ol>
+  </nav>
+  <div class="dominoes page-dominoes" id="page-dominoes" aria-hidden="true"></div>
+</div>
+
+<script>
+var Piano = (function(){
+  var AC = window.AudioContext || window.webkitAudioContext;
+  var ctx = null, bus = null, lastHoverAt = 0, lastHoverIdx = -1;
+  // G major pentatonic, middle register: G4 A4 B4 D5 E5 (MIDI numbers)
+  var HOVER_NOTES = [67, 69, 71, 74, 76];
+  var CLICK_CHORD = [55, 62]; // G3 + D4, an open fifth
+
+  function freqOf(midi){ return 440 * Math.pow(2, (midi - 69) / 12); }
+
+  function impulse(ac, seconds, decay){
+    var len = Math.floor(ac.sampleRate * seconds);
+    var buf = ac.createBuffer(2, len, ac.sampleRate);
+    for (var ch = 0; ch < 2; ch++){
+      var d = buf.getChannelData(ch);
+      for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, decay);
+    }
+    return buf;
+  }
+
+  function buildBus(ac){
+    var input = ac.createGain();
+    var tone = ac.createBiquadFilter();
+    tone.type = 'lowpass'; tone.frequency.value = 3200; tone.Q.value = 0.3;
+    var dry = ac.createGain(); dry.gain.value = 0.72;
+    var wet = ac.createGain(); wet.gain.value = 0.38;
+    var verb = ac.createConvolver(); verb.buffer = impulse(ac, 2.6, 3.4);
+    var limiter = ac.createDynamicsCompressor();
+    limiter.threshold.value = -10; limiter.knee.value = 8; limiter.ratio.value = 4;
+    limiter.attack.value = 0.003; limiter.release.value = 0.25;
+    input.connect(tone);
+    tone.connect(dry); tone.connect(verb); verb.connect(wet);
+    var master = ac.createGain(); master.gain.value = 0.55;
+    dry.connect(limiter); wet.connect(limiter);
+    limiter.connect(master); master.connect(ac.destination);
+    return input;
+  }
+
+  // One felt-piano voice: stretched (inharmonic) partials with a steep
+  // treble roll-off, a detuned second string on the lowest partials, and a
+  // rounded 20ms swell instead of a hard hammer strike.
+  function voice(ac, dest, freq, when, velocity, length){
+    var B = 0.00028;
+    var amps = [1, 0.32, 0.12, 0.05, 0.02];
+    var out = ac.createGain(); out.gain.value = velocity;
+    var bright = ac.createBiquadFilter();
+    bright.type = 'lowpass';
+    bright.frequency.value = Math.min(4000, freq * (2 + velocity * 4));
+    bright.Q.value = 0.2;
+    out.connect(bright); bright.connect(dest);
+    var stopAt = when + length + 0.3;
+
+    amps.forEach(function(amp, i){
+      var n = i + 1;
+      var f = freq * n * Math.sqrt(1 + B * n * n);
+      var g = ac.createGain();
+      var slow = length / (1 + i * 0.7);
+      g.gain.setValueAtTime(0, when);
+      g.gain.setTargetAtTime(amp, when, 0.007);
+      g.gain.setTargetAtTime(amp * 0.6, when + 0.03, 0.15);
+      g.gain.setTargetAtTime(0.0001, when + 0.3, slow * 0.3);
+      g.connect(out);
+      var strings = i < 3 ? [-1.4, 1.4] : [0];
+      strings.forEach(function(cents){
+        var o = ac.createOscillator();
+        o.type = 'sine';
+        o.frequency.value = f;
+        o.detune.value = cents;
+        var s = ac.createGain(); s.gain.value = 1 / strings.length;
+        o.connect(s); s.connect(g);
+        o.start(when); o.stop(stopAt);
+      });
+    });
+  }
+
+  function unlock(){
+    if (!AC) return null;
+    if (!ctx){ ctx = new AC(); bus = buildBus(ctx); }
+    if (ctx.state === 'suspended' && ctx.resume) ctx.resume();
+    return ctx;
+  }
+
+  function hover(){
+    // Browsers only allow sound after the visitor has clicked or pressed a key.
+    if (!ctx || ctx.state !== 'running') return;
+    var now = performance.now();
+    if (now - lastHoverAt < 90) return;
+    lastHoverAt = now;
+    // Step to a neighbouring scale note rather than leaping around.
+    var last = HOVER_NOTES.length - 1, idx;
+    if (lastHoverIdx < 0) idx = Math.floor(last / 2);
+    else if (lastHoverIdx === 0) idx = 1;
+    else if (lastHoverIdx === last) idx = last - 1;
+    else idx = lastHoverIdx + (Math.random() < 0.5 ? -1 : 1);
+    lastHoverIdx = idx;
+    voice(ctx, bus, freqOf(HOVER_NOTES[idx]), ctx.currentTime + 0.005, 0.13, 1.5);
+  }
+
+  function click(){
+    if (!unlock()) return;
+    var t = ctx.currentTime + 0.005;
+    voice(ctx, bus, freqOf(CLICK_CHORD[0]), t, 0.22, 2.6);
+    voice(ctx, bus, freqOf(CLICK_CHORD[1]), t + 0.03, 0.16, 2.4);
+  }
+
+  return { unlock: unlock, hover: hover, click: click };
+})();
+
+(function(){
+  var root = document.documentElement;
+  var btn = document.getElementById('theme-toggle');
+  var CLICKABLE = 'a[href], button, [role="button"], summary, label, select, input:not([type="hidden"]), [data-sound]';
+
+  var NAMES = { light: 'white', dark: 'charcoal', sepia: 'sepia', midnight: 'blue', black: 'black' };
+  function sync(){
+    btn.setAttribute('aria-label', 'Change theme (now ' + NAMES[root.getAttribute('data-theme')] + '; charcoal, white, sepia, blue, black)');
+  }
+  function toggleTheme(){
+    var next = THEMES[(THEMES.indexOf(root.getAttribute('data-theme')) + 1) % THEMES.length];
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('site-theme', next); } catch (e) {}
+    setFavicon(next);
+    sync();
+  }
+
+  btn.addEventListener('click', toggleTheme);
+
+  // No saved choice: follow the device's light/dark setting as it changes.
+  if (systemDark) {
+    var onSystem = function(){
+      var saved = null;
+      try { saved = localStorage.getItem('site-theme'); } catch (e) {}
+      if (THEMES.indexOf(saved) >= 0) return;
+      var t = systemTheme();
+      root.setAttribute('data-theme', t); setFavicon(t); sync();
+    };
+    if (systemDark.addEventListener) systemDark.addEventListener('change', onSystem);
+    else if (systemDark.addListener) systemDark.addListener(onSystem);
+  }
+
+  document.addEventListener('keydown', function(e){
+    if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key !== 't' && e.key !== 'T') return;
+    var t = e.target;
+    if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+    toggleTheme();
+    Piano.click();
+  });
+
+  document.addEventListener('pointerdown', Piano.unlock, true);
+  document.addEventListener('keydown', Piano.unlock, true);
+
+  document.addEventListener('pointerover', function(e){
+    if (e.pointerType === 'touch') return;
+    var el = e.target.closest && e.target.closest(CLICKABLE);
+    if (!el || (e.relatedTarget && el.contains(e.relatedTarget))) return;
+    Piano.hover();
+  });
+
+  document.addEventListener('click', function(e){
+    if (e.target.closest && e.target.closest(CLICKABLE)) Piano.click();
+  });
+
+  sync();
+})();
+
+// Thinkers shown in the left menu; the first is selected on load. `text` is
+// HTML; `quote: true` wraps it in ornamental quotation marks; optional
+// `source` adds a "from <title>" line: the linked title is italic unless
+// `italic: false`, and `after` is HTML shown after the link. Optional
+// `width` overrides the quote box width (default 50rem). `group` puts a
+// section label in the menu above that thinker.
+// The menu's section labels open entries of their own: a short account of
+// what the thinkers grouped under each label share. Optional `width` as below.
+var GROUPS = {
+  'The Holists': {
+    width: '58rem',
+    text: 'The Holists treat the metacrisis as <strong>a unified phenomenon that cannot be reduced to any one of its domains</strong>. Rather than locating its root on either side of the divide between <i>internal</i> and <i>external</i>, they hold the psychological and cultural together with the economic and structural, as integrated aspects of one civilisational whole: the <span class="nowrap">life-world-system</span>.'
+  },
+  'The Structuralists': {
+    text: 'The Structuralists locate the metacrisis in <strong>the <i>external</i> dynamics of civilisation</strong>: the economic, technological and geopolitical structures, and the incentives built into them, that generate catastrophic and existential risk. On this view, addressing the metacrisis means redesigning the world-system that produces it.'
+  },
+  'The Culturalists': {
+    text: 'The Culturalists locate the metacrisis in <strong>the <i>inner</i> dimension of civilisation</strong>: the worldviews, modes of attention, education and psychological dynamics through which humans understand themselves and the world. On this view, the visible crises are symptoms of a deeper crisis of meaning, perception and understanding, rooted in the exhausted paradigm of modernity.'
+  }
+};
+
+// The project's own entry, opened from the i button and the masthead's
+// "a project" link.
+var ABOUT = {
+  name: 'About this project',
+  slug: 'about',
+  width: '57rem',
+  text: '<strong><a href="https://maxramsahoye.github.io/themetacrisisdefined/"><i>themetacrisisdefined</i></a></strong> is a central reference site that collates <strong>definitions of the metacrisis from the theorists who have employed the concept</strong>. Within the space, the term is used in at least three recurring ways, and its exact meaning is still contested. Read side by side, the definitions show where the major theorists converge and where they part: some diagnose the metacrisis as emerging from the <i>external</i> structures of civilisation, some to its <i>inner</i> world, and some unify the two. To proceed, select a name to read a definition of the Metacrisis in its theorist’s own words. This genealogy was curated by <a href="https://maxramsahoye.github.io/max/" target="_blank" rel="noopener">Max Ramsahoye</a><span class="article-mention">, whose accompanying article, <a href="#article"><i>What is the Metacrisis and What Should it Be?</i></a>, sets out the main views of what the metacrisis is and what caused it</span>.',
+};
+
+// Article-style entries open a page of their own (an <article class="essay">
+// in the markup, named by `page`) in place of a definition.
+// Models of the Metacrisis, at the head of the names menu.
+var MODELS = {
+  name: 'Models of the Metacrisis',
+  slug: 'models',
+  page: 'models-page',
+  width: '50rem',
+  text: ''
+};
+
+// The article, opened from the page button at the top right. Its text is
+// in the page itself (#essay).
+var ARTICLE = {
+  name: 'What is the Metacrisis and What Should it Be?',
+  slug: 'article',
+  page: 'essay',      // the page's own markup
+  width: '50rem',
+  text: ''
+};
+
+// Research organisations listed on the About entry, with their theorists
+// (named exactly as in THINKERS).
+var ORGS = [
+  { name: 'Civilization Research Institute', members: ['Daniel Schmachtenberger', 'Zak Stein', 'Joshua Williams', 'Chris Eddy'] },
+  { name: 'Institute of Applied Meta-theory', members: ['Nicholas Hedlund'] },
+  { name: 'Perspectiva', members: ['Jonathan Rowson'] },
+  { name: 'Life Itself', members: ['Rufus Pollock'] }
+];
+
+var THINKERS = [
+  {
+    name: 'Max Ramsahoye',
+    url: 'https://maxramsahoye.github.io/max/',  // the name above the title links here
+    group: 'The Holists',
+    numeralsOnly: true,  // the right menu shows numerals without source titles
+    firstHold: 10000,    // I gives way to II after 10 seconds,
+    hold: 15000,         // then each stays 15 seconds as they cycle
+    width: '56rem',      // the column, and the text box of I and II alike
+    box: '56rem',
+    text: '<a href="https://maxramsahoye.github.io/civilisationtheory/#metacrisis" target="_blank" rel="noopener">The Metacrisis</a> is (a conceptual frame for capturing) civilisation’s total <strong><a href="https://maxramsahoye.github.io/civilisationtheory/#problem-complex" target="_blank" rel="noopener"><i class="nowrap">problem complex</i></a></strong>, the <strong><a href="https://maxramsahoye.github.io/civilisationtheory/#generative-dynamics" target="_blank" rel="noopener"><i class="nowrap">generative dynamics</i></a></strong> that (re)produce it and the <strong><a href="https://maxramsahoye.github.io/civilisationtheory/#attractor-states" target="_blank" rel="noopener"><i class="nowrap">attractor states</i></a></strong> it vectors towards. It marks the terminal phase in the developmental process of the current <strong><a href="https://globalmaximum.substack.com/p/the-life-world-system-on-the-universal" target="_blank" rel="noopener"><span class="nowrap">life-world-system</span></a></strong>, which is now emergently posing an existential risk to humanity. It is a historical period in which the future of civilisation will be determined: exhibiting concurrent tendencies of collapse and catastrophe, dystopia and suffering, protopia and flourishing. The metacrisis results from a <strong><a href="https://maxramsahoye.github.io/civilisationtheory/#scarcity-rivalry-orientation" target="_blank" rel="noopener">fundamental orientation</a></strong> (separate, rivalrous, instrumentalising) operationalised in dominant <strong>institutional structures</strong> (nation-states, market-capitalism, corporations) and enacted in the dominant <strong><a href="https://www.civilizationresearchinstitute.org/research/reality-check/#:~:text=motivated%20by%20power.-,Nature%20of%20Mind%20and%20Moloch,-The%20nature%20of" target="_blank" rel="noopener">second nature of minds</a></strong> (self-preservation, resource-acquisition, power-seeking).',
+    also: [
+      {
+        source: { title: 'themetacrisisdefined', url: 'https://maxramsahoye.github.io/themetacrisisdefined/', after: '<span class="source-more"><a href="#article">Read the article&nbsp;→</a></span>' },
+        width: '56rem',
+        text: '‘The Metacrisis’ is (a conceptual frame for capturing) the <strong>problems</strong> of civilisation considered in totality, the underlying <strong>dynamics</strong> that give rise to them and the narrow set of future <strong>trajectories</strong> ahead. The causal thesis of the metacrisis is that <strong>global crises and catastrophic risks emerge from the prevailing civilisational paradigm:</strong> the interaction of its operational evolutionary game-theory, political economy and cultural psychology with advanced technology. Whilst the metacrisis has existed in proto-form throughout history, <strong>it is expressed most acutely in our current era of late-stage modernity where it has become existential.</strong>'
+      }
+    ],
+    source: { title: 'themetacrisisdefined', url: 'https://maxramsahoye.github.io/themetacrisisdefined/', after: '<span class="source-more"><a href="#article">Read the article&nbsp;→</a></span>' }
+  },
+  {
+    name: 'Jonah Wilberg',
+    quote: true,
+    text: '‘Metacrisis’ has emerged in recent years as a new concept for understanding 21st century global challenges. Probably its most well-known proponent is Daniel Schmachtenberger… On his way of presenting it, the concept refers to <strong>the existence of structural root causes or ‘generator functions’ of the many catastrophic and existential risks that humanity currently faces</strong>. While this framing may be the most widely known, there’s a wide range of other perspectives in recent metacrisis discussions – and this has led to confusion about what is meant by the term. … <strong>recent metacrisis framings fall into two main kinds, depending on whether they emphasise ‘inner’ psychological or cultural factors or ‘outer’ economic or structural dynamics.</strong> (… these two approaches complement each other, rather than being in conflict.)',
+    width: '56rem',
+    // Further definitions by the same theorist go in `also`; they cycle, with
+    // a numeral for each in the menu on the right.
+    also: [
+      {
+        text: 'Central to metacrisis theory is the idea that <strong>the main global risks facing humanity have common structural and cultural roots.</strong> Catastrophic risks from AI, great power war and environmental damage, among others, are traced back to economic structures and dangerous system dynamics, as well as the cultural and psychological factors supporting them.',
+        source: { title: 'Metacrisis as a Framework for AI Governance', italic: false, url: 'https://forum.effectivealtruism.org/posts/uZHyRMpnKoC24rQDm/metacrisis-as-a-framework-for-ai-governance', after: ' (2025)' }
+      }
+    ],
+    source: { title: 'Metacrisis: an Overview—key perspectives to date, and some open questions', short: 'Metacrisis: an Overview', italic: false, url: 'https://thewiderangle.substack.com/p/metacrisis-an-overview', after: ', <i>The Wider Angle</i> (2025)' }
+  },
+  {
+    name: 'Terry Patten',
+    quote: true,
+    text: '(The meta-crisis is) a single phenomenon. We may be thinking of it as an ecological crisis; we may be thinking of it as a psychological or spiritual crisis; we may be thinking of it as a cultural crisis and a breakdown of community, family, et cetera; we may be thinking of it as a crisis of government, economics, and finance. And: <strong>it is all these things, but it’s not reducible to any one of them. That’s why it is a meta-crisis.</strong>',
+    source: { title: 'Confronting The Meta-Crisis', url: 'https://youtu.be/jHxTvvPZUuI' }
+  },
+  {
+    name: 'Evan Atlas',
+    quote: true,
+    text: '<strong>A metacrisis is a complex system whose elements are crises, and it exhibits, as a unified whole, its own unique behaviors and properties beyond those found in its elemental crises.</strong> Moreover, it is defined by a state-space that includes both actual and possible crises—where if a metacrisis was a musical instrument, it could simultaneously be emitting the sound of a chord, and have other chords which are silent but present. This means that, as a concept, a metacrisis is both temporal (the actual state of things right now) and atemporal (the constant qualities and possibilities). Every crisis we experience maps one part of the realm of unknown possibilities. When a crisis resolves, it is not gone—it’s imprinted on the metacrisis map….',
+    source: { title: 'Metacrisis: A Conceptual History', italic: false, url: 'https://evanatlas.substack.com/p/metacrisis', after: ', <i>Mapping with Atlas</i> (2026)' }
+  },
+  {
+    name: 'Daniel Schmachtenberger',
+    group: 'The Structuralists',
+    quote: true,
+    text: 'Our civilization has never been more vast, complicated, obligate, and fragile. This systemic fragility is exacerbated by technological change, geopolitical instability, an ecological crisis, and a reliance on global economic supply chains (among other factors). <strong>These interconnected problems—and the common underlying dynamics that give rise to them—are known collectively as the metacrisis.</strong> The concept of the metacrisis may be seen as a unified theory for making sense of the world as it is now.',
+    also: [
+      {
+        text: 'The polycrisis is a frame that a lot of people have heard that says, rather than just focus on climate change or just coral or just species extinction or just nuclear, we have to focus on all these issues, and we have to recognize that they can inter-effect each other, that one of these issues getting worse can cascade into other ones, and that sometimes the solution to one can make other ones worse… The metacrisis frame—the slight distinction from that terminology from polycrisis—is that we’re not just looking at the many crises and how they can cascade, but that <strong>there are underlying dynamics that give rise to them.</strong>',
+        source: { title: 'The Psychological Drivers of the Metacrisis', italic: false, url: 'https://civilizationemerging.com/media/the-psychological-drivers-of-the-metacrisis/', after: ' (2023)' }
+      }
+    ],
+    source: { title: 'The Consilience Project', url: 'https://consilienceproject.org/about-the-project/', after: ' (2021)' }
+  },
+  {
+    name: 'Joshua Williams',
+    quote: true,
+    text: 'While this concept is partly related to some pre-existing terminology (e.g., polycrisis, meaning crisis), it is also different and original. To me, the significance of the theory is its introduction of <strong>a coherent frame by which we can better understand root causes for the complex array of global catastrophic risks and the prevailing crises that humanity currently faces.</strong> Critically, the Metacrisis theory also calls to our attention a staggering hidden premonition: our civilization structure must drastically change, if we have any hope for the flourishing of life on Earth. To make this change we need to stop searching for bad guys and start stopping bad games.',
+    source: { title: 'Introduction to the Metacrisis', italic: false, url: 'https://sites.google.com/view/intro-to-the-metacrisis', after: ', <i>The Stoa</i> (2023)' }
+  },
+  {
+    name: 'Chris Eddy',
+    quote: true,
+    text: 'You have the risk landscape, which has interdependencies—this is the polycrisis model—and then you have <strong>the underlying structural causes or generative dynamics that give rise to them</strong>, with feedback loops between those processes. That gives you the meta-crisis model as I understand it.',
+    source: { title: 'the Integral Altruism events series', italic: false, url: 'https://youtu.be/jRdwNxobdvk?si=wGCrjCX-D5jKOyCc', after: ' (2026)' }
+  },
+  {
+    name: 'Zak Stein',
+    group: 'The Culturalists',
+    quote: true,
+    text: 'There are a large number of crises drawing increasing amounts of public attention, such as the ecological, economic, immigration, geopolitical, and energy crises. But there is also <strong>an invisible crisis unfolding within our own minds and cultures</strong> that is getting much less attention. <strong>This is the metacrisis, which has to do with how humans understand themselves and the world. It is a generalised educational crisis involving a set of related psychological dynamics;</strong> systems and societies are in trouble, but it is the psyche—the human dimension—that is in the direst of straits.',
+    also: [
+      {
+        text: 'Welcome to the metacrisis. This is a generalised educational crisis in which, despite all the concrete problems faced by society, <strong>the most pressing problems are actually ‘in our heads’ (i.e., in our minds and souls, we are in a crisis of the psyche).</strong>',
+        source: { title: 'Education is the Metacrisis', italic: false, url: 'https://systems-souls-society.com/education-is-the-metacrisis/', after: ', <i>Perspectiva</i> (2022)' }
+      },
+      {
+        text: 'CosmoErotic Humanism is a philosophical movement aimed at reconstructing the collapse of value at the core of global culture. This movement emerges in response to the metacrisis, <strong>understanding existential and catastrophic risks as rooted not only in failures of economics, governments, and technology, but in failed worldviews.</strong>',
+        source: { title: 'First Principles & First Values: Forty-Two Propositions on CosmoErotic Humanism', short: 'First Principles & First Values', url: 'https://www.officeforthefuture.com/sites/officeforthefuture/files/files/2023%2005%2017%20-%20First%20Principles%20and%20first%20values%20of%20evolving%20perennialism_1.pdf', after: ' (2023), David J. Temple (Zak Stein, Ken Wilber and Marc Gafni), <i>Centre for World Philosophy &amp; Religion</i>' }
+      }
+    ],
+    source: { title: 'Education is the Metacrisis', italic: false, url: 'https://systems-souls-society.com/education-is-the-metacrisis/', after: ', <i>Perspectiva</i> (2022)' }
+  },
+  {
+    name: 'Iain McGilchrist',
+    quote: true,
+    text: 'I believe it is the left hemispheric view of the world, intellectually jejune and morally bankrupt as it is, that has resulted in what has been called the metacrisis: not just the odd crisis here and there, but [extensive list]… <strong>These aspects of the so-called metacrisis have a multitude of proximal causes: economic, political, social, psychological, technological, and so on. But beneath and beyond that, each manifests, within those realms, aspects of the left hemisphere’s dysfunctional view of the world.</strong> The very thing that originates the problem also militates against seeing the problem. Seeing the wider picture—a necessary prelude to understanding—is now increasingly disfavoured, and as a consequence the crises I have referred to are often seen as isolated pieces of bad luck. But they are not: they could have been, and were by some, predicted. <strong>The metacrisis is the predictable outcome of a complete failure to understand what a human being is, what the world is, and what the one has to do with the other.</strong> And all this is the sort of thing the right hemisphere is far better able to understand than the left.',
+    width: '58rem',
+    source: { title: 'A Revolution in Thought? How Hemisphere Theory Helps us Understand the Metacrisis', italic: false, url: 'https://channelmcgilchrist.com/a-revolution-in-thought-how-hemisphere-theory-helps-us-understand-the-metacrisis/', after: ', <i>Channel McGilchrist</i> (2024)' }
+  },
+  {
+    name: 'Rufus Pollock',
+    quote: true,
+    text: 'Our world shows signs of multi-systemic breakdown. In this context, polycrisis names an entanglement of interconnected crises that affect one another – ecological, political, cultural, technological. Metacrisis, by contrast, denotes foundational conditions that generate these crises. Just as symptoms signal an underlying illness, polycrisis points to <strong>metacrisis… collective worldviews, particularly within a dominant cultural paradigm of modernity, lie at the root of systemic failures.</strong> Within a metacrisis frame, the deep stories foundational to our modern worldview shape our relationship to self, others and world, in ways that produce dysfunction.',
+    also: [
+      {
+        text: 'Global crises are proliferating. Amid ecological destruction, economic fragility, and escalating AI, the term polycrisis has entered common use to describe this entanglement of failures. But this framing doesn’t reach deeply enough. <strong>Metacrisis draws our attention to the foundational conditions that generate our manifest systemic failures.</strong> Much as symptoms signal an underlying illness, polycrisis points to metacrisis. And treating symptoms alone doesn’t lead to recovery. At the level of global society, the roots of our illness reach all the way down to our way of seeing the world and ourselves. <strong>A growing field of metacrisis thought explores, among other factors, the ways in which particular worldviews ultimately produce and reinforce global catastrophic risk.</strong>',
+        source: { title: 'metacrisis.info', url: 'http://metacrisis.info', after: ', <i>Life Itself</i> (2025)' }
+      }
+    ],
+    source: { title: 'From Polycrisis to Metacrisis: A Short Introduction', italic: false, url: 'https://news.lifeitself.org/p/from-polycrisis-to-metacrisis-a-short', after: ', <i>Life Itself</i> (2025)' }
+  },
+  {
+    name: 'Jonathan Rowson',
+    quote: true,
+    text: 'The metacrisis is the historically specific threat to truth, beauty, and goodness caused by our persistent misunderstanding, misvaluing, and misappropriating of reality. <strong>The metacrisis is the crisis within and between all the world’s major crises,</strong> a root cause that is at once singular and plural, a multi-faceted delusion arising from the spiritual and material exhaustion of modernity that permeates the world’s interrelated challenges and manifests institutionally and culturally to the detriment of life on earth.',
+    also: [
+      {
+        text: '<strong>The reason I think the idea of metacrisis, in particular, is worth fighting for is that it draws attention to interiority (meta as within) and relationality (meta as between) as spiritual features</strong> of what is typically assumed to be a political challenge, while also highlighting that a fixation with crisis may preclude other and better ways of being in the world (meta as beyond). … It is the belief in the real effects of the underlying, overarching, and inherent spiritual quality of the world that makes the idea of metacrisis distinct, because it suggests <strong>there is indeed an underlying cause of the world’s problems, and it is something like a multifaceted delusion: a deep and pervasive misreading of reality.</strong> The point is not that political problems have spiritual roots and therefore spiritual solutions, but that political problems arise in a cultural context with spiritual dimensions, and without attending to them we will continue to flounder.',
+        source: { title: 'Prefixing the World', italic: false, url: 'https://perspecteeva.substack.com/p/prefixing-the-world', after: ', <i>Perspectiva</i> (2023)' }
+      },
+      {
+        text: '<strong>The simplest view of the metacrisis then, is that it’s about whatever underlying crisis is driving a multitude of crises,</strong> not just ecological collapse (which is certainly bad enough) but also a range of governance and security issues, alongside global economic instability and inequality within countries, a steep rise in mental health problems and a decline in social trust. It’s as if we have a civilisation-level wicked problem… <strong>This way of seeing the metacrisis – as a descriptor for the pattern that connects various crises –</strong> is perhaps the most conventional use of the term, and it is the premise for Perspectiva’s encapsulation of the scope of our inquiry as ‘systems, souls and society’.',
+        source: { title: 'Tasting the Pickle: Ten flavours of meta-crisis and the appetite for a new civilisation', short: 'Tasting the Pickle', italic: false, url: 'https://systems-souls-society.com/tasting-the-pickle-ten-flavours-of-meta-crisis-and-the-appetite-for-a-new-civilisation/', after: ', <i>Perspectiva</i> (2022)' }
+      },
+      {
+        text: '<strong>We have to better understand <i>who</i> and <i>what</i> we are, individually and collectively, in order to be able to fundamentally change <i>how</i> we act.</strong> That conundrum is what is now widely called the meta-crisis lying within, between and beyond the emergency and the crisis. That aspect of our predicament is <strong>socio-emotional, educational, epistemic and spiritual in nature; it is the most subtle in its effects but the roots of our problems,</strong> and the place we are most likely to find enduring political hope.',
+        source: { title: 'Tasting the Pickle: Ten flavours of meta-crisis and the appetite for a new civilisation', short: 'Tasting the Pickle', italic: false, url: 'https://systems-souls-society.com/tasting-the-pickle-ten-flavours-of-meta-crisis-and-the-appetite-for-a-new-civilisation/', after: ', <i>Perspectiva</i> (2022)' }
+      }
+    ],
+    source: { title: 'Prefixing the World', italic: false, url: 'https://perspecteeva.substack.com/p/prefixing-the-world', after: ', <i>Perspectiva</i> (2023)' }
+  },
+  {
+    name: 'Nicholas Hedlund',
+    quote: true,
+    text: '<strong>The deep and complexly interrelated global crises—ecological, technological, political-economic, ethical, existential, and epistemic—and their underlying network of overlapping root causes.</strong> That is, the metacrisis is an emergent metasystem—a higher-order meta-structure or complex totality, that coheres in such a way that is endowed with irreducible causal powers and taxonomic properties.',
+    width: '56rem',
+    also: [
+      {
+        text: 'Our own preferred term for this complex multiplicity is ‘metacrisis’. This is in part because for us it is not just a polycrisis in the sense that it is multifaceted or there are many interconnected objective or ‘exterior’ crises or wicked problems occurring (e.g., political, economic, and ecological). <strong>These interconnected crises are also situated in a(n) (inter)subjective context of ‘interior’ meaning making (semiosis), construal and response that includes philosophical, scientific, religious, existential, worldview, and psychospiritual dimensions</strong> that are essential to include in an adequate understanding of the complex dynamics in play in order to facilitate more effective responses.',
+        source: { title: 'Metatheory for the 21st Century: Critical Realism and Integral Theory in Dialogue', short: 'Metatheory for the 21st Century', url: 'https://api.pageplace.de/preview/DT0400.9781317423836_A26311112/preview-9781317423836_A26311112.pdf', after: ' (2015), Mervyn Hartwig, Nicholas Hedlund, Roy Bhaskar and Sean Esbjörn-Hargens' }
+      },
+      {
+        text: 'A factor that distinguishes the metacrisis from the poly-crisis and other similar notions of our predicament is that, while the latter highlights that there are many different crises occurring simultaneously and recognizes that many of these are interconnected, the former goes a step further to draw on insights and distinctions from visionary realism to reveal <strong>the epistemological and ontological, semiotic as well as material, interior as well as exterior, meta-systemic dynamics at play.</strong>',
+        source: { title: 'Visionary Realism and The Emergence of a Eudaimonistic Society: Metatheory in A Time of Metacrisis', short: 'Visionary Realism and The Emergence of a Eudaimonistic Society', italic: false, url: 'https://discovery.ucl.ac.uk/id/eprint/10169200/7/Hedlund_10169200_thesis_revised.pdf', after: ', PhD thesis, <i>University College London</i> (2021)' }
+      }
+    ],
+    source: { title: 'Metatheory for the 21st Century: Critical Realism and Integral Theory in Dialogue', short: 'Metatheory for the 21st Century', url: 'https://api.pageplace.de/preview/DT0400.9781317423836_A26311112/preview-9781317423836_A26311112.pdf', after: ' (2015), Mervyn Hartwig, Nicholas Hedlund, Roy Bhaskar and Sean Esbjörn-Hargens' }
+  }
+];
+
+(function(){
+  var list = document.getElementById('thinker-list');
+  var panel = document.getElementById('definition-panel');
+  var layout = panel.parentElement;
+  var supertitle = document.getElementById('supertitle');
+  var definition = document.getElementById('definition');
+  var source = document.getElementById('source');
+  var reduceMotion = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)');
+  var buttons = [], entries = [], current = -1, home = 0, swapTimer;
+  var versionNav = document.getElementById('versions');
+  var versionList = document.getElementById('version-list');
+  var versions = [], version = 0, versionButtons = [], cycleTimer, fadeTimer, paused = false, held = false;
+
+  // A theorist's definitions: the entry's own, then any in `also`.
+  function versionsOf(e){
+    // The entry's own definition takes the entry's `box`, if it has one.
+    var first = e.box ? Object.assign({}, e, { box: e.box }) : e;
+    return [first].concat((e.also || []).map(function(v){
+      // A width given on one of the further definitions widens its text box
+      // alone.
+      return { text: v.text, quote: 'quote' in v ? v.quote : e.quote, width: v.width || e.width, box: v.width, source: v.source };
+    }));
+  }
+  function roman(n){
+    var out = '', R = [[10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']];
+    R.forEach(function(r){ while (n >= r[0]) { out += r[1]; n -= r[0]; } });
+    return out;
+  }
+  function renderVersion(k){
+    var v = versions[k];
+    version = k;
+    definition.innerHTML = render(v);
+    definition.style.maxWidth = v.box || '';
+    renderSource(v.source);
+    if (v.width) layout.style.setProperty('--measure', v.width);
+    else layout.style.removeProperty('--measure');
+    versionButtons.forEach(function(b, j){ b.setAttribute('aria-pressed', String(j === k)); });
+  }
+  // Each definition is centred on its own height. The name fades with it
+  // as the definitions cycle, so the re-centring happens out of sight.
+  var numeralsOnly = false;
+  function buildVersions(){
+    versionList.textContent = '';
+    versionButtons = [];
+    versionNav.classList.toggle('is-empty', versions.length < 2);
+    if (versions.length < 2) return;
+    versions.forEach(function(v, k){
+      var li = document.createElement('li'), b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'thinker version';
+      var label = document.createElement('span'), num = document.createElement('span'), title = document.createElement('span');
+      label.className = 'version-label';
+      num.className = 'version-num';
+      num.textContent = roman(k + 1);
+      title.className = 'version-title';
+      // A source's `short` title, if it has one, stands in for the full title.
+      var t = v.source && !numeralsOnly ? v.source.short || v.source.title : '';
+      title.textContent = t;
+      if (t) b.title = t;
+      label.appendChild(num);
+      label.appendChild(title);
+      b.appendChild(label);
+      b.addEventListener('click', function(){
+        held = true; clearTimeout(cycleTimer);
+        var hash = versionSlug(entries[current], k);
+        if (hash !== location.hash) history.pushState(null, '', hash);
+        if (k !== version) fadeTo(k);
+      });
+      li.appendChild(b);
+      versionList.appendChild(li);
+      versionButtons.push(b);
+    });
+  }
+  // Fade the definition and its source out, swap, fade back in.
+  function fadeTo(k){
+    clearTimeout(fadeTimer);
+    if (reduceMotion && reduceMotion.matches) { renderVersion(k); return schedule(); }
+    panel.classList.add('is-slow', 'is-cycling');
+    fadeTimer = setTimeout(function(){
+      renderVersion(k);
+      panel.classList.remove('is-cycling');
+      fadeTimer = setTimeout(function(){ panel.classList.remove('is-slow'); schedule(); }, 650);
+    }, 600);
+  }
+  // Cycling: each definition stays long enough to be read (about 0.4s a word,
+  // at least 15s). It pauses while the pointer is over the definition or the
+  // numerals, and stops once a numeral is picked. No cycling with reduced
+  // motion.
+  // An entry's `firstHold` (ms) replaces the first definition's time when
+  // the entry opens, counted from when the loading screen has gone.
+  var firstHold = 0, hold = 0, siteReady = !document.getElementById('loader');
+  document.addEventListener('site:ready', function(){ siteReady = true; schedule(); });
+  function schedule(){
+    clearTimeout(cycleTimer);
+    if (versions.length < 2 || paused || held || (reduceMotion && reduceMotion.matches)) return;
+    if (!siteReady) return;
+    var words = definition.textContent.split(/\s+/).length;
+    // An entry's `hold` (ms) fixes each definition's time after that.
+    var wait = firstHold && version === 0 ? firstHold : hold || Math.max(15000, words * 400);
+    cycleTimer = setTimeout(function(){ firstHold = 0; fadeTo((version + 1) % versions.length); }, wait);
+  }
+  [panel, versionNav].forEach(function(el){
+    el.addEventListener('pointerenter', function(e){ if (e.pointerType !== 'touch') { paused = true; clearTimeout(cycleTimer); } });
+    el.addEventListener('pointerleave', function(e){ if (e.pointerType !== 'touch') { paused = false; schedule(); } });
+  });
+
+  function render(t){
+    // Keep the last two words together so one never sits alone on a line.
+    var body = t.text.replace(/ (\S+)$/, '&nbsp;$1');
+    return t.quote
+      ? '<span class="qm qm-open" aria-hidden="true">“</span>' + body + '<span class="qm qm-close" aria-hidden="true">”</span>'
+      : body;
+  }
+
+  function renderSource(s){
+    source.textContent = '';
+    if (!s) return;
+    var a = document.createElement(s.url ? 'a' : 'span');
+    if (s.url) {
+      a.href = s.url;
+      a.target = '_blank';
+      a.rel = 'noopener';
+    }
+    if (s.italic === false) {
+      a.textContent = s.title;
+    } else {
+      var title = document.createElement('i');
+      title.textContent = s.title;
+      a.appendChild(title);
+    }
+    source.appendChild(document.createTextNode('from '));
+    source.appendChild(a);
+    if (s.after) source.insertAdjacentHTML('beforeend', s.after);
+  }
+
+  // Each entry has its own address: /#max-ramsahoye, /#zak-stein, /#holists,
+  // /#about. The bare address opens the default entry. Back and forward step
+  // through picks.
+  function slugOf(e){
+    return e.slug || e.name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+      .replace(/^the /, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  }
+  // A theorist's further definitions have addresses of their own: the entry's
+  // slug, a slash and the numeral, as /#jonah-wilberg/ii. The bare slug
+  // opens the first and lets them cycle; a numeral opens that one and holds
+  // it. fromHash leaves the numeral's index (or -1) in hashVersion.
+  var hashVersion = -1;
+  function versionSlug(e, k){ return '#' + slugOf(e) + '/' + roman(k + 1).toLowerCase(); }
+  function fromHash(){
+    var parts = decodeURIComponent(location.hash.slice(1)).toLowerCase().split('/');
+    hashVersion = -1;
+    for (var k = 0; k < entries.length; k++) if (slugOf(entries[k]) === parts[0]) {
+      // A hidden article's address opens the default entry.
+      if (entries[k].page === 'essay' && document.documentElement.classList.contains('no-article')) {
+        history.replaceState(null, '', location.pathname + location.search);
+        return home;
+      }
+      if (parts[1]) {
+        var n = versionsOf(entries[k]).length;
+        for (var j = 0; j < n && n > 1; j++) if (roman(j + 1).toLowerCase() === parts[1]) hashVersion = j;
+      }
+      return k;
+    }
+    return home;
+  }
+
+  function show(i, instant, fromHistory, startAt){
+    current = i;
+    var e = entries[i];
+    if (!fromHistory){
+      var hash = '#' + slugOf(e);
+      if (hash !== location.hash) history.pushState(null, '', hash);
+    }
+    buttons.forEach(function(b, j){ b.setAttribute('aria-pressed', String(j === i)); });
+    function apply(){
+      supertitle.textContent = '';
+      if (e.url) {
+        var nameLink = document.createElement('a');
+        nameLink.href = e.url; nameLink.target = '_blank'; nameLink.rel = 'noopener';
+        nameLink.textContent = e.name;
+        supertitle.appendChild(nameLink);
+      } else supertitle.textContent = e.name;
+      clearTimeout(fadeTimer); clearTimeout(cycleTimer);
+      panel.classList.remove('is-slow', 'is-cycling');
+      versions = versionsOf(e); held = false;
+      var start = startAt >= 0 && startAt < versions.length ? startAt : 0;
+      if (startAt >= 0) held = true;
+      firstHold = e.firstHold || 0;
+      hold = e.hold || 0;
+      // Article names beside the numerals, unless the entry asks for
+      // numerals alone (numeralsOnly: true).
+      numeralsOnly = !!e.numeralsOnly;
+      buildVersions();
+      renderVersion(start);
+      orgs.hidden = i !== about;
+      pages.forEach(function(el){ el.hidden = el.id !== e.page; });
+      panel.classList.toggle('is-article', !!e.page);
+      layout.classList.toggle('is-article', !!e.page);
+      if (e.page) layout.classList.remove('nav-awake');
+      if (i === about) countUp();
+      if (i !== about) pickOrg(-1);
+      panel.classList.toggle('is-quote', i !== home);
+      // On phones the menu sits below the definition: after a pick from it,
+      // bring the start of the new definition back into view.
+      if (!instant && panel.getBoundingClientRect().top < 0) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      panel.classList.remove('is-swapping');
+      schedule();
+    }
+    clearTimeout(swapTimer);
+    if (instant || (reduceMotion && reduceMotion.matches)) return apply();
+    panel.classList.add('is-swapping');
+    swapTimer = setTimeout(apply, 200);
+  }
+
+  // One menu button per entry: a name, or a section label.
+  function entryButton(entry, className){
+    var i = entries.length;
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = className;
+    var nameBox = document.createElement('span');
+    nameBox.className = 'thinker-name';
+    nameBox.setAttribute('data-name', entry.name);
+    var nameText = document.createElement('span');
+    nameText.className = 'thinker-text';
+    nameText.textContent = entry.name;
+    nameBox.appendChild(nameText);
+    b.appendChild(nameBox);
+    b.setAttribute('aria-pressed', 'false');
+    b.addEventListener('click', function(){ if (current !== i) show(i); });
+    entries.push(entry);
+    buttons.push(b);
+    return b;
+  }
+
+  var pages = [].slice.call(document.querySelectorAll('.essay'));
+  // Models of the Metacrisis heads the menu, in a section of its own.
+  (function(){
+    var section = document.createElement('li');
+    section.className = 'thinker-section thinker-section-page';
+    section.appendChild(entryButton(MODELS, 'thinker thinker-group'));
+    list.appendChild(section);
+  })();
+  var names = null;
+  THINKERS.forEach(function(t, n){
+    // A `group` starts a new section: its label, then its own list of names.
+    if (t.group || !names){
+      var section = document.createElement('li');
+      section.className = 'thinker-section';
+      if (t.group){
+        var g = GROUPS[t.group] || { text: '' };
+        section.appendChild(entryButton({ name: t.group, text: g.text, width: g.width }, 'thinker thinker-group'));
+      }
+      names = document.createElement('ol');
+      names.className = 'thinker-names';
+      section.appendChild(names);
+      list.appendChild(section);
+    }
+    if (n === 0) home = entries.length;
+    var li = document.createElement('li');
+    li.appendChild(entryButton(t, 'thinker'));
+    names.appendChild(li);
+  });
+
+  // The project's entry: the i button toggles it; "a project" opens it.
+  var info = document.getElementById('info-toggle');
+  var about = entries.length;
+
+  // The organisations row on the About entry.
+  var orgs = document.getElementById('orgs'), orgButtons = [], picked = -1;
+
+  // The counters: every theorist, and every definition (each theorist's own
+  // plus any in `also`).
+  var TOTALS = [
+    [document.getElementById('stat-theorists'), THINKERS.length],
+    [document.getElementById('stat-definitions'), THINKERS.reduce(function(n, t){ return n + 1 + (t.also ? t.also.length : 0); }, 0)]
+  ];
+  var countFrame;
+  function countUp(){
+    cancelAnimationFrame(countFrame);
+    if (reduceMotion && reduceMotion.matches) {
+      TOTALS.forEach(function(c){ c[0].textContent = c[1]; });
+      return;
+    }
+    var start = null, DURATION = 1200;
+    function step(now){
+      if (start === null) start = now;
+      var t = Math.min(1, (now - start) / DURATION), ease = 1 - Math.pow(1 - t, 3);
+      TOTALS.forEach(function(c){ c[0].textContent = Math.round(c[1] * ease); });
+      if (t < 1) countFrame = requestAnimationFrame(step);
+    }
+    countFrame = requestAnimationFrame(step);
+  }
+  // Hovering an organisation rings its theorists; leaving it restores the
+  // one picked by click or tap (which is how touch screens show them).
+  function ring(k){
+    orgButtons.forEach(function(b, j){ b.classList.toggle('is-ringed', j === k); });
+    var members = k < 0 ? [] : ORGS[k].members;
+    buttons.forEach(function(b, j){
+      if (b.classList.contains('thinker')) b.classList.toggle('is-org', members.indexOf(entries[j].name) >= 0);
+    });
+  }
+  function pickOrg(k){
+    picked = k;
+    orgButtons.forEach(function(b, j){ b.setAttribute('aria-pressed', String(j === k)); });
+    ring(k);
+  }
+  ORGS.forEach(function(o, k){
+    var li = document.createElement('li'), b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'org';
+    b.textContent = o.name;
+    b.setAttribute('aria-pressed', 'false');
+    b.addEventListener('click', function(){ pickOrg(picked === k ? -1 : k); });
+    b.addEventListener('pointerenter', function(e){ if (e.pointerType !== 'touch') ring(k); });
+    b.addEventListener('pointerleave', function(e){ if (e.pointerType !== 'touch') ring(picked); });
+    b.addEventListener('focus', function(){ ring(k); });
+    b.addEventListener('blur', function(){ ring(picked); });
+    li.appendChild(b);
+    document.getElementById('orgs-list').appendChild(li);
+    orgButtons.push(b);
+  });
+  entries.push(ABOUT);
+  buttons.push(info);
+  info.addEventListener('click', function(){ show(current === about ? home : about); });
+  document.getElementById('about-link').addEventListener('click', function(e){
+    e.preventDefault();
+    if (current !== about) show(about);
+  });
+
+  // The article: the page button toggles it.
+  var articleBtn = document.getElementById('article-toggle');
+  var article = entries.length;
+  entries.push(ARTICLE);
+  buttons.push(articleBtn);
+  articleBtn.addEventListener('click', function(){ show(current === article ? home : article); });
+  // On the article, the names menu wakes while the pointer is left of the
+  // text column.
+  document.addEventListener('pointermove', function(e){
+    var page = entries[current] && entries[current].page;
+    if (!page || e.pointerType === 'touch') return;
+    layout.classList.toggle('nav-awake', e.clientX < document.getElementById(page).getBoundingClientRect().left);
+  });
+  document.documentElement.addEventListener('mouseleave', function(){ layout.classList.remove('nav-awake'); });
+
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && current !== home) show(home);
+  });
+
+  window.addEventListener('popstate', function(){
+    var k = fromHash();
+    if (k !== current) return show(k, false, true, hashVersion);
+    // The same theorist: step to the numeral in the address, or, back on the
+    // bare address, let the definitions cycle again.
+    clearTimeout(cycleTimer);
+    if (hashVersion >= 0) { held = true; if (hashVersion !== version) fadeTo(hashVersion); }
+    else { held = false; schedule(); }
+  });
+
+  var first = fromHash();
+  show(first, true, true, hashVersion);
+})();
+
+// Dominoes: book-shaped bars that topple in a chain. Each bar has its own fall
+// direction, falls under gravity about its bottom corner and comes to rest
+// against its neighbour's actual outline, so they never pass through one
+// another. They appear twice: on the loading screen, where they fall once,
+// left to right; and on desktop in a row at the foot of the page, where they
+// cycle: left to right, right to left, both ends meeting in the middle, repeat.
+var W = 10, H = 50, P = 30, K = 60, PUSH = 0.8, STEP = 1 / 120;
+var reduceMotion = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)');
+
+function Chain(row){
+  var bars = [], frame = 0, order = 0, timers = [];
+
+  // Corners of bar b leaning by angle a: left-fallers pivot on their
+  // bottom-left corner, right-fallers on their bottom-right.
+  function corners(b, a){
+    var c = Math.cos(a), s = Math.sin(a);
+    if (b.d > 0){
+      var px = b.x + W;
+      return [[-W, 0], [0, 0], [0, H], [-W, H]].map(function(p){ return [px + p[0] * c + p[1] * s, -p[0] * s + p[1] * c]; });
+    }
+    return [[0, 0], [W, 0], [W, H], [0, H]].map(function(p){ return [b.x + p[0] * c - p[1] * s, p[0] * s + p[1] * c]; });
+  }
+  // Separating-axis test for two rectangles, allowing them to touch.
+  function overlap(A, B){
+    var rects = [A, B];
+    for (var r = 0; r < 2; r++) for (var k = 0; k < 4; k++){
+      var R = rects[r], p1 = R[k], p2 = R[(k + 1) % 4];
+      var ax = p1[1] - p2[1], ay = p2[0] - p1[0], len = Math.hypot(ax, ay);
+      var pa = A.map(function(p){ return p[0] * ax + p[1] * ay; });
+      var pb = B.map(function(p){ return p[0] * ax + p[1] * ay; });
+      if (Math.max.apply(null, pa) <= Math.min.apply(null, pb) + 0.3 * len ||
+          Math.max.apply(null, pb) <= Math.min.apply(null, pa) + 0.3 * len) return false;
+    }
+    return true;
+  }
+  // Furthest a bar can lean before touching the neighbour it falls towards
+  // (or lying flat at the end of the row).
+  function limit(j){
+    var b = bars[j], n = bars[j + b.d];
+    if (!n) return Math.PI / 2;
+    var nb = corners(n, n.t);
+    if (!overlap(corners(b, Math.PI / 2), nb)) return Math.PI / 2;
+    var lo = b.t, hi = Math.PI / 2;
+    for (var k = 0; k < 18; k++){ var m = (lo + hi) / 2; if (overlap(corners(b, m), nb)) hi = m; else lo = m; }
+    return lo;
+  }
+  // One physics step; returns true while anything is still moving. Each bar is
+  // updated after the neighbour it falls towards.
+  function step(){
+    var moving = false, seq = [], j;
+    for (j = 0; j < bars.length; j++) if (bars[j].d < 0) seq.push(j);
+    for (j = bars.length - 1; j >= 0; j--) if (bars[j].d > 0) seq.push(j);
+    seq.forEach(function(j){
+      var b = bars[j]; if (!b.active) return;
+      var before = b.t;
+      b.w += K * Math.sin(Math.max(b.t, 0.02)) * STEP;
+      var nt = b.t + b.w * STEP, lim = limit(j);
+      if (nt >= lim){
+        nt = lim;
+        var n = bars[j + b.d];
+        // Only a neighbour falling the same way is knocked on; head-on ones just meet.
+        if (n && n.d === b.d){ if (!n.active){ n.active = true; n.order = order++; } n.w = Math.max(n.w, b.w * PUSH); }
+        b.w = 0;
+      }
+      b.t = nt;
+      if (Math.abs(b.t - before) > 1e-5) moving = true;
+    });
+    return moving;
+  }
+  function render(){
+    bars.forEach(function(b){
+      b.el.style.transformOrigin = b.d > 0 ? '100% 100%' : '0 100%';
+      b.el.style.transform = 'rotate(' + (b.d > 0 ? b.t : -b.t) + 'rad)';
+    });
+  }
+  function later(fn, ms){ timers.push(setTimeout(fn, ms)); }
+  function stop(){ cancelAnimationFrame(frame); timers.forEach(clearTimeout); timers = []; }
+
+  // Lay out n bars (at most max), spaced symmetrically with a bar's length
+  // clear at each end, so the end bar can fall flat in either direction.
+  function build(max){
+    stop();
+    row.textContent = '';
+    row.classList.remove('is-rising');
+    var width = row.clientWidth;
+    var n = Math.min(max, Math.max(2, Math.floor((width - W - 2 * H) / P) + 1));
+    var margin = (width - W - (n - 1) * P) / 2;
+    bars = [];
+    for (var k = 0; k < n; k++){
+      var x = margin + k * P, el = document.createElement('span');
+      el.className = 'domino';
+      el.style.left = x + 'px';
+      row.appendChild(el);
+      bars.push({ el: el, x: x, d: 1, t: 0, w: 0, active: false, order: -1 });
+    }
+    render();
+  }
+
+  function kick(j){ bars[j].active = true; bars[j].w = 1.2; bars[j].order = order++; }
+  // Topple the row ('ltr', 'rtl' or 'meet'); done() once it has settled.
+  function fall(mode, done){
+    var N = bars.length, half = Math.floor(N / 2);
+    order = 0;
+    bars.forEach(function(b, j){
+      b.t = 0; b.w = 0; b.active = false; b.order = -1;
+      b.d = mode === 'ltr' ? 1 : mode === 'rtl' ? -1 :
+            j < half ? 1 : (N % 2 && j === half ? 0 : -1);   // an odd middle bar is hit from both sides and stays up
+    });
+    render();
+    if (mode === 'ltr') kick(0);
+    else if (mode === 'rtl') kick(N - 1);
+    else { kick(0); kick(N - 1); }
+    var last = performance.now(), acc = 0, calm = 0;
+    function tick(now){
+      acc += Math.min((now - last) / 1000, 1 / 20); last = now;
+      while (acc >= STEP){ calm = step() ? 0 : calm + 1; acc -= STEP; }
+      render();
+      if (calm < 30) frame = requestAnimationFrame(tick); else done();
+    }
+    frame = requestAnimationFrame(tick);
+  }
+  // Stand the row back up, the last to fall rising first; done() when upright.
+  function rise(done){
+    row.classList.add('is-rising');
+    var maxOrder = Math.max.apply(null, bars.map(function(b){ return b.order; }));
+    bars.forEach(function(b){ b.el.style.transitionDelay = (b.order < 0 ? 0 : (maxOrder - b.order) * 25) + 'ms'; });
+    bars.forEach(function(b){ b.t = 0; b.w = 0; b.active = false; });
+    render();
+    later(function(){
+      row.classList.remove('is-rising');
+      bars.forEach(function(b){ b.el.style.transitionDelay = ''; });
+      done();
+    }, 500 + bars.length * 25 + 100);
+  }
+
+  return { build: build, fall: fall, rise: rise, later: later, stop: stop };
+}
+
+(function(){
+  var ready = document.fonts ? document.fonts.ready : Promise.resolve();
+  var still = reduceMotion && reduceMotion.matches;
+
+  // The page row (desktop only): starts its cycle once the loading screen has gone.
+  var pageRow = document.getElementById('page-dominoes'), page = Chain(pageRow);
+  var SEQUENCE = ['ltr', 'rtl', 'meet'], turn = 0, pageOn = false;
+  function cycle(){
+    page.fall(SEQUENCE[turn % SEQUENCE.length], function(){
+      page.later(function(){ page.rise(function(){ turn++; page.later(cycle, 1000); }); }, 1250);
+    });
+  }
+  function startPage(){
+    page.stop();
+    if (innerWidth <= 900) { pageRow.textContent = ''; return; }
+    page.build(12);
+    turn = 0;
+    if (!still) page.later(cycle, 1200);
+  }
+  var resizeTimer;
+  window.addEventListener('resize', function(){
+    if (!pageOn) return;
+    clearTimeout(resizeTimer); resizeTimer = setTimeout(startPage, 150);
+  });
+
+  // The loading screen: one fall, left to right, then it fades away.
+  var loader = document.getElementById('loader'), intro = Chain(document.getElementById('loader-dominoes'));
+  var finished = false;
+  function finish(){
+    if (finished) return;
+    finished = true;
+    intro.stop();
+    loader.classList.add('is-done');
+    setTimeout(function(){ loader.remove(); }, 700);
+    document.dispatchEvent(new Event('site:ready'));
+    pageOn = true;
+    ready.then(startPage);
+  }
+  // A click or key skips it; it never stays up longer than a few seconds.
+  loader.addEventListener('click', finish);
+  document.addEventListener('keydown', finish, { once: true });
+  setTimeout(finish, 6000);
+  ready.then(function(){
+    if (finished) return;
+    intro.build(12);
+    if (still) return intro.later(finish, 400);
+    intro.later(function(){ intro.fall('ltr', function(){ intro.later(finish, 350); }); }, 350);
+  });
+})();
+</script>
+</body>
+</html>
