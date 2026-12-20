@@ -908,6 +908,13 @@ h1 { font-weight: 700; line-height: 1.02; letter-spacing: -.005em; font-size: cl
 .version-num { font-variant-numeric: normal; }
 .version-title { font-family: var(--sans); font-size: .9rem; font-weight: 500; letter-spacing: .02em; line-height: 1.4; padding-top: .2em; }
 .thinker.version::after { margin-top: .7em; }
+/* The numerals menu (right) set larger on desktop: the numerals, their
+   titles, and room for longer titles. */
+@media (min-width: 901px) {
+  .thinker.version { font-size: 1.4rem; }
+  .version-label { grid-template-columns: 2rem auto; max-width: 16rem; }
+  .version-title { font-size: 1.05rem; }
+}
 
 /* About: labels in Plex, the organisations ringed in the accent. */
 .orgs-label, .stat-label { font-family: var(--sans); font-style: normal; font-size: .92rem; font-weight: 500; letter-spacing: .04em; color: var(--ink-soft); }
