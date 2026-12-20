@@ -311,6 +311,15 @@ body {
   transition: opacity .6s ease, visibility 0s linear .6s;
 }
 .loader.is-done { opacity: 0; visibility: hidden; }
+/* The topography behind the loading screen: the same drifting lines as the
+   page, fading to a whisper behind the falling books. */
+.loader-topo {
+  position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;
+  -webkit-mask-image: radial-gradient(ellipse 26% 18% at 50% 50%, rgba(0,0,0,.12) 0, rgba(0,0,0,.12) 45%, #000 100%);
+  mask-image: radial-gradient(ellipse 26% 18% at 50% 50%, rgba(0,0,0,.12) 0, rgba(0,0,0,.12) 45%, #000 100%);
+}
+.loader-dominoes { z-index: 1; }
+@media (max-width: 900px) { .loader-topo { opacity: .55; } }
 .loader-dominoes {
   --scale: 1.6;
   position: relative;
@@ -964,7 +973,7 @@ h1 { font-weight: 700; line-height: 1.02; letter-spacing: -.005em; font-size: cl
 </head>
 <body>
 <div id="topo" aria-hidden="true"><canvas></canvas></div>
-<div class="loader" id="loader" aria-hidden="true"><div class="dominoes loader-dominoes" id="loader-dominoes"></div></div>
+<div class="loader" id="loader" aria-hidden="true"><canvas class="loader-topo" id="loader-topo"></canvas><div class="dominoes loader-dominoes" id="loader-dominoes"></div></div>
 <button class="info-toggle" id="info-toggle" type="button" aria-label="About this project" aria-pressed="false" title="About this project">
   <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40"/><circle class="fill" cx="50" cy="31" r="4.5"/><line x1="50" y1="44" x2="50" y2="72"/></svg>
 </button>
@@ -1979,6 +1988,12 @@ function Chain(row){
       ctx.stroke();
     }
     ctx.globalAlpha = 1;
+    // While the loading screen is up, it shows the same frame.
+    var lc = document.getElementById('loader-topo');
+    if (lc) {
+      if (lc.width !== cv.width || lc.height !== cv.height) { lc.width = cv.width; lc.height = cv.height; }
+      var lx = lc.getContext('2d'); lx.clearRect(0, 0, lc.width, lc.height); lx.drawImage(cv, 0, 0);
+    }
   }
   function shove(age){ return (1 - Math.exp(-age * 12)) * Math.exp(-age * 1.3); }
   function live(){ return !document.hidden; }
