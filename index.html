@@ -22,20 +22,20 @@
 <meta name="twitter:title" content="The Metacrisis">
 <meta name="twitter:description" content="Definitions of the metacrisis from the theorists who have employed the concept, read side by side. A project by Max Ramsahoye.">
 <meta name="twitter:image" content="https://maxramsahoye.github.io/themetacrisisdefined/preview-card.png?v=2">
-<meta name="theme-color" content="#151515">
+<meta name="theme-color" content="#161f36">
 <link rel="canonical" href="https://maxramsahoye.github.io/themetacrisisdefined/">
 <link id="favicon-png" rel="icon" type="image/png" sizes="32x32" href="favicon-light.png">
 <link id="favicon-svg" rel="icon" type="image/svg+xml" href="favicon-light.svg">
 <script>
 /* v.3: the layout of v.1 in the look of v.2 (the Civilisational Map).
    Earlier designs are kept at /v1/ and /v2/.
-   Five themes: white, charcoal, sepia, blue and black. With no saved choice,
-   the device's light/dark setting picks white or blue, as on the main site,
-   and the page follows it if it changes.
+   Five themes: white, charcoal, sepia, blue and black. With no saved choice
+   the page opens in blue, whatever the device's light/dark setting.
    The favicon M is black on the light pair, white on the dark pair. */
 var THEMES = ['light', 'dark', 'sepia', 'midnight', 'black'];
-var systemDark = window.matchMedia && matchMedia('(prefers-color-scheme: dark)');
-function systemTheme(){ return systemDark && systemDark.matches ? 'midnight' : 'light'; }
+// The device's setting is not followed: blue is the default for everyone.
+var systemDark = null;
+function systemTheme(){ return 'midnight'; }
 function setFavicon(theme){
   var tone = theme === 'dark' || theme === 'midnight' || theme === 'black' ? 'dark' : 'light';
   document.getElementById('favicon-png').href = 'favicon-' + tone + '.png';
