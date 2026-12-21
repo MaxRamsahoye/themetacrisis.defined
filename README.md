@@ -1,2 +1,2 @@
 # themetacrisisdefined
-https://maxramsahoye.github.io/themetacrisisdefined
+https://maxramsahoye.github.io/themetacrisis.defined
