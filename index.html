@@ -29,10 +29,10 @@
 <script>
 /* v.3: the layout of v.1 in the look of v.2 (the Civilisational Map).
    Earlier designs are kept at /v1/ and /v2/.
-   Five themes: white, charcoal, sepia, blue and black. With no saved choice
+   Five themes: white, sepia, blue, charcoal and black. With no saved choice
    the page opens in blue, whatever the device's light/dark setting.
    The favicon M is black on the light pair, white on the dark pair. */
-var THEMES = ['light', 'dark', 'sepia', 'midnight', 'black'];
+var THEMES = ['light', 'sepia', 'midnight', 'dark', 'black'];
 // The device's setting is not followed: blue is the default for everyone.
 var systemDark = null;
 function systemTheme(){ return 'midnight'; }
@@ -980,7 +980,7 @@ h1 { font-weight: 700; line-height: 1.02; letter-spacing: -.005em; font-size: cl
 <button class="article-toggle" id="article-toggle" type="button" aria-label="Article: What is the Metacrisis and What Should it Be?" aria-pressed="false" title="Article">
   <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M26 10 H61 L76 25 V90 H26 Z"/><path d="M61 10 V25 H76"/><line x1="37" y1="44" x2="65" y2="44"/><line x1="37" y1="56" x2="65" y2="56"/><line x1="37" y1="68" x2="65" y2="68"/><line x1="37" y1="80" x2="54" y2="80"/></svg>
 </button>
-<button class="theme-toggle" id="theme-toggle" type="button" aria-label="Change theme (white, charcoal, sepia, blue, black)" aria-keyshortcuts="T" title="Change theme (T)">
+<button class="theme-toggle" id="theme-toggle" type="button" aria-label="Change theme (white, sepia, blue, charcoal, black)" aria-keyshortcuts="T" title="Change theme (T)">
   <svg class="i-light" viewBox="-3.7 -3.7 107.3 107.3" aria-hidden="true"><circle cx="50" cy="50" r="18"/><line x1="81.0" y1="50.0" x2="94.0" y2="50.0"/><line x1="71.9" y1="71.9" x2="81.1" y2="81.1"/><line x1="50.0" y1="81.0" x2="50.0" y2="94.0"/><line x1="28.1" y1="71.9" x2="18.9" y2="81.1"/><line x1="19.0" y1="50.0" x2="6.0" y2="50.0"/><line x1="28.1" y1="28.1" x2="18.9" y2="18.9"/><line x1="50.0" y1="19.0" x2="50.0" y2="6.0"/><line x1="71.9" y1="28.1" x2="81.1" y2="18.9"/></svg>
   <svg class="i-dark" viewBox="-5.4 2.6 102.9 102.9" aria-hidden="true"><path class="fill" d="M40.3 18.4 A36 36 0 1 0 81.6 59.7 A30 30 0 0 1 40.3 18.4 Z"/></svg>
   <svg class="i-sepia" viewBox="-3.7 -3.7 107.3 107.3" aria-hidden="true"><circle class="fill" cx="50" cy="50" r="21.5"/><line x1="81.0" y1="50.0" x2="94.0" y2="50.0"/><line x1="71.9" y1="71.9" x2="81.1" y2="81.1"/><line x1="50.0" y1="81.0" x2="50.0" y2="94.0"/><line x1="28.1" y1="71.9" x2="18.9" y2="81.1"/><line x1="19.0" y1="50.0" x2="6.0" y2="50.0"/><line x1="28.1" y1="28.1" x2="18.9" y2="18.9"/><line x1="50.0" y1="19.0" x2="50.0" y2="6.0"/><line x1="71.9" y1="28.1" x2="81.1" y2="18.9"/></svg>
@@ -1287,7 +1287,7 @@ var Piano = (function(){
 
   var NAMES = { light: 'white', dark: 'charcoal', sepia: 'sepia', midnight: 'blue', black: 'black' };
   function sync(){
-    btn.setAttribute('aria-label', 'Change theme (now ' + NAMES[root.getAttribute('data-theme')] + '; white, charcoal, sepia, blue, black)');
+    btn.setAttribute('aria-label', 'Change theme (now ' + NAMES[root.getAttribute('data-theme')] + '; white, sepia, blue, charcoal, black)');
   }
   function toggleTheme(){
     var next = THEMES[(THEMES.indexOf(root.getAttribute('data-theme')) + 1) % THEMES.length];
