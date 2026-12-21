@@ -1253,7 +1253,21 @@ var Piano = (function(){
     voice(ctx, bus, freqOf(CLICK_CHORD[1]), t + 0.03, 0.16, 2.4);
   }
 
-  return { unlock: unlock, hover: hover, click: click };
+  // Anywhere else (open ground, text, the map), as on maxramsahoye.github.io/max:
+  // one low, soft note wandering through the bottom of the scale (G3 A3 C4 D4
+  // E4), so links and buttons keep their own chord. Rapid clicks are spaced.
+  var GROUND_NOTES = [55, 57, 60, 62, 64], groundIdx = 2, lastGroundAt = 0;
+  function ground(){
+    if (!unlock()) return;
+    var now = performance.now();
+    if (now - lastGroundAt < 150) return;
+    lastGroundAt = now;
+    var moves = [-1, 1, -2, 2];
+    groundIdx = Math.min(GROUND_NOTES.length - 1, Math.max(0, groundIdx + moves[Math.floor(Math.random() * moves.length)]));
+    voice(ctx, bus, freqOf(GROUND_NOTES[groundIdx]), ctx.currentTime + 0.01, 0.17, 3);
+  }
+
+  return { unlock: unlock, hover: hover, click: click, ground: ground };
 })();
 
 (function(){
@@ -1309,6 +1323,7 @@ var Piano = (function(){
 
   document.addEventListener('click', function(e){
     if (e.target.closest && e.target.closest(CLICKABLE)) Piano.click();
+    else Piano.ground();
   });
 
   sync();
