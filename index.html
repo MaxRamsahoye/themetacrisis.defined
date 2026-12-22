@@ -963,7 +963,7 @@ html.menus-auto.hide-top #cue-top { opacity: 1; pointer-events: auto; }
 html.menus-auto.hide-right:has(.versions:not(.is-empty)) #cue-right { opacity: 1; pointer-events: auto; }
 
 /* The cycling clock above the numerals: the ring fills (and the hand turns)
-   over each definition's time; it is hidden when the definitions don't cycle. */
+   over each definition's time; stopped, it shows empty. */
 .cycle-clock {
   width: 1.2rem; height: 1.2rem; margin: auto 0 .5rem 3.05rem; flex: none;
   overflow: visible; transition: opacity .4s ease;
@@ -1615,9 +1615,11 @@ var ARTICLE = {
     clockArc.style.animation = 'clock-fill ' + ms + 'ms linear forwards';
     clockHand.style.animation = 'clock-turn ' + ms + 'ms linear forwards';
   }
-  function clockStop(hide){
+  // Stopped (nothing cycling, or not yet started), the clock stays in view,
+  // empty, whenever the right menu is.
+  function clockStop(){
     [clockArc, clockHand].forEach(function(el){ el.style.animation = 'none'; });
-    clock.classList.toggle('is-off', !!hide);
+    clock.classList.remove('is-off');
   }
   function schedule(){
     clearTimeout(cycleTimer);
