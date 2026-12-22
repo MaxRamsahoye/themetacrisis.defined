@@ -1800,7 +1800,7 @@ var ARTICLE = {
   }
 
   var pages = [].slice.call(document.querySelectorAll('.essay'));
-  // Models of the Metacrisis heads the menu, in a section of its own.
+  // About the Project and Models of the Metacrisis head the menu, in a section of their own.
   // About the Project sits above it: a second way into the i button's entry,
   // lit whenever that entry is open.
   (function(){
@@ -1815,11 +1815,7 @@ var ARTICLE = {
     new MutationObserver(function(){ b.setAttribute('aria-pressed', info.getAttribute('aria-pressed')); })
       .observe(info, { attributes: true, attributeFilter: ['aria-pressed'] });
     section.appendChild(b);
-    list.appendChild(section);
-  })();
-  (function(){
-    var section = document.createElement('li');
-    section.className = 'thinker-section thinker-section-page';
+    // Models of the Metacrisis shares its section (and vertical rule).
     section.appendChild(entryButton(MODELS, 'thinker thinker-group'));
     list.appendChild(section);
   })();
