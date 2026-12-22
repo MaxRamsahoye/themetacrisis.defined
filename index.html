@@ -1613,7 +1613,7 @@ var ARTICLE = {
       fadeTimer = setTimeout(function(){ panel.classList.remove('is-slow'); schedule(); }, 650);
     }, 600);
   }
-  // Cycling: each definition stays 15s (an entry's `hold` can change that).
+  // Cycling: each definition stays 20s (an entry's `hold` can change that).
   // The pointer doesn't pause it; it stops once a numeral is picked. No cycling with reduced
   // motion.
   // An entry's `firstHold` (ms) replaces the first definition's time when
@@ -1640,7 +1640,7 @@ var ARTICLE = {
     if (versions.length < 2 || held || (reduceMotion && reduceMotion.matches)) return clockStop(true);
     if (paused || !siteReady) return clockStop(false);
     // An entry's `hold` (ms) fixes each definition's time after that.
-    var wait = firstHold && version === 0 ? firstHold : hold || 15000;
+    var wait = firstHold && version === 0 ? firstHold : hold || 20000;
     clockRun(wait);
     cycleTimer = setTimeout(function(){
       firstHold = 0; fadeTo((version + 1) % versions.length);
