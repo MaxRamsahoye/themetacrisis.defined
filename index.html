@@ -993,6 +993,14 @@ html.menus-auto.hide-right:has(.versions:not(.is-empty)) #cue-right { opacity: 1
 .wordmark-row { display: flex; align-items: center; gap: .3rem; }
 .masthead .info-toggle { position: relative; top: auto; right: auto; flex: none; width: 2.25rem; height: 2.25rem; z-index: auto; }
 
+/* The names menu (left) in the secondary face, as the right menu's titles. */
+.thinkers .thinker { font-family: var(--sans); font-size: .98rem; letter-spacing: .01em; }
+.thinkers .thinker.thinker-group { font-weight: 600; }
+.thinkers .thinker-group .thinker-name::after,
+.thinkers .thinker-group[aria-pressed="true"] .thinker-name { font-weight: 600; }
+.thinkers .thinker[aria-pressed="true"] .thinker-name { font-weight: 600; }
+.thinkers .thinker-name::after { font-weight: 600; }
+
 /* A category's theorists, in the right menu: names alone, no numerals. */
 .version.is-member .version-label { grid-template-columns: auto; }
 
