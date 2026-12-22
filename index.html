@@ -898,8 +898,10 @@ h1 {
 .map-toggle[aria-pressed="false"] .off, .dominoes-toggle[aria-pressed="false"] .off { display: inline; }
 .map-toggle[aria-pressed="false"], .dominoes-toggle[aria-pressed="false"] { opacity: .6; }
 .map-toggle[aria-pressed="false"]:hover, .dominoes-toggle[aria-pressed="false"]:hover { opacity: 1; }
-.no-map #topo, .no-map .loader-topo { display: none; }
-.no-dominoes .page-dominoes { visibility: hidden; }
+/* The switches fade the map and the dominoes out and back in. */
+#topo, .loader-topo, .page-dominoes { transition: opacity .6s ease, visibility 0s linear 0s; }
+html.no-map #topo, html.no-map .loader-topo,
+html.no-dominoes .page-dominoes { opacity: 0; visibility: hidden; transition: opacity .6s ease, visibility 0s linear .6s; }
 .no-dominoes .loader { display: none; }
 
 /* The epigraph sits in the masthead, above the wordmark, on one line. It
@@ -2035,7 +2037,10 @@ function Chain(row){
     domBtn.setAttribute('aria-pressed', String(on));
     try { localStorage.setItem('site-dominoes', on ? 'on' : 'off'); } catch (e) {}
     if (!pageOn) return;
-    if (on) startPage(); else { page.stop(); pageRow.textContent = ''; }
+    // Off: the row fades out first, then stops and clears.
+    clearTimeout(domBtn.t);
+    if (on) { if (!pageRow.childElementCount) startPage(); }
+    else domBtn.t = setTimeout(function(){ if (!domOn()) { page.stop(); pageRow.textContent = ''; } }, 650);
   });
 
   var loader = document.getElementById('loader'), intro = Chain(document.getElementById('loader-dominoes'));
@@ -2188,7 +2193,8 @@ function Chain(row){
     }
   }
   function shove(age){ return (1 - Math.exp(-age * 12)) * Math.exp(-age * 1.3); }
-  function live(){ return !document.hidden && !root.classList.contains('no-map'); }
+  var fading = false;  // the map keeps moving while it fades out
+  function live(){ return !document.hidden && (fading || !root.classList.contains('no-map')); }
   function moving(){ return !(reduce && reduce.matches); }
   function loop(now){
     raf = 0;
@@ -2228,7 +2234,9 @@ function Chain(row){
     root.classList.toggle('no-map', !on);
     mapBtn.setAttribute('aria-pressed', String(on));
     try { localStorage.setItem('site-map', on ? 'on' : 'off'); } catch (e) {}
-    if (on) { prev = 0; size(); start(); }
+    clearTimeout(mapBtn.t);
+    if (on) { fading = false; prev = 0; size(); start(); }
+    else { fading = true; mapBtn.t = setTimeout(function(){ fading = false; }, 650); }
   });
   new MutationObserver(function(){ prev = 0; start(); }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
   document.addEventListener('visibilitychange', function(){ prev = 0; start(); });
