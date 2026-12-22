@@ -54,11 +54,13 @@ function setFavicon(theme){
   var theme = THEMES.indexOf(saved) >= 0 ? saved : systemTheme();
   document.documentElement.setAttribute('data-theme', theme);
   setFavicon(theme);
-  // The map background and the dominoes can each be switched off (the two
-  // buttons beside the i); the choice is remembered.
+  // The map background and the dominoes can each be switched (the two
+  // buttons beside the i); the choice is remembered. The map starts on, the
+  // dominoes off.
+  document.documentElement.classList.add('no-dominoes');
   try {
     if (localStorage.getItem('site-map') === 'off') document.documentElement.classList.add('no-map');
-    if (localStorage.getItem('site-dominoes') === 'off') document.documentElement.classList.add('no-dominoes');
+    if (localStorage.getItem('site-dominoes') === 'on') document.documentElement.classList.remove('no-dominoes');
   } catch (e) {}
 })();
 </script>
