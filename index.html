@@ -962,6 +962,22 @@ html.menus-auto.hide-left #cue-left,
 html.menus-auto.hide-top #cue-top { opacity: 1; pointer-events: auto; }
 html.menus-auto.hide-right:has(.versions:not(.is-empty)) #cue-right { opacity: 1; pointer-events: auto; }
 
+/* The cycling clock above the numerals: the ring fills (and the hand turns)
+   over each definition's time; it empties while paused and is hidden when
+   the definitions don't cycle. */
+.cycle-clock {
+  width: 1.2rem; height: 1.2rem; margin: auto 0 .5rem 3.05rem; flex: none;
+  overflow: visible; transition: opacity .4s ease;
+}
+.cycle-clock + .version-list { margin-top: 0; }
+.cycle-clock.is-off { opacity: 0; }
+.cycle-clock circle { fill: none; stroke-width: 1.4; vector-effect: non-scaling-stroke; }
+.cycle-clock .track { stroke: var(--rule); }
+.cycle-clock .arc { stroke: var(--ink-soft); stroke-dasharray: 1; stroke-dashoffset: 1; transform: rotate(-90deg); transform-origin: 10px 10px; }
+.cycle-clock .hand { stroke: var(--ink-soft); stroke-width: 1.4; stroke-linecap: round; vector-effect: non-scaling-stroke; transform-origin: 10px 10px; }
+@keyframes clock-fill { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes clock-turn { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
 /* A category's theorists, in the right menu: names alone, no numerals. */
 .version.is-member .version-label { grid-template-columns: auto; }
 
@@ -1250,6 +1266,7 @@ h1 { font-weight: 700; line-height: 1.02; letter-spacing: -.005em; font-size: cl
     </div>
   </main>
   <nav class="versions is-empty" id="versions" aria-label="Definitions by this theorist">
+    <svg class="cycle-clock is-off" id="cycle-clock" viewBox="0 0 20 20" aria-hidden="true"><circle class="track" cx="10" cy="10" r="8"/><circle class="arc" cx="10" cy="10" r="8" pathLength="1"/><line class="hand" x1="10" y1="10" x2="10" y2="4.5"/></svg>
     <ol class="thinker-names version-list" id="version-list"></ol>
   </nav>
   <div class="dominoes page-dominoes" id="page-dominoes" aria-hidden="true"></div>
@@ -1550,7 +1567,7 @@ var ARTICLE = {
       label.appendChild(title);
       b.appendChild(label);
       b.addEventListener('click', function(){
-        held = true; clearTimeout(cycleTimer);
+        held = true; clearTimeout(cycleTimer); clockStop(true);
         var hash = versionSlug(entries[current], k);
         if (hash !== location.hash) history.pushState(null, '', hash);
         if (k !== version) fadeTo(k);
@@ -1571,25 +1588,41 @@ var ARTICLE = {
       fadeTimer = setTimeout(function(){ panel.classList.remove('is-slow'); schedule(); }, 650);
     }, 600);
   }
-  // Cycling: each definition stays long enough to be read (about 0.4s a word,
-  // at least 15s). It pauses while the pointer is over the definition or the
+  // Cycling: each definition stays 15s (an entry's `hold` can change that). It pauses while the pointer is over the definition or the
   // numerals, and stops once a numeral is picked. No cycling with reduced
   // motion.
   // An entry's `firstHold` (ms) replaces the first definition's time when
   // the entry opens, counted from when the loading screen has gone.
   var firstHold = 0, hold = 0, siteReady = !document.getElementById('loader');
   document.addEventListener('site:ready', function(){ siteReady = true; schedule(); });
+  var clock = document.getElementById('cycle-clock');
+  var clockArc = clock.querySelector('.arc'), clockHand = clock.querySelector('.hand');
+  function clockRun(ms){
+    clock.classList.remove('is-off');
+    [clockArc, clockHand].forEach(function(el){ el.style.animation = 'none'; });
+    clock.getBoundingClientRect();
+    clockArc.style.animation = 'clock-fill ' + ms + 'ms linear forwards';
+    clockHand.style.animation = 'clock-turn ' + ms + 'ms linear forwards';
+  }
+  function clockStop(hide){
+    [clockArc, clockHand].forEach(function(el){ el.style.animation = 'none'; });
+    clock.classList.toggle('is-off', !!hide);
+  }
   function schedule(){
     clearTimeout(cycleTimer);
-    if (versions.length < 2 || paused || held || (reduceMotion && reduceMotion.matches)) return;
-    if (!siteReady) return;
-    var words = definition.textContent.split(/\s+/).length;
+    if (versions.length < 2 || held || (reduceMotion && reduceMotion.matches)) return clockStop(true);
+    if (paused || !siteReady) return clockStop(false);
     // An entry's `hold` (ms) fixes each definition's time after that.
-    var wait = firstHold && version === 0 ? firstHold : hold || Math.max(15000, words * 400);
-    cycleTimer = setTimeout(function(){ firstHold = 0; fadeTo((version + 1) % versions.length); }, wait);
+    var wait = firstHold && version === 0 ? firstHold : hold || 15000;
+    clockRun(wait);
+    cycleTimer = setTimeout(function(){
+      firstHold = 0; fadeTo((version + 1) % versions.length);
+      // The right menu wakes to show the numeral moving on.
+      document.dispatchEvent(new Event('site:cycle'));
+    }, wait);
   }
   [panel, versionNav].forEach(function(el){
-    el.addEventListener('pointerenter', function(e){ if (e.pointerType !== 'touch') { paused = true; clearTimeout(cycleTimer); } });
+    el.addEventListener('pointerenter', function(e){ if (e.pointerType !== 'touch') { paused = true; clearTimeout(cycleTimer); clockStop(false); } });
     el.addEventListener('pointerleave', function(e){ if (e.pointerType !== 'touch') { paused = false; schedule(); } });
   });
 
@@ -1894,7 +1927,7 @@ var ARTICLE = {
     // The same theorist: step to the numeral in the address, or, back on the
     // bare address, let the definitions cycle again.
     clearTimeout(cycleTimer);
-    if (hashVersion >= 0) { held = true; if (hashVersion !== version) fadeTo(hashVersion); }
+    if (hashVersion >= 0) { held = true; clearTimeout(cycleTimer); clockStop(true); if (hashVersion !== version) fadeTo(hashVersion); }
     else { held = false; schedule(); }
   });
 
@@ -2160,6 +2193,7 @@ function Chain(row){
   // fades again 3s later unless the pointer is there.
   function wakeRight(){ if (!enabled()) return; show('right'); if (!state.right) later('right'); }
   window.addEventListener('hashchange', wakeRight);
+  document.addEventListener('site:cycle', wakeRight);
   document.querySelector('.thinkers').addEventListener('click', function(e){ if (e.target.closest('a, button')) setTimeout(wakeRight, 0); });
   document.addEventListener('site:ready', function(){ ready = true; start(); });
   if (ready) start();
