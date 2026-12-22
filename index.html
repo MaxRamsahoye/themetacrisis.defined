@@ -1736,6 +1736,22 @@ var ARTICLE = {
 
   var pages = [].slice.call(document.querySelectorAll('.essay'));
   // Models of the Metacrisis heads the menu, in a section of its own.
+  // About the Project sits above it: a second way into the i button's entry,
+  // lit whenever that entry is open.
+  (function(){
+    var section = document.createElement('li');
+    section.className = 'thinker-section thinker-section-page';
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'thinker thinker-group'; b.id = 'about-menu';
+    b.innerHTML = '<span class="thinker-name" data-name="About the Project"><span class="thinker-text">About the Project</span></span>';
+    b.setAttribute('aria-pressed', 'false');
+    b.addEventListener('click', function(){ if (current !== about) show(about); });
+    var info = document.getElementById('info-toggle');
+    new MutationObserver(function(){ b.setAttribute('aria-pressed', info.getAttribute('aria-pressed')); })
+      .observe(info, { attributes: true, attributeFilter: ['aria-pressed'] });
+    section.appendChild(b);
+    list.appendChild(section);
+  })();
   (function(){
     var section = document.createElement('li');
     section.className = 'thinker-section thinker-section-page';
