@@ -904,7 +904,6 @@ h1 {
 #topo, .loader-topo, .page-dominoes { transition: opacity .6s ease, visibility 0s linear 0s; }
 html.no-map #topo, html.no-map .loader-topo,
 html.no-dominoes .page-dominoes { opacity: 0; visibility: hidden; transition: opacity .6s ease, visibility 0s linear .6s; }
-.no-dominoes .loader { display: none; }
 
 /* The epigraph sits in the masthead, above the wordmark, on one line. It
    may run wider than the wordmark; on a phone it narrows to fit. */
@@ -947,6 +946,8 @@ html.no-dominoes .page-dominoes { opacity: 0; visibility: hidden; transition: op
 .menu-cue:focus-visible { outline: 2px solid var(--ink-soft); outline-offset: 3px; }
 .menu-cue svg { width: 1.15rem; height: 1.15rem; fill: none; stroke: currentColor; stroke-width: 1.4px; overflow: visible; }
 .menu-cue svg * { vector-effect: non-scaling-stroke; }
+#cue-left, #cue-right { width: 3.125rem; height: 3.125rem; }
+#cue-left svg, #cue-right svg { width: 1.44rem; height: 1.44rem; }  /* 1.25x the hamburger's */
 #cue-left { left: 1rem; top: 50%; transform: translateY(-50%); }
 #cue-right { right: 1rem; top: 50%; transform: translateY(-50%); }
 #cue-top { right: 1.25rem; top: 1.25rem; }
@@ -2065,8 +2066,8 @@ function Chain(row){
   });
 
   // The loading screen: one fall, left to right, then it fades away.
-  // The dominoes switch: off, the page row stops and clears (and later visits
-  // skip the loading screen); on, it starts again.
+  // The dominoes switch: off, the page row stops and clears;
+  // on, it starts again. The loading screen shows either way.
   var domBtn = document.getElementById('dominoes-toggle');
   function domOn(){ return !document.documentElement.classList.contains('no-dominoes'); }
   domBtn.setAttribute('aria-pressed', String(domOn()));
@@ -2094,7 +2095,6 @@ function Chain(row){
     pageOn = true;
     ready.then(function(){ if (domOn()) startPage(); });
   }
-  if (!domOn()) { finish(); return; }
   // A click or key skips it; it never stays up longer than a few seconds.
   loader.addEventListener('click', finish);
   document.addEventListener('keydown', finish, { once: true });
