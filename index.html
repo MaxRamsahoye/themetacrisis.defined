@@ -963,8 +963,7 @@ html.menus-auto.hide-top #cue-top { opacity: 1; pointer-events: auto; }
 html.menus-auto.hide-right:has(.versions:not(.is-empty)) #cue-right { opacity: 1; pointer-events: auto; }
 
 /* The cycling clock above the numerals: the ring fills (and the hand turns)
-   over each definition's time; it empties while paused and is hidden when
-   the definitions don't cycle. */
+   over each definition's time; it is hidden when the definitions don't cycle. */
 .cycle-clock {
   width: 1.2rem; height: 1.2rem; margin: auto 0 .5rem 3.05rem; flex: none;
   overflow: visible; transition: opacity .4s ease;
@@ -1601,8 +1600,7 @@ var ARTICLE = {
     }, 600);
   }
   // Cycling: each definition stays 15s (an entry's `hold` can change that).
-  // It pauses while the pointer is over the definition (not the numerals),
-  // and stops once a numeral is picked. No cycling with reduced
+  // The pointer doesn't pause it; it stops once a numeral is picked. No cycling with reduced
   // motion.
   // An entry's `firstHold` (ms) replaces the first definition's time when
   // the entry opens, counted from when the loading screen has gone.
@@ -1634,10 +1632,6 @@ var ARTICLE = {
       document.dispatchEvent(new Event('site:cycle'));
     }, wait);
   }
-  [panel].forEach(function(el){
-    el.addEventListener('pointerenter', function(e){ if (e.pointerType !== 'touch') { paused = true; clearTimeout(cycleTimer); clockStop(false); } });
-    el.addEventListener('pointerleave', function(e){ if (e.pointerType !== 'touch') { paused = false; schedule(); } });
-  });
 
   function render(t){
     // Keep the last two words together so one never sits alone on a line.
