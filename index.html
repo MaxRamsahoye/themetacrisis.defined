@@ -54,6 +54,12 @@ function setFavicon(theme){
   var theme = THEMES.indexOf(saved) >= 0 ? saved : systemTheme();
   document.documentElement.setAttribute('data-theme', theme);
   setFavicon(theme);
+  // The map background and the dominoes can each be switched off (the two
+  // buttons beside the i); the choice is remembered.
+  try {
+    if (localStorage.getItem('site-map') === 'off') document.documentElement.classList.add('no-map');
+    if (localStorage.getItem('site-dominoes') === 'off') document.documentElement.classList.add('no-dominoes');
+  } catch (e) {}
 })();
 </script>
 <style>
@@ -856,9 +862,9 @@ h1 {
 /* The article hidden (html.no-article): no button, no links to it, and the
    wordmark and epigraph take back the button's room. */
 .no-article .article-toggle, .no-article .source-more, .no-article .article-mention { display: none; }
-.no-article .wordmark { font-size: clamp(.95rem, calc((100vw - 8.75rem) / 8.5), 2rem); }
+.no-article .wordmark { font-size: clamp(.8rem, calc((100vw - 13.75rem) / 8.5), 2rem); }
 @media (min-width: 901px) and (max-width: 1219px) {
-  .no-article .epigraph { right: 7rem; }
+  .no-article .epigraph { right: 12rem; }
 }
 
 /* Phones: larger description and source for easier reading. */
@@ -866,6 +872,30 @@ h1 {
   .definition { font-size: 1.375rem; }
   .source { font-size: 1.1rem; }
 }
+/* The map and dominoes switches: left of the i (and of the article button,
+   when it shows). Switched off, the icon dims and a stroke crosses it. */
+.map-toggle, .dominoes-toggle {
+  position: fixed; top: 1.25rem; z-index: 10; width: 2.5rem; height: 2.5rem;
+  display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%;
+  background: transparent; color: var(--ink-soft); transition: color .2s ease;
+}
+.map-toggle { right: 8.75rem; }
+.dominoes-toggle { right: 11.25rem; }
+.no-article .map-toggle { right: 6.25rem; }
+.no-article .dominoes-toggle { right: 8.75rem; }
+.map-toggle:hover, .dominoes-toggle:hover { color: var(--ink); }
+.map-toggle:focus-visible, .dominoes-toggle:focus-visible { outline: 2px solid var(--ink-soft); outline-offset: 3px; }
+.map-toggle svg, .dominoes-toggle svg { width: 1.15rem; height: 1.15rem; fill: none; stroke: currentColor; stroke-width: 1.4px; stroke-linejoin: miter; overflow: visible; }
+.map-toggle svg *, .dominoes-toggle svg * { vector-effect: non-scaling-stroke; }
+.dominoes-toggle .fill { fill: currentColor; stroke: none; }
+.map-toggle .off, .dominoes-toggle .off { display: none; }
+.map-toggle[aria-pressed="false"] .off, .dominoes-toggle[aria-pressed="false"] .off { display: inline; }
+.map-toggle[aria-pressed="false"], .dominoes-toggle[aria-pressed="false"] { opacity: .6; }
+.map-toggle[aria-pressed="false"]:hover, .dominoes-toggle[aria-pressed="false"]:hover { opacity: 1; }
+.no-map #topo, .no-map .loader-topo { display: none; }
+.no-dominoes .page-dominoes { visibility: hidden; }
+.no-dominoes .loader { display: none; }
+
 /* ---------- v.3: the look of v.2 ---------- */
 /* Interface labels in IBM Plex, as on the Map: the credit, the path above each
    definition, the numerals' titles, the About entry's labels. */
@@ -934,7 +964,7 @@ h1 { font-weight: 700; line-height: 1.02; letter-spacing: -.005em; font-size: cl
 .essay-models a.model-name { color: var(--accent); text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent); }
 
 /* The press: a squeeze and an expanding ring in the theme's accent. */
-.theme-toggle.pressed, .info-toggle.pressed, .article-toggle.pressed { color: var(--accent); }
+.theme-toggle.pressed, .info-toggle.pressed, .article-toggle.pressed, .map-toggle.pressed, .dominoes-toggle.pressed { color: var(--accent); }
 .pressed svg { animation: press-squeeze .32s ease; }
 .pressed::after { content: ''; position: absolute; inset: .1rem; border-radius: 50%; border: 1.4px solid currentColor; pointer-events: none; animation: press-ring .55s ease-out forwards; }
 @keyframes press-squeeze { 0% { scale: 1; } 35% { scale: .78; } 100% { scale: 1; } }
@@ -974,6 +1004,12 @@ h1 { font-weight: 700; line-height: 1.02; letter-spacing: -.005em; font-size: cl
 <body>
 <div id="topo" aria-hidden="true"><canvas></canvas></div>
 <div class="loader" id="loader" aria-hidden="true"><canvas class="loader-topo" id="loader-topo"></canvas><div class="dominoes loader-dominoes" id="loader-dominoes"></div></div>
+<button class="dominoes-toggle" id="dominoes-toggle" type="button" aria-pressed="true" aria-label="Animated dominoes" title="Animated dominoes">
+  <svg viewBox="0 0 100 100" aria-hidden="true"><rect class="fill" x="14" y="30" width="11" height="52" rx="2" transform="rotate(-38 25 82)"/><rect class="fill" x="44" y="30" width="11" height="52" rx="2" transform="rotate(-18 55 82)"/><rect class="fill" x="72" y="30" width="11" height="52" rx="2"/><line class="off" x1="10" y1="10" x2="90" y2="90"/></svg>
+</button>
+<button class="map-toggle" id="map-toggle" type="button" aria-pressed="true" aria-label="Map background" title="Map background">
+  <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M12 23 L37 14 L63 23 L88 14 V77 L63 86 L37 77 L12 86 Z"/><path d="M37 14 V77"/><path d="M63 23 V86"/><line class="off" x1="10" y1="10" x2="90" y2="90"/></svg>
+</button>
 <button class="info-toggle" id="info-toggle" type="button" aria-label="About this project" aria-pressed="false" title="About this project">
   <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40"/><circle class="fill" cx="50" cy="31" r="4.5"/><line x1="50" y1="44" x2="50" y2="72"/></svg>
 </button>
@@ -1924,6 +1960,20 @@ function Chain(row){
   });
 
   // The loading screen: one fall, left to right, then it fades away.
+  // The dominoes switch: off, the page row stops and clears (and later visits
+  // skip the loading screen); on, it starts again.
+  var domBtn = document.getElementById('dominoes-toggle');
+  function domOn(){ return !document.documentElement.classList.contains('no-dominoes'); }
+  domBtn.setAttribute('aria-pressed', String(domOn()));
+  domBtn.addEventListener('click', function(){
+    var on = !domOn();
+    document.documentElement.classList.toggle('no-dominoes', !on);
+    domBtn.setAttribute('aria-pressed', String(on));
+    try { localStorage.setItem('site-dominoes', on ? 'on' : 'off'); } catch (e) {}
+    if (!pageOn) return;
+    if (on) startPage(); else { page.stop(); pageRow.textContent = ''; }
+  });
+
   var loader = document.getElementById('loader'), intro = Chain(document.getElementById('loader-dominoes'));
   var finished = false;
   function finish(){
@@ -1934,8 +1984,9 @@ function Chain(row){
     setTimeout(function(){ loader.remove(); }, 700);
     document.dispatchEvent(new Event('site:ready'));
     pageOn = true;
-    ready.then(startPage);
+    ready.then(function(){ if (domOn()) startPage(); });
   }
+  if (!domOn()) { finish(); return; }
   // A click or key skips it; it never stays up longer than a few seconds.
   loader.addEventListener('click', finish);
   document.addEventListener('keydown', finish, { once: true });
@@ -1948,7 +1999,7 @@ function Chain(row){
   });
 })();
 // The press on the top-right icons: a squeeze and a ring in the accent.
-['theme-toggle', 'info-toggle', 'article-toggle'].forEach(function(id){
+['theme-toggle', 'info-toggle', 'article-toggle', 'map-toggle', 'dominoes-toggle'].forEach(function(id){
   var el = document.getElementById(id);
   if (el) el.addEventListener('click', function(){ el.classList.remove('pressed'); void el.offsetWidth; el.classList.add('pressed'); setTimeout(function(){ el.classList.remove('pressed'); }, 600); });
 });
@@ -2022,7 +2073,7 @@ function Chain(row){
     }
   }
   function shove(age){ return (1 - Math.exp(-age * 12)) * Math.exp(-age * 1.3); }
-  function live(){ return !document.hidden; }
+  function live(){ return !document.hidden && !root.classList.contains('no-map'); }
   function moving(){ return !(reduce && reduce.matches); }
   function loop(now){
     raf = 0;
@@ -2054,6 +2105,16 @@ function Chain(row){
     pushes.push({ x: e.clientX, y: e.clientY, age: 0, amp: 0 }); if (pushes.length > 6) pushes.shift();
   });
   new MutationObserver(function(){ draw(); }).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+  // The map switch: off, the lines are hidden and stop drawing; on, they resume.
+  var mapBtn = document.getElementById('map-toggle');
+  mapBtn.setAttribute('aria-pressed', String(!root.classList.contains('no-map')));
+  mapBtn.addEventListener('click', function(){
+    var on = root.classList.contains('no-map');
+    root.classList.toggle('no-map', !on);
+    mapBtn.setAttribute('aria-pressed', String(on));
+    try { localStorage.setItem('site-map', on ? 'on' : 'off'); } catch (e) {}
+    if (on) { prev = 0; size(); start(); }
+  });
   new MutationObserver(function(){ prev = 0; start(); }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
   document.addEventListener('visibilitychange', function(){ prev = 0; start(); });
   var rt; window.addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(size, 120); });
