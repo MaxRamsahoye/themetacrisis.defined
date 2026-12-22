@@ -2117,6 +2117,11 @@ function Chain(row){
     NAMES.forEach(function(k){ if (e.target.closest && e.target.closest(BOX[k]) && e.target.matches(':focus-visible')) show(k); });
   });
   function start(){ root.classList.toggle('menus-auto', enabled()); if (enabled()) NAMES.forEach(function(k){ if (!state[k]) later(k); }); }
+  // Choosing a theorist brings up the right menu (their definitions), which
+  // fades again 3s later unless the pointer is there.
+  function wakeRight(){ if (!enabled()) return; show('right'); if (!state.right) later('right'); }
+  window.addEventListener('hashchange', wakeRight);
+  document.querySelector('.thinkers').addEventListener('click', function(e){ if (e.target.closest('a, button')) setTimeout(wakeRight, 0); });
   document.addEventListener('site:ready', function(){ ready = true; start(); });
   if (ready) start();
   function onChange(){ if (!enabled()) NAMES.forEach(show); start(); }
