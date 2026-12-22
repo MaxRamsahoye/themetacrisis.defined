@@ -335,10 +335,16 @@ body {
 
 /* Page row (desktop only): across the middle third of the bottom, cycling. */
 .page-dominoes {
+  /* The bottom right corner, drawn at a little over half size, in the empty
+     band below the text (the page's bottom padding), so it never sits over
+     a definition. */
   position: absolute;
-  right: calc(100% / 3);
-  bottom: 1.5rem;
-  left: calc(100% / 3);
+  right: 1.5rem;
+  bottom: 1.25rem;
+  width: 440px;
+  z-index: 2;
+  transform: scale(.55);
+  transform-origin: right bottom;
 }
 @media (max-width: 900px) {
   .page-dominoes { display: none; }
@@ -896,13 +902,13 @@ h1 {
 .no-dominoes .page-dominoes { visibility: hidden; }
 .no-dominoes .loader { display: none; }
 
-/* The epigraph sits in the masthead, above the wordmark, on one line set
-   just wide enough to span it: the script sizes the type to fit. */
+/* The epigraph sits in the masthead, above the wordmark, on one line. It
+   may run wider than the wordmark; on a phone it narrows to fit. */
 .masthead .epigraph {
   position: static; top: auto; left: auto; right: auto; transform: none;
   width: max-content;
   margin: 0 0 .2rem; padding: 0;
-  font-size: .5rem; line-height: 1.4;
+  font-size: min(1.05rem, calc((100vw - 2.6rem) / 24.5)); line-height: 1.4;
   white-space: nowrap; text-align: left;
 }
 .masthead .epigraph .qm { font-size: 1.3em; vertical-align: -.2em; }
@@ -921,6 +927,35 @@ h1 {
   .no-article .wordmark { font-size: clamp(.95rem, calc((100vw - 2.5rem) / 10), 2rem); }
   .layout { padding-top: 13rem; }
 }
+
+/* The menus fade (desktop, with a pointer): the names (left), the numerals
+   (right) and the icons (top right) each fade 3s after the page opens and
+   3s after the pointer leaves their part of the screen, leaving an arrow at
+   each side and a hamburger at the top right. Moving into that part of the
+   screen (or clicking its arrow or hamburger) brings the menu back. */
+.menu-cue {
+  position: fixed; z-index: 11; width: 2.5rem; height: 2.5rem;
+  display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%;
+  background: transparent; color: var(--ink-soft);
+  opacity: 0; pointer-events: none; transition: opacity .6s ease, color .2s ease;
+}
+.menu-cue:hover { color: var(--ink); }
+.menu-cue:focus-visible { outline: 2px solid var(--ink-soft); outline-offset: 3px; }
+.menu-cue svg { width: 1.15rem; height: 1.15rem; fill: none; stroke: currentColor; stroke-width: 1.4px; overflow: visible; }
+.menu-cue svg * { vector-effect: non-scaling-stroke; }
+#cue-left { left: 1rem; top: 50%; transform: translateY(-50%); }
+#cue-right { right: 1rem; top: 50%; transform: translateY(-50%); }
+#cue-top { right: 1.25rem; top: 1.25rem; }
+.thinkers, .versions, .theme-toggle, .info-toggle, .map-toggle, .dominoes-toggle, .article-toggle { transition: opacity .6s ease, color .2s ease; }
+html.menus-auto .layout.is-article .thinkers { opacity: 1; }
+html.menus-auto.hide-left .layout .thinkers,
+html.menus-auto.hide-right .layout .versions,
+html.menus-auto.hide-top .theme-toggle, html.menus-auto.hide-top .info-toggle,
+html.menus-auto.hide-top .map-toggle, html.menus-auto.hide-top .dominoes-toggle,
+html.menus-auto.hide-top .article-toggle { opacity: 0; pointer-events: none; }
+html.menus-auto.hide-left #cue-left,
+html.menus-auto.hide-top #cue-top { opacity: 1; pointer-events: auto; }
+html.menus-auto.hide-right:has(.versions:not(.is-empty)) #cue-right { opacity: 1; pointer-events: auto; }
 
 /* ---------- v.3: the look of v.2 ---------- */
 /* Interface labels in IBM Plex, as on the Map: the credit, the path above each
@@ -1042,6 +1077,9 @@ h1 { font-weight: 700; line-height: 1.02; letter-spacing: -.005em; font-size: cl
 <button class="article-toggle" id="article-toggle" type="button" aria-label="Article: What is the Metacrisis and What Should it Be?" aria-pressed="false" title="Article">
   <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M26 10 H61 L76 25 V90 H26 Z"/><path d="M61 10 V25 H76"/><line x1="37" y1="44" x2="65" y2="44"/><line x1="37" y1="56" x2="65" y2="56"/><line x1="37" y1="68" x2="65" y2="68"/><line x1="37" y1="80" x2="54" y2="80"/></svg>
 </button>
+<button class="menu-cue" id="cue-top" type="button" aria-label="Show the menu" title="Menu"><svg viewBox="0 0 100 100" aria-hidden="true"><line x1="14" y1="28" x2="86" y2="28"/><line x1="14" y1="50" x2="86" y2="50"/><line x1="14" y1="72" x2="86" y2="72"/></svg></button>
+<button class="menu-cue" id="cue-left" type="button" aria-label="Show the names" title="Names"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M38 20 L68 50 L38 80"/></svg></button>
+<button class="menu-cue" id="cue-right" type="button" aria-label="Show the definitions" title="Definitions"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M62 20 L32 50 L62 80"/></svg></button>
 <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Change theme (white, sepia, blue, charcoal, black)" aria-keyshortcuts="T" title="Change theme (T)">
   <svg class="i-light" viewBox="-3.7 -3.7 107.3 107.3" aria-hidden="true"><circle cx="50" cy="50" r="18"/><line x1="81.0" y1="50.0" x2="94.0" y2="50.0"/><line x1="71.9" y1="71.9" x2="81.1" y2="81.1"/><line x1="50.0" y1="81.0" x2="50.0" y2="94.0"/><line x1="28.1" y1="71.9" x2="18.9" y2="81.1"/><line x1="19.0" y1="50.0" x2="6.0" y2="50.0"/><line x1="28.1" y1="28.1" x2="18.9" y2="18.9"/><line x1="50.0" y1="19.0" x2="50.0" y2="6.0"/><line x1="71.9" y1="28.1" x2="81.1" y2="18.9"/></svg>
   <svg class="i-dark" viewBox="-5.4 2.6 102.9 102.9" aria-hidden="true"><path class="fill" d="M40.3 18.4 A36 36 0 1 0 81.6 59.7 A30 30 0 0 1 40.3 18.4 Z"/></svg>
@@ -2024,21 +2062,55 @@ function Chain(row){
     intro.later(function(){ intro.fall('ltr', function(){ intro.later(finish, 350); }); }, 350);
   });
 })();
-// The epigraph spans the wordmark on one line: its type is scaled so the
-// line is exactly as wide as themetacrisis.defined.
+// The fading menus (desktop, with a pointer): see the note in the styles.
 (function(){
-  var ep = document.querySelector('.masthead .epigraph'), wm = document.querySelector('.wordmark');
-  if (!ep || !wm) return;
-  function fit(){
-    var r = document.createRange(); r.selectNodeContents(wm);
-    var target = r.getBoundingClientRect().width;
-    ep.style.fontSize = '100px';
-    var w = ep.getBoundingClientRect().width;
-    if (w && target) ep.style.fontSize = (100 * target / w).toFixed(2) + 'px';
+  var root = document.documentElement;
+  var mq = window.matchMedia && matchMedia('(hover: hover) and (pointer: fine) and (min-width: 901px)');
+  var panel = document.getElementById('definition-panel');
+  var DELAY = 3000, state = {}, timers = {};
+  var NAMES = ['left', 'right', 'top'];
+  var ldr = document.getElementById('loader');
+  var ready = !ldr || ldr.classList.contains('is-done');
+  function enabled(){ return !!(mq && mq.matches); }
+  function show(k){ clearTimeout(timers[k]); root.classList.remove('hide-' + k); }
+  function later(k){
+    clearTimeout(timers[k]);
+    timers[k] = setTimeout(function(){
+      if (state[k] || focusIn(k)) return;
+      root.classList.add('hide-' + k);
+    }, DELAY);
   }
-  fit();
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
-  var t; window.addEventListener('resize', function(){ clearTimeout(t); t = setTimeout(fit, 100); });
+  var BOX = { left: '.thinkers', right: '.versions', top: '.theme-toggle, .info-toggle, .map-toggle, .dominoes-toggle, .article-toggle, #cue-top' };
+  function focusIn(k){ var a = document.activeElement; return !!(a && a.closest && a.closest(BOX[k]) && a.matches(':focus-visible')); }
+  // Which parts of the screen the pointer is in: left or right of the text
+  // column, or the top-right corner over the icons.
+  function zones(x, y){
+    var r = panel.getBoundingClientRect(), dom = document.getElementById('dominoes-toggle').getBoundingClientRect();
+    return { left: x < r.left - 8, right: x > r.right + 8, top: y < dom.bottom + 24 && x > dom.left - 24 };
+  }
+  document.addEventListener('pointermove', function(e){
+    if (!enabled() || e.pointerType === 'touch') return;
+    var z = zones(e.clientX, e.clientY);
+    NAMES.forEach(function(k){
+      if (z[k] && !state[k]) { state[k] = true; show(k); }
+      else if (!z[k] && state[k]) { state[k] = false; if (ready) later(k); }
+    });
+  }, { passive: true });
+  root.addEventListener('mouseleave', function(){
+    NAMES.forEach(function(k){ if (state[k]) { state[k] = false; if (ready && enabled()) later(k); } });
+  });
+  // Clicking a cue (or reaching it by keyboard) brings its menu back.
+  [['cue-left', 'left'], ['cue-right', 'right'], ['cue-top', 'top']].forEach(function(c){
+    document.getElementById(c[0]).addEventListener('click', function(){ show(c[1]); later(c[1]); });
+  });
+  document.addEventListener('focusin', function(e){
+    NAMES.forEach(function(k){ if (e.target.closest && e.target.closest(BOX[k]) && e.target.matches(':focus-visible')) show(k); });
+  });
+  function start(){ root.classList.toggle('menus-auto', enabled()); if (enabled()) NAMES.forEach(function(k){ if (!state[k]) later(k); }); }
+  document.addEventListener('site:ready', function(){ ready = true; start(); });
+  if (ready) start();
+  function onChange(){ if (!enabled()) NAMES.forEach(show); start(); }
+  if (mq && mq.addEventListener) mq.addEventListener('change', onChange);
 })();
 
 // The press on the top-right icons: a squeeze and a ring in the accent.
