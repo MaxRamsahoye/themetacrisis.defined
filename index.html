@@ -896,31 +896,30 @@ h1 {
 .no-dominoes .page-dominoes { visibility: hidden; }
 .no-dominoes .loader { display: none; }
 
-/* The epigraph sits in the masthead, above the wordmark, set small and
-   wrapped to the wordmark's width: its zero width keeps it from widening
-   the masthead, and min-width then stretches it to the masthead's width. */
+/* The epigraph sits in the masthead, above the wordmark, on one line set
+   just wide enough to span it: the script sizes the type to fit. */
 .masthead .epigraph {
   position: static; top: auto; left: auto; right: auto; transform: none;
-  width: 0; min-width: 100%;
-  margin: 0 0 .35rem; padding: 0;
-  font-size: .92rem; line-height: 1.35;
-  white-space: normal; text-align: left; text-wrap: balance;
+  width: max-content;
+  margin: 0 0 .2rem; padding: 0;
+  font-size: .5rem; line-height: 1.4;
+  white-space: nowrap; text-align: left;
 }
 .masthead .epigraph .qm { font-size: 1.3em; vertical-align: -.2em; }
 .masthead .epigraph .qm-open { margin-right: .12em; }
 /* The menus start below the taller masthead. */
 @media (min-width: 901px) {
-  .thinkers { padding-top: 9.5rem; }
+  .thinkers { padding-top: 8.25rem; }
 }
 @media (min-width: 901px) and (max-height: 880px) {
-  .thinkers { padding-top: 9.5rem; }
+  .thinkers { padding-top: 8.25rem; }
 }
 /* Phones: the masthead drops below the row of icons, so the wordmark (and
    the quote above it) can take the full width. */
 @media (max-width: 900px) {
   .masthead { top: 4.25rem; }
   .no-article .wordmark { font-size: clamp(.95rem, calc((100vw - 2.5rem) / 10), 2rem); }
-  .layout { padding-top: 14.5rem; }
+  .layout { padding-top: 13rem; }
 }
 
 /* ---------- v.3: the look of v.2 ---------- */
@@ -2025,6 +2024,23 @@ function Chain(row){
     intro.later(function(){ intro.fall('ltr', function(){ intro.later(finish, 350); }); }, 350);
   });
 })();
+// The epigraph spans the wordmark on one line: its type is scaled so the
+// line is exactly as wide as themetacrisis.defined.
+(function(){
+  var ep = document.querySelector('.masthead .epigraph'), wm = document.querySelector('.wordmark');
+  if (!ep || !wm) return;
+  function fit(){
+    var r = document.createRange(); r.selectNodeContents(wm);
+    var target = r.getBoundingClientRect().width;
+    ep.style.fontSize = '100px';
+    var w = ep.getBoundingClientRect().width;
+    if (w && target) ep.style.fontSize = (100 * target / w).toFixed(2) + 'px';
+  }
+  fit();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  var t; window.addEventListener('resize', function(){ clearTimeout(t); t = setTimeout(fit, 100); });
+})();
+
 // The press on the top-right icons: a squeeze and a ring in the accent.
 ['theme-toggle', 'info-toggle', 'article-toggle', 'map-toggle', 'dominoes-toggle'].forEach(function(id){
   var el = document.getElementById(id);
