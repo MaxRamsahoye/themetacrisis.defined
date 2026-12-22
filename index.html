@@ -2091,7 +2091,12 @@ function Chain(row){
   // column, or the top-right corner over the icons.
   function zones(x, y){
     var r = panel.getBoundingClientRect(), dom = document.getElementById('dominoes-toggle').getBoundingClientRect();
-    return { left: x < r.left - 8, right: x > r.right + 8, top: y < dom.bottom + 24 && x > dom.left - 24 };
+    // The right menu wakes only in a band around the numerals, so the way up
+    // to the hamburger in the top-right corner doesn't open it.
+    var list = document.getElementById('version-list').getBoundingClientRect();
+    var top = y < dom.bottom + 24 && x > dom.left - 24;
+    var band = list.height ? (y > list.top - 120 && y < list.bottom + 120) : false;
+    return { left: x < r.left - 8, right: !top && band && x > r.right + 8, top: top };
   }
   document.addEventListener('pointermove', function(e){
     if (!enabled() || e.pointerType === 'touch') return;
