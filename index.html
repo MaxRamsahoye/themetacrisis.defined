@@ -978,6 +978,18 @@ html.menus-auto.hide-right:has(.versions:not(.is-empty)) #cue-right { opacity: 1
 @keyframes clock-fill { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @keyframes clock-turn { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 
+/* Desktop: each menu's vertical rule runs exactly from its first tick to
+   its last (the script measures them into --rule-top and --rule-bottom). */
+@media (min-width: 901px) {
+  .thinker-section, .version-list { position: relative; border: 0; padding-bottom: 0; }
+  .thinker-section::before, .version-list::before {
+    content: ''; position: absolute; width: 1px; background: var(--rule);
+    top: var(--rule-top, 0); bottom: var(--rule-bottom, 0); pointer-events: none;
+  }
+  .thinker-section::before { right: 0; }
+  .version-list::before { left: 0; }
+}
+
 /* A category's theorists, in the right menu: names alone, no numerals. */
 .version.is-member .version-label { grid-template-columns: auto; }
 
@@ -1588,8 +1600,9 @@ var ARTICLE = {
       fadeTimer = setTimeout(function(){ panel.classList.remove('is-slow'); schedule(); }, 650);
     }, 600);
   }
-  // Cycling: each definition stays 15s (an entry's `hold` can change that). It pauses while the pointer is over the definition or the
-  // numerals, and stops once a numeral is picked. No cycling with reduced
+  // Cycling: each definition stays 15s (an entry's `hold` can change that).
+  // It pauses while the pointer is over the definition (not the numerals),
+  // and stops once a numeral is picked. No cycling with reduced
   // motion.
   // An entry's `firstHold` (ms) replaces the first definition's time when
   // the entry opens, counted from when the loading screen has gone.
@@ -1621,7 +1634,7 @@ var ARTICLE = {
       document.dispatchEvent(new Event('site:cycle'));
     }, wait);
   }
-  [panel, versionNav].forEach(function(el){
+  [panel].forEach(function(el){
     el.addEventListener('pointerenter', function(e){ if (e.pointerType !== 'touch') { paused = true; clearTimeout(cycleTimer); clockStop(false); } });
     el.addEventListener('pointerleave', function(e){ if (e.pointerType !== 'touch') { paused = false; schedule(); } });
   });
@@ -2199,6 +2212,31 @@ function Chain(row){
   if (ready) start();
   function onChange(){ if (!enabled()) NAMES.forEach(show); start(); }
   if (mq && mq.addEventListener) mq.addEventListener('change', onChange);
+})();
+
+// Each menu's vertical rule, from its first tick to its last (desktop).
+(function(){
+  var mq = window.matchMedia && matchMedia('(min-width: 901px)');
+  function tickY(b){
+    var r = b.getBoundingClientRect(), cs = getComputedStyle(b), a = getComputedStyle(b, '::after');
+    if (cs.alignItems === 'flex-start') return r.top + (parseFloat(a.marginTop) || 0) + .5;
+    return r.top + r.height / 2;
+  }
+  function fit(){
+    if (!mq || !mq.matches) return;
+    document.querySelectorAll('.thinker-section, .version-list').forEach(function(box){
+      var ticks = [].filter.call(box.querySelectorAll('.thinker'), function(b){ return getComputedStyle(b, '::after').display !== 'none'; });
+      if (!ticks.length) return;
+      var r = box.getBoundingClientRect();
+      box.style.setProperty('--rule-top', Math.max(0, tickY(ticks[0]) - r.top - .5) + 'px');
+      box.style.setProperty('--rule-bottom', Math.max(0, r.bottom - tickY(ticks[ticks.length - 1]) - .5) + 'px');
+    });
+  }
+  window.siteFitRules = fit;
+  fit();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  window.addEventListener('resize', fit);
+  new MutationObserver(fit).observe(document.getElementById('version-list'), { childList: true });
 })();
 
 // The press on the top-right icons: a squeeze and a ring in the accent.
