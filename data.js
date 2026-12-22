@@ -39,7 +39,6 @@ var THINKERS = [
     url: 'https://maxramsahoye.github.io/max/',  // the name above the title links here
     group: 'The Holists',
     numeralsOnly: true,  // the right menu shows numerals without source titles
-    hold: 10000,         // each definition stays 10 seconds as they cycle
     width: '56rem',      // the column, and the text box of I and II alike
     box: '56rem',
     text: '‘The Metacrisis’ is (a conceptual frame for capturing) the <strong>problems</strong> of civilisation considered in totality, the underlying <strong>dynamics</strong> that give rise to them and the narrow set of future <strong>trajectories</strong> ahead. The causal thesis of the metacrisis is that <strong>global crises and catastrophic risks emerge from the prevailing civilisational paradigm:</strong> the interaction of its evolutionary game-theory, political economy and cultural psychology with advanced technology. Whilst the metacrisis has existed in proto-form throughout history, <strong>it is expressed most acutely in our current era of late-stage modernity where it has become existential.</strong>',
