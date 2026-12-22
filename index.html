@@ -327,7 +327,7 @@ body {
 .loader-dominoes { z-index: 1; }
 @media (max-width: 900px) { .loader-topo { opacity: .55; } }
 .loader-dominoes {
-  --scale: 1.6;
+  --scale: 1.1;
   position: relative;
   width: min(440px, calc((100vw - 2rem) / var(--scale)));
   transform: scale(var(--scale));
@@ -348,7 +348,7 @@ body {
 }
 @media (max-width: 900px) {
   .page-dominoes { display: none; }
-  .loader-dominoes { --scale: 1.3; }
+  .loader-dominoes { --scale: .95; }
 }
 main {
   grid-column: 2;
@@ -959,6 +959,9 @@ html.menus-auto.hide-left #cue-left,
 html.menus-auto.hide-top #cue-top { opacity: 1; pointer-events: auto; }
 html.menus-auto.hide-right:has(.versions:not(.is-empty)) #cue-right { opacity: 1; pointer-events: auto; }
 
+/* A category's theorists, in the right menu: names alone, no numerals. */
+.version.is-member .version-label { grid-template-columns: auto; }
+
 /* ---------- v.3: the look of v.2 ---------- */
 /* Interface labels in IBM Plex, as on the Map: the credit, the path above each
    definition, the numerals' titles, the About entry's labels. */
@@ -1506,9 +1509,25 @@ var ARTICLE = {
   // Each definition is centred on its own height. The name fades with it
   // as the definitions cycle, so the re-centring happens out of sight.
   var numeralsOnly = false;
-  function buildVersions(){
+  function buildVersions(e){
     versionList.textContent = '';
     versionButtons = [];
+    // A category's page lists its theorists on the right, each opening theirs.
+    if (e && e.members) {
+      versionNav.classList.remove('is-empty');
+      e.members.forEach(function(m){
+        var li = document.createElement('li'), b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'thinker version is-member';
+        b.innerHTML = '<span class="version-label"><span class="version-title"></span></span>';
+        b.querySelector('.version-title').textContent = entries[m].name;
+        b.setAttribute('aria-pressed', 'false');
+        b.addEventListener('click', function(){ show(m); });
+        li.appendChild(b);
+        versionList.appendChild(li);
+      });
+      return;
+    }
     versionNav.classList.toggle('is-empty', versions.length < 2);
     if (versions.length < 2) return;
     versions.forEach(function(v, k){
@@ -1651,7 +1670,7 @@ var ARTICLE = {
       // Article names beside the numerals, unless the entry asks for
       // numerals alone (numeralsOnly: true).
       numeralsOnly = !!e.numeralsOnly;
-      buildVersions();
+      buildVersions(e);
       renderVersion(start);
       orgs.hidden = i !== about;
       pages.forEach(function(el){ el.hidden = el.id !== e.page; });
@@ -1758,7 +1777,7 @@ var ARTICLE = {
     section.appendChild(entryButton(MODELS, 'thinker thinker-group'));
     list.appendChild(section);
   })();
-  var names = null;
+  var names = null, groupEntry = null;
   THINKERS.forEach(function(t, n){
     // A `group` starts a new section: its label, then its own list of names.
     if (t.group || !names){
@@ -1766,7 +1785,8 @@ var ARTICLE = {
       section.className = 'thinker-section';
       if (t.group){
         var g = GROUPS[t.group] || { text: '' };
-        section.appendChild(entryButton({ name: t.group, text: g.text, width: g.width }, 'thinker thinker-group'));
+        groupEntry = { name: t.group, text: g.text, width: g.width, members: [] };
+        section.appendChild(entryButton(groupEntry, 'thinker thinker-group'));
       }
       names = document.createElement('ol');
       names.className = 'thinker-names';
@@ -1774,6 +1794,7 @@ var ARTICLE = {
       list.appendChild(section);
     }
     if (n === 0) home = entries.length;
+    if (groupEntry) groupEntry.members.push(entries.length);
     var li = document.createElement('li');
     li.appendChild(entryButton(t, 'thinker'));
     names.appendChild(li);
