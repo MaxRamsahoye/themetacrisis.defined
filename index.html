@@ -29,15 +29,16 @@
 <script>
 /* v.3: the layout of v.1 in the look of v.2 (the Civilisational Map).
    Earlier designs are kept at /v1/ and /v2/.
-   Five themes: white, sepia, blue, charcoal and black. With no saved choice
+   Six themes: white, sepia, blue, charcoal, black and red (the crimson of
+   themetacrisis.global). With no saved choice
    the page opens in blue, whatever the device's light/dark setting.
    The favicon M is black on the light pair, white on the dark pair. */
-var THEMES = ['light', 'sepia', 'midnight', 'dark', 'black'];
+var THEMES = ['light', 'sepia', 'midnight', 'dark', 'black', 'red'];
 // The device's setting is not followed: blue is the default for everyone.
 var systemDark = null;
 function systemTheme(){ return 'midnight'; }
 function setFavicon(theme){
-  var tone = theme === 'dark' || theme === 'midnight' || theme === 'black' ? 'dark' : 'light';
+  var tone = theme === 'dark' || theme === 'midnight' || theme === 'black' || theme === 'red' ? 'dark' : 'light';
   document.getElementById('favicon-png').href = 'favicon-' + tone + '.png';
   document.getElementById('favicon-svg').href = 'favicon-' + tone + '.svg';
 }
@@ -124,6 +125,15 @@ function setFavicon(theme){
   --cursor-link: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'><g stroke-linejoin='miter' stroke-linecap='square'><polygon points='2.0,2.0 6.84,16.99 9.01,9.01 16.99,6.84' fill='%23161f36' stroke='%23161f36' stroke-width='3.4'/><polygon points='2.0,2.0 6.84,16.99 9.01,9.01 16.99,6.84' fill='%23e4e8f2' stroke='%23e4e8f2' stroke-width='1.4'/><line x1='2.0' y1='2.0' x2='9.01' y2='9.01' stroke='%23161f36' stroke-width='1.4'/></g></svg>") 2 2, pointer;
   color-scheme: dark;
 }
+:root[data-theme="red"] {
+  --bg: #a50e2d;
+  --ink: #fbf6ec;
+  --ink-soft: #e3b1b6;
+  --rule: #c0475c;
+  --cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'><g stroke-linejoin='miter' stroke-linecap='square'><polygon points='2.0,2.0 6.84,16.99 9.01,9.01 16.99,6.84' fill='%23a50e2d' stroke='%23a50e2d' stroke-width='3.4'/><polygon points='2.0,2.0 6.84,16.99 9.01,9.01 16.99,6.84' fill='none' stroke='%23fbf6ec' stroke-width='1.4'/><line x1='2.0' y1='2.0' x2='9.01' y2='9.01' stroke='%23fbf6ec' stroke-width='1.4'/></g></svg>") 2 2, auto;
+  --cursor-link: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'><g stroke-linejoin='miter' stroke-linecap='square'><polygon points='2.0,2.0 6.84,16.99 9.01,9.01 16.99,6.84' fill='%23a50e2d' stroke='%23a50e2d' stroke-width='3.4'/><polygon points='2.0,2.0 6.84,16.99 9.01,9.01 16.99,6.84' fill='%23fbf6ec' stroke='%23fbf6ec' stroke-width='1.4'/><line x1='2.0' y1='2.0' x2='9.01' y2='9.01' stroke='%23a50e2d' stroke-width='1.4'/></g></svg>") 2 2, pointer;
+  color-scheme: dark;
+}
 :root[data-theme="light"] {
   --bg: #FFFFF8;
   --ink: #111111;
@@ -157,6 +167,7 @@ function setFavicon(theme){
 :root[data-theme="light"] { --accent: #16a34a; --link-underline: #9a988e; }
 :root[data-theme="dark"], :root[data-theme="black"] { --accent: #d9b45a; --link-underline: #6d6b64; }
 :root[data-theme="midnight"] { --accent: #8cc4f5; --link-underline: #5d6a8a; }
+:root[data-theme="red"] { --accent: #ffb3bf; --link-underline: #d98a98; }
 :root { --hl: color-mix(in srgb, var(--accent) 22%, var(--bg)); }
 ::selection { background: var(--hl); color: var(--ink); }
 
@@ -218,7 +229,8 @@ body {
 :root[data-theme="dark"] .theme-toggle .i-dark,
 :root[data-theme="sepia"] .theme-toggle .i-sepia,
 :root[data-theme="midnight"] .theme-toggle .i-midnight,
-:root[data-theme="black"] .theme-toggle .i-black { display: block; }
+:root[data-theme="black"] .theme-toggle .i-black,
+:root[data-theme="red"] .theme-toggle .i-red { display: block; }
 
 /* Masthead: wordmark (its line level with the theme toggle) and the credit
    beneath it, top-left; scrolls with the page. */
@@ -1136,11 +1148,12 @@ h1 { font-weight: 700; line-height: 1.02; letter-spacing: -.005em; font-size: cl
 <button class="menu-cue" id="cue-top" type="button" aria-label="Show the menu" title="Menu"><svg viewBox="0 0 100 100" aria-hidden="true"><line x1="14" y1="28" x2="86" y2="28"/><line x1="14" y1="50" x2="86" y2="50"/><line x1="14" y1="72" x2="86" y2="72"/></svg></button>
 <button class="menu-cue" id="cue-left" type="button" aria-label="Show the names" title="Names"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M38 20 L68 50 L38 80"/></svg></button>
 <button class="menu-cue" id="cue-right" type="button" aria-label="Show the definitions" title="Definitions"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M62 20 L32 50 L62 80"/></svg></button>
-<button class="theme-toggle" id="theme-toggle" type="button" aria-label="Change theme (white, sepia, blue, charcoal, black)" aria-keyshortcuts="T" title="Change theme (T)">
+<button class="theme-toggle" id="theme-toggle" type="button" aria-label="Change theme (white, sepia, blue, charcoal, black, red)" aria-keyshortcuts="T" title="Change theme (T)">
   <svg class="i-light" viewBox="-3.7 -3.7 107.3 107.3" aria-hidden="true"><circle cx="50" cy="50" r="18"/><line x1="81.0" y1="50.0" x2="94.0" y2="50.0"/><line x1="71.9" y1="71.9" x2="81.1" y2="81.1"/><line x1="50.0" y1="81.0" x2="50.0" y2="94.0"/><line x1="28.1" y1="71.9" x2="18.9" y2="81.1"/><line x1="19.0" y1="50.0" x2="6.0" y2="50.0"/><line x1="28.1" y1="28.1" x2="18.9" y2="18.9"/><line x1="50.0" y1="19.0" x2="50.0" y2="6.0"/><line x1="71.9" y1="28.1" x2="81.1" y2="18.9"/></svg>
   <svg class="i-dark" viewBox="-5.4 2.6 102.9 102.9" aria-hidden="true"><path class="fill" d="M40.3 18.4 A36 36 0 1 0 81.6 59.7 A30 30 0 0 1 40.3 18.4 Z"/></svg>
   <svg class="i-sepia" viewBox="-3.7 -3.7 107.3 107.3" aria-hidden="true"><circle class="fill" cx="50" cy="50" r="21.5"/><line x1="81.0" y1="50.0" x2="94.0" y2="50.0"/><line x1="71.9" y1="71.9" x2="81.1" y2="81.1"/><line x1="50.0" y1="81.0" x2="50.0" y2="94.0"/><line x1="28.1" y1="71.9" x2="18.9" y2="81.1"/><line x1="19.0" y1="50.0" x2="6.0" y2="50.0"/><line x1="28.1" y1="28.1" x2="18.9" y2="18.9"/><line x1="50.0" y1="19.0" x2="50.0" y2="6.0"/><line x1="71.9" y1="28.1" x2="81.1" y2="18.9"/></svg>
   <svg class="i-black" viewBox="-2.8 4.7 98.6 98.6" aria-hidden="true"><path class="fill" d="M40.3 18.4 A36 36 0 1 0 81.6 59.7 A30 30 0 0 1 40.3 18.4 Z"/><path class="fill" d="M72 21 L75.2 28.8 L83 32 L75.2 35.2 L72 43 L68.8 35.2 L61 32 L68.8 28.8 Z"/></svg>
+  <svg class="i-red" viewBox="-3.7 -3.7 107.3 107.3" aria-hidden="true"><circle class="fill" cx="50" cy="50" r="30"/></svg>
   <svg class="i-midnight" viewBox="-2.8 4.7 98.6 98.6" aria-hidden="true"><path d="M40.3 18.4 A36 36 0 1 0 81.6 59.7 A30 30 0 0 1 40.3 18.4 Z"/><path class="fill" d="M72 21 L75.2 28.8 L83 32 L75.2 35.2 L72 43 L68.8 35.2 L61 32 L68.8 28.8 Z"/></svg>
 </button>
 
@@ -1447,9 +1460,9 @@ var Piano = (function(){
   var btn = document.getElementById('theme-toggle');
   var CLICKABLE = 'a[href], button, [role="button"], summary, label, select, input:not([type="hidden"]), [data-sound]';
 
-  var NAMES = { light: 'white', dark: 'charcoal', sepia: 'sepia', midnight: 'blue', black: 'black' };
+  var NAMES = { light: 'white', dark: 'charcoal', sepia: 'sepia', midnight: 'blue', black: 'black', red: 'red' };
   function sync(){
-    btn.setAttribute('aria-label', 'Change theme (now ' + NAMES[root.getAttribute('data-theme')] + '; white, sepia, blue, charcoal, black)');
+    btn.setAttribute('aria-label', 'Change theme (now ' + NAMES[root.getAttribute('data-theme')] + '; white, sepia, blue, charcoal, black, red)');
   }
   function toggleTheme(){
     var next = THEMES[(THEMES.indexOf(root.getAttribute('data-theme')) + 1) % THEMES.length];
