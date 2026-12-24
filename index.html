@@ -58,6 +58,9 @@ function setFavicon(theme){
   // buttons beside the i); the choice is remembered. The map starts on, the
   // dominoes off.
   document.documentElement.classList.add('no-dominoes');
+  // The opening: the loading screen's dominoes fade, then the map, then the
+  // rest of the page (see finish() in the dominoes script).
+  document.documentElement.classList.add('intro');
   try {
     if (localStorage.getItem('site-map') === 'off') document.documentElement.classList.add('no-map');
     if (localStorage.getItem('site-dominoes') === 'on') document.documentElement.classList.remove('no-dominoes');
@@ -1000,6 +1003,15 @@ html.menus-auto.hide-right:has(.versions:not(.is-empty)) #cue-right { opacity: 1
 .thinkers .thinker-group[aria-pressed="true"] .thinker-name { font-weight: 600; }
 .thinkers .thinker[aria-pressed="true"] .thinker-name { font-weight: 600; }
 .thinkers .thinker-name::after { font-weight: 600; }
+
+/* The opening, after the loading screen: its dominoes fade out, then the
+   map fades in, then everything else. */
+.loader-dominoes { transition: opacity .6s ease; }
+.loader.books-out .loader-dominoes { opacity: 0; }
+html.intro body > *:not(#loader), html.intro-map body > *:not(#topo) { visibility: hidden; }
+html.intro-map:not(.no-map) #topo { animation: intro-fade 1s ease; }
+html.intro-rest body > *:not(#topo):not(#loader) { animation: intro-fade 1s ease; }
+@keyframes intro-fade { from { opacity: 0; } }
 
 /* A category's theorists, in the right menu: names alone, no numerals. */
 .version.is-member .version-label { grid-template-columns: auto; }
@@ -2141,11 +2153,22 @@ function Chain(row){
     if (finished) return;
     finished = true;
     intro.stop();
-    loader.classList.add('is-done');
-    setTimeout(function(){ loader.remove(); }, 700);
-    document.dispatchEvent(new Event('site:ready'));
-    pageOn = true;
-    ready.then(function(){ if (domOn()) startPage(); });
+    var root = document.documentElement;
+    // The dominoes fade (0.6s), the map fades in (1s), then the rest (1s).
+    loader.classList.add('books-out');
+    setTimeout(function(){
+      loader.remove();
+      root.classList.add('intro-map');
+      root.classList.remove('intro');
+    }, 650);
+    setTimeout(function(){
+      root.classList.add('intro-rest');
+      root.classList.remove('intro-map');
+      document.dispatchEvent(new Event('site:ready'));
+      pageOn = true;
+      ready.then(function(){ if (domOn()) startPage(); });
+    }, 650 + (root.classList.contains('no-map') ? 0 : 1000));
+    setTimeout(function(){ root.classList.remove('intro-rest'); }, 650 + 2100);
   }
   // A click or key skips it; it never stays up longer than a few seconds.
   loader.addEventListener('click', finish);
