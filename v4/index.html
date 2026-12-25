@@ -5,15 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>The Metacrisis Defined (v.4)</title>
-<link rel="icon" type="image/png" href="../favicon-light.png">
 <script>
 /* v.4: an alternative design. The three schools side by side, along the
    spectrum from the external to the internal, with every definition open to
    read at once. Content comes from ../data.js, shared with the main site. */
 (function(){
-  var t = null;
-  try { t = localStorage.getItem('v4-theme'); } catch (e) {}
-  document.documentElement.setAttribute('data-theme', t === 'ink' ? 'ink' : 'paper');
+  var THEMES = ['light','sepia','midnight','dark','black','red'], t = null;
+  try { t = localStorage.getItem('site-theme'); } catch (e) {}
+  var theme = THEMES.indexOf(t) >= 0 ? t : 'midnight';
+  document.documentElement.setAttribute('data-theme', theme);
+  document.write('<link rel="icon" type="image/png" href="../favicon-' + (theme === 'light' || theme === 'sepia' ? 'light' : 'dark') + '.png">');
 })();
 </script>
 <style>
@@ -27,27 +28,16 @@
 :root {
   --serif: "ET Bembo", Palatino, Georgia, serif;
   --sans: "Plex", "Helvetica Neue", Arial, sans-serif;
-  --bg: #f6f1e7;
-  --panel: #efe8da;
-  --ink: #1c1814;
-  --soft: #6f665a;
-  --rule: #d6ccb9;
-  --accent: #a50e2d;
-  --ext: #2f5d8a;   /* the external pole */
-  --inn: #8a5a2f;   /* the internal pole */
-  color-scheme: light;
 }
-:root[data-theme="ink"] {
-  --bg: #12151c;
-  --panel: #191d26;
-  --ink: #ebe7de;
-  --soft: #9b978d;
-  --rule: #2c313d;
-  --accent: #ff8a9c;
-  --ext: #8ab8e6;
-  --inn: #e0b27f;
-  color-scheme: dark;
-}
+/* The main site's six themes, with its colours and accents; the choice is
+   shared with it (localStorage site-theme). --ext and --inn colour the two
+   poles of the spectrum. */
+:root[data-theme="sepia"] { --bg: #f4ecd8; --ink: #3b2e1e; --soft: #85735a; --rule: #d8c9a8; --accent: #1f6f6b; --ext: #2f5d8a; --inn: #9a5b22; color-scheme: light; }
+:root[data-theme="light"] { --bg: #FFFFF8; --ink: #111111; --soft: #6B6B64; --rule: #DCDAD0; --accent: #16a34a; --ext: #2f5d8a; --inn: #9a5b22; color-scheme: light; }
+:root[data-theme="midnight"] { --bg: #161f36; --ink: #e4e8f2; --soft: #9aa3bb; --rule: #2b3654; --accent: #8cc4f5; --ext: #8ab8e6; --inn: #e0b27f; color-scheme: dark; }
+:root[data-theme="dark"] { --bg: #151515; --ink: #E8E6DE; --soft: #8F8D85; --rule: #333330; --accent: #d9b45a; --ext: #8ab8e6; --inn: #e0a27f; color-scheme: dark; }
+:root[data-theme="black"] { --bg: #000000; --ink: #E8E6DE; --soft: #8A8881; --rule: #2A2A28; --accent: #d9b45a; --ext: #8ab8e6; --inn: #e0a27f; color-scheme: dark; }
+:root[data-theme="red"] { --bg: #a50e2d; --ink: #fbf6ec; --soft: #e3b1b6; --rule: #c0475c; --accent: #ffb3bf; --ext: #cfe2ff; --inn: #ffd6a0; color-scheme: dark; }
 * { box-sizing: border-box; }
 html { background: var(--bg); }
 body {
@@ -67,11 +57,17 @@ a:hover { text-decoration-color: currentColor; }
   font-family: var(--sans); font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; color: var(--soft);
 }
 .top a { text-decoration: none; }
-.theme {
-  font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit;
-  background: none; border: 1px solid var(--rule); border-radius: 99px; padding: .3rem .8rem; cursor: pointer;
-}
-.theme:hover { color: var(--ink); border-color: var(--soft); }
+.back { display: inline-flex; align-items: center; gap: .7rem; }
+.back:hover { color: var(--ink); }
+.back svg { width: 1.15rem; height: 1.15rem; fill: none; stroke: currentColor; stroke-width: 1.4px; overflow: visible; }
+.back svg * { vector-effect: non-scaling-stroke; }
+.theme { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; padding: 0; background: none; border: 0; color: var(--soft); cursor: pointer; }
+.theme:hover { color: var(--ink); }
+.theme svg { display: none; width: 1.15rem; height: 1.15rem; fill: none; stroke: currentColor; stroke-width: 1.4px; stroke-linejoin: miter; overflow: visible; }
+.theme svg * { vector-effect: non-scaling-stroke; }
+.theme .fill { fill: currentColor; stroke: none; }
+:root[data-theme="light"] .theme .i-light, :root[data-theme="dark"] .theme .i-dark, :root[data-theme="sepia"] .theme .i-sepia,
+:root[data-theme="midnight"] .theme .i-midnight, :root[data-theme="black"] .theme .i-black, :root[data-theme="red"] .theme .i-red { display: block; }
 header.hero {
   max-width: 88rem; margin: 0 auto; padding: 3.5rem 1.5rem 2.5rem;
   border-bottom: 1px solid var(--ink);
@@ -159,15 +155,6 @@ main { max-width: 88rem; margin: 0 auto; padding: 0 1.5rem 5rem; }
 .entry.is-flash { animation: flash 1.6s ease; }
 @keyframes flash { 0%, 30% { background: color-mix(in srgb, var(--accent) 10%, transparent); } 100% { background: transparent; } }
 
-/* Models of the Metacrisis, as a closing panel */
-.models { margin-top: 3rem; padding: 2.4rem 2.4rem 1.2rem; background: var(--panel); border-top: 3px solid var(--ink); }
-.models h2 { margin: 0 0 1rem; font-weight: 400; font-size: 2rem; }
-.models ul { list-style: none; padding: 0; margin: 0; columns: 3 18rem; column-gap: 2.4rem; }
-.models li { break-inside: avoid; margin: 0 0 1.2rem; font-size: .98rem; }
-.models li ul { columns: auto; margin-top: .6rem; padding-left: 1rem; border-left: 1px solid var(--rule); }
-.models p { margin: 0; }
-.model-name { font-weight: 600; text-decoration: none; }
-.model-gloss { font-style: italic; color: var(--soft); }
 /* The view switch, bottom right: back to the single-definition design. */
 .view-switch {
   position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 10;
@@ -189,7 +176,6 @@ footer { max-width: 88rem; margin: 0 auto; padding: 1.5rem; border-top: 1px soli
 @media (max-width: 600px) {
   body { font-size: 17px; }
   .top, header.hero, .spectrum-inner, main, footer { padding-left: 1rem; padding-right: 1rem; }
-  .models { padding: 1.6rem 1.2rem .6rem; }
   .stats { gap: 1.6rem; }
 }
 @media (prefers-reduced-motion: reduce) { .def, .entry.is-flash { transition: none; animation: none; } }
@@ -197,8 +183,15 @@ footer { max-width: 88rem; margin: 0 auto; padding: 1.5rem; border-top: 1px soli
 </head>
 <body>
 <div class="top">
-  <a href="../">themetacrisis.defined</a>
-  <button class="theme" id="theme" type="button">Ink</button>
+  <a class="back" id="back" href="../" aria-label="Back to the main view" title="Back to the main view"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M44 22 L16 50 L44 78"/><line x1="16" y1="50" x2="86" y2="50"/></svg><span>themetacrisis.defined</span></a>
+  <button class="theme" id="theme" type="button" aria-label="Change theme (white, sepia, blue, charcoal, black, red)" title="Change theme (T)">
+  <svg class="i-light" viewBox="-3.7 -3.7 107.3 107.3" aria-hidden="true"><circle cx="50" cy="50" r="18"/><line x1="81.0" y1="50.0" x2="94.0" y2="50.0"/><line x1="71.9" y1="71.9" x2="81.1" y2="81.1"/><line x1="50.0" y1="81.0" x2="50.0" y2="94.0"/><line x1="28.1" y1="71.9" x2="18.9" y2="81.1"/><line x1="19.0" y1="50.0" x2="6.0" y2="50.0"/><line x1="28.1" y1="28.1" x2="18.9" y2="18.9"/><line x1="50.0" y1="19.0" x2="50.0" y2="6.0"/><line x1="71.9" y1="28.1" x2="81.1" y2="18.9"/></svg>
+  <svg class="i-dark" viewBox="-5.4 2.6 102.9 102.9" aria-hidden="true"><path class="fill" d="M40.3 18.4 A36 36 0 1 0 81.6 59.7 A30 30 0 0 1 40.3 18.4 Z"/></svg>
+  <svg class="i-sepia" viewBox="-3.7 -3.7 107.3 107.3" aria-hidden="true"><circle class="fill" cx="50" cy="50" r="21.5"/><line x1="81.0" y1="50.0" x2="94.0" y2="50.0"/><line x1="71.9" y1="71.9" x2="81.1" y2="81.1"/><line x1="50.0" y1="81.0" x2="50.0" y2="94.0"/><line x1="28.1" y1="71.9" x2="18.9" y2="81.1"/><line x1="19.0" y1="50.0" x2="6.0" y2="50.0"/><line x1="28.1" y1="28.1" x2="18.9" y2="18.9"/><line x1="50.0" y1="19.0" x2="50.0" y2="6.0"/><line x1="71.9" y1="28.1" x2="81.1" y2="18.9"/></svg>
+  <svg class="i-black" viewBox="-2.8 4.7 98.6 98.6" aria-hidden="true"><path class="fill" d="M40.3 18.4 A36 36 0 1 0 81.6 59.7 A30 30 0 0 1 40.3 18.4 Z"/><path class="fill" d="M72 21 L75.2 28.8 L83 32 L75.2 35.2 L72 43 L68.8 35.2 L61 32 L68.8 28.8 Z"/></svg>
+  <svg class="i-red" viewBox="-3.7 -3.7 107.3 107.3" aria-hidden="true"><circle class="fill" cx="50" cy="50" r="30"/></svg>
+  <svg class="i-midnight" viewBox="-2.8 4.7 98.6 98.6" aria-hidden="true"><path d="M40.3 18.4 A36 36 0 1 0 81.6 59.7 A30 30 0 0 1 40.3 18.4 Z"/><path class="fill" d="M72 21 L75.2 28.8 L83 32 L75.2 35.2 L72 43 L68.8 35.2 L61 32 L68.8 28.8 Z"/></svg>
+  </button>
 </div>
 
 <header class="hero">
@@ -222,10 +215,6 @@ footer { max-width: 88rem; margin: 0 auto; padding: 1.5rem; border-top: 1px soli
 
 <main>
   <div class="schools" id="schools"></div>
-  <section class="models" id="models">
-    <h2>Models of the <em>Metacrisis</em></h2>
-    <div id="models-body"></div>
-  </section>
 </main>
 
 <footer>
@@ -258,8 +247,6 @@ footer { max-width: 88rem; margin: 0 auto; padding: 1.5rem; border-top: 1px soli
   document.getElementById('n-defs').textContent = nDefs;
   // The About text's first sentence (the rest speaks of the main site's menus).
   document.getElementById('about').innerHTML = ABOUT.text.split(/(?<=\.)\s/)[0];
-  document.getElementById('models-body').innerHTML = MODELS_HTML;
-  [].forEach.call(document.querySelectorAll('#models-body a[href^="#"]'), function(a){ a.setAttribute('href', '#school-' + a.getAttribute('href').slice(1)); });
 
   function versions(t){
     return [{ text: t.text, source: t.source, quote: t.quote }].concat((t.also || []).map(function(v){
@@ -333,20 +320,29 @@ footer { max-width: 88rem; margin: 0 auto; padding: 1.5rem; border-top: 1px soli
   if (location.hash && document.getElementById(location.hash.slice(1))) setTimeout(function(){ go(location.hash.slice(1)); }, 50);
 
   // The view switch carries the current place back to the main design.
-  document.getElementById('view-switch').addEventListener('click', function(e){
+  function toMain(e){
     var h = location.hash.slice(1);
     e.preventDefault();
     location.href = '../' + (h ? '#' + h.replace(/^school-/, '') : '');
-  });
+  }
+  document.getElementById('view-switch').addEventListener('click', toMain);
+  document.getElementById('back').addEventListener('click', toMain);
 
-  // Paper and ink.
+  // The six themes, in the main site's order; T or the button cycles them.
+  var THEMES = ['light','sepia','midnight','dark','black','red'];
+  var NAMES = { light: 'white', sepia: 'sepia', midnight: 'blue', dark: 'charcoal', black: 'black', red: 'red' };
   var btn = document.getElementById('theme'), root = document.documentElement;
-  function label(){ btn.textContent = root.getAttribute('data-theme') === 'ink' ? 'Paper' : 'Ink'; }
-  label();
-  btn.addEventListener('click', function(){
-    var next = root.getAttribute('data-theme') === 'ink' ? 'paper' : 'ink';
+  function label(){ btn.setAttribute('aria-label', 'Change theme (now ' + NAMES[root.getAttribute('data-theme')] + '; white, sepia, blue, charcoal, black, red)'); }
+  function cycle(){
+    var next = THEMES[(THEMES.indexOf(root.getAttribute('data-theme')) + 1) % THEMES.length];
     root.setAttribute('data-theme', next); label();
-    try { localStorage.setItem('v4-theme', next); } catch (e) {}
+    var fav = document.querySelector('link[rel="icon"]'); if (fav) fav.href = '../favicon-' + (next === 'light' || next === 'sepia' ? 'light' : 'dark') + '.png';
+    try { localStorage.setItem('site-theme', next); } catch (e) {}
+  }
+  label();
+  btn.addEventListener('click', cycle);
+  document.addEventListener('keydown', function(e){
+    if ((e.key === 't' || e.key === 'T') && !e.metaKey && !e.ctrlKey && !e.altKey && !/input|textarea|select/i.test(e.target.tagName)) cycle();
   });
 })();
 </script>
