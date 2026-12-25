@@ -1301,23 +1301,8 @@ h1 { font-weight: 700; line-height: 1.02; letter-spacing: -.005em; font-size: cl
       <header class="essay-head">
         <h2 class="essay-title">Models of the <i>Metacrisis</i></h2>
       </header>
-      <ul class="essay-models">
-        <li>
-          <p><a class="model-name" href="#structuralists">The Structuralists</a> <span class="model-gloss">(classically materialists)</span>: those who claim that it is political economy and game-theory, institutions and incentives, that are driving global problems. On this model, the metacrisis is primarily a product of the <i>external</i> dynamics of civilisation: the economic, technological and geopolitical structures, and the incentives operating them, that generate catastrophic and existential risk. Addressing it means redesigning the world-system that produces it.</p>
-          <ul>
-            <li><p><span class="model-name">The Civilisational-Materialists</span>: the metacrisis originates with the neolithic revolution, the transition from nomadic hunter-gatherer societies to settled agricultural civilisations, later exacerbated by the industrial and information revolutions.</p></li>
-          </ul>
-        </li>
-        <li>
-          <p><a class="model-name" href="#culturalists">The Culturalists</a> <span class="model-gloss">(classically idealists)</span>: those who believe that it is the epistemology, ontology, axiology and phenomenology of modernity that is responsible. On this model, the visible crises are symptoms of a deeper crisis of meaning, perception and understanding in the <i>inner</i> dimension of civilisation (our collective consciousness or life-world): the worldviews, forms of attention and psychological schemas through which humans understand themselves, others and the world.</p>
-          <ul>
-            <li><p><span class="model-name">The Modernist-Idealists</span>: the metacrisis is a product of modernity, set in motion by the period and thought of the Enlightenment. Locating its causes in recent history and in the realm of ideas, they trace our crises to a cultural paradigm rooted in empiricism, reductionism and rationalism, and to modernity’s core ideological features, such as anthropocentrism, individualism and mechanistic reductionism.</p></li>
-          </ul>
-        </li>
-        <li>
-          <p><a class="model-name" href="#holists">The Holists</a>: those who treat the metacrisis as a unified phenomenon that cannot be reduced to any one of its domains. Rather than locating its cause on either side of the divide between <i>internal</i> and <i>external</i>, they hold the psychological and cultural together with the economic and structural, as integrated aspects of one civilisational whole: the <span class="nowrap">life-world-system</span>.</p>
-        </li>
-      </ul>
+      <!-- Filled from MODELS_HTML in data.js, the one copy of the text. -->
+      <div id="models-body"></div>
     </article>
     <div class="orgs" id="orgs" hidden>
       <p class="orgs-label">Research organisations represented</p>
@@ -1337,6 +1322,7 @@ h1 { font-weight: 700; line-height: 1.02; letter-spacing: -.005em; font-size: cl
 </div>
 
 <script src="data.js"></script>
+<script>document.getElementById('models-body').outerHTML = MODELS_HTML;</script>
 <script>
 // The piano, the same as on maxramsahoye.github.io/max (piano.js there): soft, synthesised notes.
 // Hover wanders up and down E4 G4 A4 C5 D5 E5; links and buttons play a fifth built on the last
