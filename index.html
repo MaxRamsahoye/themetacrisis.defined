@@ -55,16 +55,15 @@ function setFavicon(theme){
   var theme = THEMES.indexOf(saved) >= 0 ? saved : systemTheme();
   document.documentElement.setAttribute('data-theme', theme);
   setFavicon(theme);
-  // The map background and the dominoes can each be switched (the two
-  // buttons beside the i); the choice is remembered. The map starts on, the
-  // dominoes off.
+  // The map background can be switched (the button beside the theme); the
+  // choice is remembered. The dominoes (books) are hidden.
   document.documentElement.classList.add('no-dominoes');
-  // The opening: the loading screen's dominoes fade, then the map, then the
-  // rest of the page (see finish() in the dominoes script).
-  document.documentElement.classList.add('intro');
+  // The opening: the map alone, its contour lines growing out from the
+  // middle level, then the rest of the page fades in (see finish() in the
+  // dominoes script).
+  document.documentElement.classList.add('intro-map');
   try {
     if (localStorage.getItem('site-map') === 'off') document.documentElement.classList.add('no-map');
-    if (localStorage.getItem('site-dominoes') === 'on') document.documentElement.classList.remove('no-dominoes');
   } catch (e) {}
 })();
 </script>
@@ -903,7 +902,7 @@ h1 {
   background: transparent; color: var(--ink); transition: color .2s ease;
 }
 .map-toggle { right: 6.25rem; }
-.dominoes-toggle { right: 8.75rem; }
+.dominoes-toggle { right: 8.75rem; display: none; }  /* the books are hidden */
 .no-article .map-toggle { right: 3.75rem; }
 .no-article .dominoes-toggle { right: 6.25rem; }
 .map-toggle:hover, .dominoes-toggle:hover { color: var(--ink); }
@@ -1017,11 +1016,9 @@ html.menus-auto.hide-right:has(.versions:not(.is-empty)) #cue-right { opacity: 1
 .thinkers .thinker[aria-pressed="true"] .thinker-name { font-weight: 600; }
 .thinkers .thinker-name::after { font-weight: 600; }
 
-/* The opening, after the loading screen: its dominoes fade out, then the
-   map fades in, then everything else. */
-.loader-dominoes { transition: opacity .6s ease; }
-.loader.books-out .loader-dominoes { opacity: 0; }
-html.intro body > *:not(#loader), html.intro-map body > *:not(#topo) { visibility: hidden; }
+/* The opening: the map alone, fading in as its contour lines grow out from
+   the middle level, then everything else fades in. */
+html.intro-map body > *:not(#topo) { visibility: hidden; }
 html.intro-map:not(.no-map) #topo { animation: intro-fade 1s ease; }
 html.intro-rest body > *:not(#topo):not(#loader) { animation: intro-fade 1s ease; }
 @keyframes intro-fade { from { opacity: 0; } }
@@ -1147,7 +1144,6 @@ h1 { font-weight: 700; line-height: 1.02; letter-spacing: -.005em; font-size: cl
 </head>
 <body>
 <div id="topo" aria-hidden="true"><canvas></canvas></div>
-<div class="loader" id="loader" aria-hidden="true"><div class="dominoes loader-dominoes" id="loader-dominoes"></div></div>
 <button class="dominoes-toggle" id="dominoes-toggle" type="button" aria-pressed="true" aria-label="Animated dominoes" title="Animated dominoes">
   <svg viewBox="0 0 100 100" aria-hidden="true"><rect class="fill" x="14" y="30" width="11" height="52" rx="2" transform="rotate(-38 25 82)"/><rect class="fill" x="44" y="30" width="11" height="52" rx="2" transform="rotate(-18 55 82)"/><rect class="fill" x="72" y="30" width="11" height="52" rx="2"/><line class="off" x1="10" y1="10" x2="90" y2="90"/></svg>
 </button>
@@ -1644,7 +1640,7 @@ var ARTICLE = {
   // motion.
   // An entry's `firstHold` (ms) replaces the first definition's time when
   // the entry opens, counted from when the loading screen has gone.
-  var firstHold = 0, hold = 0, siteReady = !document.getElementById('loader');
+  var firstHold = 0, hold = 0, siteReady = false;
   document.addEventListener('site:ready', function(){ siteReady = true; schedule(); });
   var clock = document.getElementById('cycle-clock');
   var clockArc = clock.querySelector('.arc'), clockHand = clock.querySelector('.hand');
@@ -2164,39 +2160,24 @@ function Chain(row){
     else domBtn.t = setTimeout(function(){ if (!domOn()) { page.stop(); pageRow.textContent = ''; } }, 650);
   });
 
-  var loader = document.getElementById('loader'), intro = Chain(document.getElementById('loader-dominoes'));
-  var finished = false;
+  // The opening: the map alone while its contour lines grow in (about two
+  // seconds), then the rest of the page fades in. With the map off, or with
+  // reduced motion, the page comes straight in.
+  var root = document.documentElement, finished = false;
   function finish(){
     if (finished) return;
     finished = true;
-    intro.stop();
-    var root = document.documentElement;
-    // The dominoes fade (0.6s), the map fades in (1s), then the rest (1s).
-    loader.classList.add('books-out');
-    setTimeout(function(){
-      loader.remove();
-      root.classList.add('intro-map');
-      root.classList.remove('intro');
-    }, 650);
-    setTimeout(function(){
-      root.classList.add('intro-rest');
-      root.classList.remove('intro-map');
-      document.dispatchEvent(new Event('site:ready'));
-      pageOn = true;
-      ready.then(function(){ if (domOn()) startPage(); });
-    }, 650 + (root.classList.contains('no-map') ? 0 : 1000));
-    setTimeout(function(){ root.classList.remove('intro-rest'); }, 650 + 2100);
+    root.classList.add('intro-rest');
+    root.classList.remove('intro-map');
+    if (window.topoReveal) window.topoReveal();
+    document.dispatchEvent(new Event('site:ready'));
+    pageOn = true;
+    setTimeout(function(){ root.classList.remove('intro-rest'); }, 1100);
   }
-  // A click or key skips it; it never stays up longer than a few seconds.
-  loader.addEventListener('click', finish);
+  // A click or key skips it.
+  document.addEventListener('pointerdown', finish, { once: true });
   document.addEventListener('keydown', finish, { once: true });
-  setTimeout(finish, 6000);
-  ready.then(function(){
-    if (finished) return;
-    intro.build(12);
-    if (still) return intro.later(finish, 400);
-    intro.later(function(){ intro.fall('ltr', function(){ intro.later(finish, 350); }); }, 350);
-  });
+  setTimeout(finish, still || root.classList.contains('no-map') ? 0 : 2300);
 })();
 // The fading menus (desktop, with a pointer): see the note in the styles.
 (function(){
@@ -2205,8 +2186,7 @@ function Chain(row){
   var panel = document.getElementById('definition-panel');
   var DELAY = 3000, state = {}, timers = {};
   var NAMES = ['left', 'right', 'top'];
-  var ldr = document.getElementById('loader');
-  var ready = !ldr || ldr.classList.contains('is-done');
+  var ready = false;
   function enabled(){ return !!(mq && mq.matches); }
   function show(k){ clearTimeout(timers[k]); root.classList.remove('hide-' + k); }
   function later(k){
@@ -2221,7 +2201,7 @@ function Chain(row){
   // Which parts of the screen the pointer is in: left or right of the text
   // column, or the top-right corner over the icons.
   function zones(x, y){
-    var r = panel.getBoundingClientRect(), dom = document.getElementById('dominoes-toggle').getBoundingClientRect();
+    var r = panel.getBoundingClientRect(), dom = document.getElementById('map-toggle').getBoundingClientRect();
     // The right menu wakes only in a band around the numerals, so the way up
     // to the hamburger in the top-right corner doesn't open it.
     var list = document.getElementById('version-list').getBoundingClientRect();
@@ -2322,6 +2302,9 @@ document.getElementById('view-switch').addEventListener('click', function(e){
   var root = document.documentElement, wrap = document.getElementById('topo'), cv = wrap.querySelector('canvas'), ctx = cv.getContext('2d');
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)');
   var W = 0, H = 0, dpr = 1, clock = 0, prev = 0, frame = 0, raf = 0;
+  // The opening: 0 to 1 over two seconds, the contours growing in.
+  var reveal = reduce && reduce.matches ? 1 : 0, REVEAL = 2;
+  window.topoReveal = function(){ if (reveal < 1) { reveal = 1; draw(); } };
   var P = new Uint8Array(512);
   (function(){ var a = [], i, j, k, seed = 11; for (i = 0; i < 256; i++) a[i] = i;
     for (i = 255; i > 0; i--) { seed = (seed * 16807) % 2147483647; j = seed % (i + 1); k = a[i]; a[i] = a[j]; a[j] = k; }
@@ -2359,9 +2342,11 @@ document.getElementById('view-switch').addEventListener('click', function(e){
     ctx.clearRect(0, 0, W, H);
     ctx.strokeStyle = getComputedStyle(root).getPropertyValue('--ink').trim() || '#111';
     ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+    var grow = reveal * 14;
     for (var lvk = -13; lvk <= 13; lvk++) {
-      var lv = lvk * STEP, idx = lvk % 5 === 0;
-      ctx.globalAlpha = idx ? 0.42 : 0.22; ctx.lineWidth = idx ? 1.4 : 0.85;
+      var lv = lvk * STEP, idx = lvk % 5 === 0, show = Math.max(0, Math.min(1, grow - Math.abs(lvk)));
+      if (!show) continue;
+      ctx.globalAlpha = (idx ? 0.42 : 0.22) * show; ctx.lineWidth = idx ? 1.4 : 0.85;
       ctx.beginPath();
       for (j = 0; j < rows; j++) for (i = 0; i < cols; i++) {
         var a = grid[j * (cols + 1) + i], b = grid[j * (cols + 1) + i + 1], c = grid[(j + 1) * (cols + 1) + i + 1], dd = grid[(j + 1) * (cols + 1) + i];
@@ -2375,12 +2360,6 @@ document.getElementById('view-switch').addEventListener('click', function(e){
       ctx.stroke();
     }
     ctx.globalAlpha = 1;
-    // While the loading screen is up, it shows the same frame.
-    var lc = document.getElementById('loader-topo');
-    if (lc) {
-      if (lc.width !== cv.width || lc.height !== cv.height) { lc.width = cv.width; lc.height = cv.height; }
-      var lx = lc.getContext('2d'); lx.clearRect(0, 0, lc.width, lc.height); lx.drawImage(cv, 0, 0);
-    }
   }
   function shove(age){ return (1 - Math.exp(-age * 12)) * Math.exp(-age * 1.3); }
   var fading = false;  // the map keeps moving while it fades out
@@ -2390,6 +2369,7 @@ document.getElementById('view-switch').addEventListener('click', function(e){
     raf = 0;
     var dt = prev ? now - prev : 16; if (dt > 250) dt = 16; prev = now;
     clock += dt / 1000;
+    if (reveal < 1) reveal = Math.min(1, reveal + dt / 1000 / REVEAL);
     hover.h += ((hover.on ? 1 : 0) - hover.h) * (1 - Math.exp(-dt / 1000 * (hover.on ? 18 : 1.7)));
     for (var k = pushes.length - 1; k >= 0; k--) { var r = pushes[k]; r.age += dt / 1000; r.amp = shove(r.age); if (r.age > LIFE) pushes.splice(k, 1); }
     if (frame++ % 2 === 0) draw();
