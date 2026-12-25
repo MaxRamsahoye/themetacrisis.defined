@@ -84,7 +84,7 @@ a:hover { text-decoration-color: currentColor; }
 :root[data-theme="midnight"] .theme .i-midnight, :root[data-theme="black"] .theme .i-black, :root[data-theme="red"] .theme .i-red { display: block; }
 header.hero {
   max-width: 88rem; margin: 0 auto; padding: 5rem 2rem 4rem;
-  display: grid; grid-template-columns: 1.3fr 1fr; gap: 5rem; align-items: end;
+  display: grid; grid-template-columns: 1.3fr 1fr; gap: 5rem; align-items: center;
 }
 .hero h1 {
   margin: 0; font-weight: 400; font-size: clamp(3rem, 7.5vw, 6.6rem); line-height: .95; letter-spacing: -.01em;
@@ -122,9 +122,11 @@ header.hero {
 }
 .spectrum-inner { max-width: 88rem; margin: 0 auto; padding: 1.4rem 2rem 2.4rem; }
 .poles {
-  display: flex; justify-content: space-between;
+  display: grid; grid-template-columns: 1fr auto 1fr; gap: 1rem;
   font-family: var(--sans); font-size: .82rem; letter-spacing: .08em; text-transform: uppercase; color: var(--soft);
 }
+.poles span:last-child { text-align: right; }
+.pole-mid { color: var(--mid); text-align: center; }
 .bar {
   position: relative; height: 10px; margin: .8rem 0 1rem; border-radius: 5px;
   background: linear-gradient(to right, var(--ext), var(--mid) 50%, var(--inn));
@@ -219,7 +221,9 @@ footer { max-width: 88rem; margin: 0 auto; padding: 2rem; border-top: 1px solid 
   .mark span { display: none; }
 }
 @media (max-width: 600px) {
-  .poles { font-size: .68rem; gap: 1rem; }
+  .poles { font-size: .68rem; letter-spacing: .03em; gap: .5rem 1rem; grid-template-columns: 1fr 1fr; }
+  .spectrum-inner { padding-top: 3.2rem; }  /* clear of the corner buttons when stuck */
+  .pole-mid { grid-column: 1 / -1; grid-row: 2; }
   .top { flex-wrap: wrap; padding-right: 3.2rem; }
   .site { padding-left: 2.4rem; }
   .top .epi { flex-basis: 100%; order: 2; margin: .6rem 0 0; text-align: left; font-size: 1.02rem; }
@@ -258,7 +262,7 @@ footer { max-width: 88rem; margin: 0 auto; padding: 2rem; border-top: 1px solid 
 
 <nav class="spectrum" aria-label="The three schools">
   <div class="spectrum-inner">
-    <div class="poles"><span>← External: structures</span><span>Internal: consciousness →</span></div>
+    <div class="poles"><span>← External: structures</span><span class="pole-mid" title="The Holists bring the two together">→ Structures–consciousness ←</span><span>Internal: consciousness →</span></div>
     <div class="bar" aria-hidden="true"></div>
     <div class="marks" id="marks"></div>
   </div>
