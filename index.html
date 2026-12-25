@@ -351,16 +351,16 @@ body {
 
 /* Page row (desktop only): across the middle third of the bottom, cycling. */
 .page-dominoes {
-  /* The bottom right corner, drawn at a little over half size, in the empty
-     band below the text (the page's bottom padding), so it never sits over
-     a definition. */
+  /* Centred at the foot of the page, drawn at a little over half size, in
+     the empty band below the text (the page's bottom padding), so it never
+     sits over a definition. */
   position: absolute;
-  right: 4.5rem;  /* clear of the view switch in the corner */
+  left: 50%;
   bottom: 1.25rem;
   width: 440px;
   z-index: 2;
-  transform: scale(.55);
-  transform-origin: right bottom;
+  transform: translateX(-50%) scale(.55);
+  transform-origin: center bottom;
 }
 @media (max-width: 900px) {
   .page-dominoes { display: none; }
