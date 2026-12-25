@@ -94,12 +94,19 @@ header.hero {
 /* The theme toggle sits in the window's top right corner. */
 .theme { position: fixed; top: .65rem; right: .75rem; z-index: 20; }
 .hero .about { margin: 0; font-size: 1.08rem; }
+/* The numbers and the split bars, across the page under the spectrum. */
+.overview {
+  max-width: 88rem; margin: 0 auto; padding: 2.6rem 2rem 2.8rem;
+  display: grid; grid-template-columns: auto 1fr; gap: 5rem; align-items: center;
+  background: var(--deep); box-shadow: 0 0 0 100vmax var(--deep); clip-path: inset(-1px -100vmax 0);
+  border-bottom: 1px solid var(--rule);
+}
 .hero .about strong { font-weight: 600; }
 .stats {
-  display: flex; gap: 3.2rem; margin-top: 2.2rem; padding-top: 1.6rem; border-top: 1px solid var(--rule);
+  display: flex; gap: 3.2rem;
   font-family: var(--sans); font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; color: var(--soft);
 }
-.split { margin: 2.4rem 0 0; font-family: var(--sans); font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--soft); }
+.split { margin: 0; font-family: var(--sans); font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--soft); }
 .split-key { display: flex; gap: 1.6rem; margin-bottom: 1.1rem; }
 .split-key span::before { content: ""; display: inline-block; width: .6rem; height: .6rem; margin-right: .4rem; border-radius: 1px; background: var(--c); vertical-align: -.02rem; }
 .split-row { display: grid; grid-template-columns: 6.5rem 1fr; align-items: center; gap: 1rem; margin-top: .7rem; }
@@ -198,6 +205,7 @@ main { max-width: 88rem; margin: 0 auto; padding: 0 2rem 7rem; }
 footer { max-width: 88rem; margin: 0 auto; padding: 2rem; border-top: 1px solid var(--rule); font-family: var(--sans); font-size: .8rem; color: var(--soft); display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
 
 @media (max-width: 1000px) {
+  .overview { grid-template-columns: 1fr; gap: 2.4rem; }
   header.hero { grid-template-columns: 1fr; gap: 2.4rem; padding-top: 3rem; }
   .schools { display: block; }
   .schools::before { display: none; }
@@ -217,7 +225,7 @@ footer { max-width: 88rem; margin: 0 auto; padding: 2rem; border-top: 1px solid 
   .split-key { flex-wrap: wrap; gap: .4rem 1rem; }
   .split-row { grid-template-columns: 5.5rem 1fr; }
   body { font-size: 17px; }
-  .top, header.hero, .spectrum-inner, main, footer { padding-left: 1rem; padding-right: 1rem; }
+  .top, header.hero, .spectrum-inner, .overview, main, footer { padding-left: 1rem; padding-right: 1rem; }
   .stats { gap: 2rem; }
 }
 @media (prefers-reduced-motion: reduce) { .def, .entry.is-flash { transition: none; animation: none; } }
@@ -244,8 +252,6 @@ footer { max-width: 88rem; margin: 0 auto; padding: 2rem; border-top: 1px solid 
   </div>
   <div>
     <p class="about" id="about"></p>
-    <div class="stats"><div><b id="n-theorists">–</b>Theorists</div><div><b id="n-defs">–</b>Definitions</div><div><b>3</b>Clusters</div></div>
-    <figure class="split" id="split" aria-label="Theorists and definitions by school"></figure>
   </div>
 </header>
 
@@ -256,6 +262,11 @@ footer { max-width: 88rem; margin: 0 auto; padding: 2rem; border-top: 1px solid 
     <div class="marks" id="marks"></div>
   </div>
 </nav>
+
+<section class="overview" aria-label="The collection in numbers">
+  <div class="stats"><div><b id="n-theorists">–</b>Theorists</div><div><b id="n-defs">–</b>Definitions</div><div><b>3</b>Clusters</div></div>
+  <figure class="split" id="split" aria-label="Theorists and definitions by cluster"></figure>
+</section>
 
 <main>
   <div class="schools" id="schools"></div>
@@ -290,7 +301,7 @@ footer { max-width: 88rem; margin: 0 auto; padding: 2rem; border-top: 1px solid 
   document.getElementById('n-theorists').textContent = THINKERS.length;
   document.getElementById('n-defs').textContent = nDefs;
   // The About text's first sentence (the rest speaks of the main site's menus).
-  document.getElementById('about').innerHTML = ABOUT.text.split(/(?<=\.)\s/)[0];
+  document.getElementById('about').innerHTML = ABOUT.text;
 
   function defsOf(list){ return list.reduce(function(n, t){ return n + 1 + (t.also ? t.also.length : 0); }, 0); }
   function versions(t){
