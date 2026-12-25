@@ -1303,13 +1303,13 @@ h1 { font-weight: 700; line-height: 1.02; letter-spacing: -.005em; font-size: cl
       </header>
       <ul class="essay-models">
         <li>
-          <p><a class="model-name" href="#structuralists">The Structuralists</a> <span class="model-gloss">(classically materialists)</span>: those who claim that it is political economy and game-theory, institutions and incentives, that are driving global problems. On this view, the metacrisis lies in the <i>external</i> dynamics of civilisation: the economic, technological and geopolitical structures, and the incentives operating them, that generate catastrophic and existential risk. Addressing it means redesigning the world-system that produces it.</p>
+          <p><a class="model-name" href="#structuralists">The Structuralists</a> <span class="model-gloss">(classically materialists)</span>: those who claim that it is political economy and game-theory, institutions and incentives, that are driving global problems. On this model, the metacrisis is primarily a product of the <i>external</i> dynamics of civilisation: the economic, technological and geopolitical structures, and the incentives operating them, that generate catastrophic and existential risk. Addressing it means redesigning the world-system that produces it.</p>
           <ul>
             <li><p><span class="model-name">The Civilisational-Materialists</span>: the metacrisis originates with the neolithic revolution, the transition from nomadic hunter-gatherer societies to settled agricultural civilisations, later exacerbated by the industrial and information revolutions.</p></li>
           </ul>
         </li>
         <li>
-          <p><a class="model-name" href="#culturalists">The Culturalists</a> <span class="model-gloss">(classically idealists)</span>: those who believe that it is the epistemology, ontology, axiology and phenomenology of modernity that is responsible. On this view, the visible crises are symptoms of a deeper crisis of meaning, perception and understanding in the <i>inner</i> dimension of civilisation (our collective consciousness or life-world): the worldviews, forms of attention and psychological schemas through which humans understand themselves, others and the world.</p>
+          <p><a class="model-name" href="#culturalists">The Culturalists</a> <span class="model-gloss">(classically idealists)</span>: those who believe that it is the epistemology, ontology, axiology and phenomenology of modernity that is responsible. On this model, the visible crises are symptoms of a deeper crisis of meaning, perception and understanding in the <i>inner</i> dimension of civilisation (our collective consciousness or life-world): the worldviews, forms of attention and psychological schemas through which humans understand themselves, others and the world.</p>
           <ul>
             <li><p><span class="model-name">The Modernist-Idealists</span>: the metacrisis is a product of modernity, set in motion by the period and thought of the Enlightenment. Locating its causes in recent history and in the realm of ideas, they trace our crises to a cultural paradigm rooted in empiricism, reductionism and rationalism, and to modernity’s core ideological features, such as anthropocentrism, individualism and mechanistic reductionism.</p></li>
           </ul>
@@ -1557,6 +1557,7 @@ var ARTICLE = {
   var panel = document.getElementById('definition-panel');
   var layout = panel.parentElement;
   var supertitle = document.getElementById('supertitle');
+  var heading = document.querySelector('#definition-panel h1');
   var definition = document.getElementById('definition');
   var source = document.getElementById('source');
   var reduceMotion = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)');
@@ -1758,6 +1759,8 @@ var ARTICLE = {
     buttons.forEach(function(b, j){ b.setAttribute('aria-pressed', String(j === i)); });
     function apply(){
       renderPath(e);
+      // A cluster's page is headed by the cluster's name; the rest by The Metacrisis.
+      heading.textContent = GROUPS[e.name] ? e.name : 'The Metacrisis';
       clearTimeout(fadeTimer); clearTimeout(cycleTimer);
       panel.classList.remove('is-slow', 'is-cycling');
       versions = versionsOf(e); held = false;
