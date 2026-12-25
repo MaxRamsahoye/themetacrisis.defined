@@ -48,7 +48,7 @@
 html { background: var(--bg); }
 body {
   margin: 0; background: var(--bg); color: var(--ink);
-  font-family: var(--serif); font-size: 19px; line-height: 1.6;
+  font-family: var(--serif); font-size: 19px; line-height: 1.72;
   -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
 }
 a { color: inherit; text-decoration-color: var(--rule); text-underline-offset: .18em; }
@@ -59,7 +59,7 @@ a:hover { text-decoration-color: currentColor; }
 /* Masthead */
 .top {
   display: flex; justify-content: space-between; align-items: center;
-  max-width: 88rem; margin: 0 auto; padding: 1.5rem 2rem;
+  max-width: 88rem; margin: 0 auto; padding: 1.8rem 2rem;
   font-family: var(--sans); font-size: .88rem; letter-spacing: .06em; text-transform: uppercase; color: var(--soft);
 }
 .top a { text-decoration: none; }
@@ -83,8 +83,8 @@ a:hover { text-decoration-color: currentColor; }
 :root[data-theme="light"] .theme .i-light, :root[data-theme="dark"] .theme .i-dark, :root[data-theme="sepia"] .theme .i-sepia,
 :root[data-theme="midnight"] .theme .i-midnight, :root[data-theme="black"] .theme .i-black, :root[data-theme="red"] .theme .i-red { display: block; }
 header.hero {
-  max-width: 88rem; margin: 0 auto; padding: 5rem 2rem 4rem;
-  display: grid; grid-template-columns: 1.3fr 1fr; gap: 5rem; align-items: center;
+  max-width: 88rem; margin: 0 auto; padding: 6.5rem 2rem 5.5rem;
+  display: grid; grid-template-columns: 1.3fr 1fr; gap: 6rem; align-items: center;
 }
 .hero h1 {
   margin: 0; font-weight: 400; font-size: clamp(3rem, 7.5vw, 6.6rem); line-height: .95; letter-spacing: -.01em;
@@ -94,33 +94,33 @@ header.hero {
 /* The theme toggle sits in the window's top right corner. */
 .theme { position: fixed; top: .65rem; right: .75rem; z-index: 20; }
 .theme, .back { border-radius: 50%; background: color-mix(in srgb, var(--deep) 85%, transparent); }
-.hero .about { margin: 0; font-size: 1.2rem; }
+.hero .about { margin: 0; font-size: 1.2rem; line-height: 1.8; }
 /* The numbers and the split bars, across the page under the spectrum. */
 .overview {
-  max-width: 88rem; margin: 0 auto; padding: 2.6rem 2rem 2.8rem;
-  display: grid; grid-template-columns: auto 1fr; gap: 5rem; align-items: center;
+  max-width: 88rem; margin: 0 auto; padding: 3.6rem 2rem 3.8rem;
+  display: grid; grid-template-columns: auto 1fr; gap: 6rem; align-items: center;
   background: var(--deep); box-shadow: 0 0 0 100vmax var(--deep); clip-path: inset(-1px -100vmax 0);
   border-bottom: 1px solid var(--rule);
 }
 .hero .about strong { font-weight: 600; }
 .stats {
-  display: flex; gap: 3.2rem;
+  display: flex; gap: 4rem;
   font-family: var(--sans); font-size: .88rem; letter-spacing: .06em; text-transform: uppercase; color: var(--soft);
 }
 .split { margin: 0; font-family: var(--sans); font-size: .84rem; letter-spacing: .06em; text-transform: uppercase; color: var(--soft); }
-.split-key { display: flex; gap: 1.6rem; margin-bottom: 1.1rem; }
-.split-key span::before { content: ""; display: inline-block; width: .6rem; height: .6rem; margin-right: .4rem; border-radius: 1px; background: var(--c); vertical-align: -.02rem; }
-.split-row { display: grid; grid-template-columns: 7.5rem 1fr; align-items: center; gap: 1rem; margin-top: .7rem; }
+.split-key { display: flex; gap: 2.2rem; margin-bottom: 1.6rem; }
+.split-key span::before { content: ""; display: inline-block; width: .6rem; height: .6rem; margin-right: .6rem; border-radius: 1px; background: var(--c); vertical-align: -.02rem; }
+.split-row { display: grid; grid-template-columns: 7.5rem 1fr; align-items: center; gap: 1.4rem; margin-top: 1.1rem; }
 .split-bar { display: flex; gap: 2px; height: 1.6rem; }
 .split-bar span { background: var(--c); color: var(--deep); display: grid; place-items: center; font-weight: 600; letter-spacing: 0; font-size: .88rem; border-radius: 1px; min-width: 1.4rem; }
-.stats b { display: block; font-family: var(--serif); font-weight: 400; font-size: 2.6rem; letter-spacing: 0; text-transform: none; color: var(--ink); line-height: 1.1; }
+.stats b { display: block; font-family: var(--serif); font-weight: 400; font-size: 2.6rem; letter-spacing: 0; text-transform: none; color: var(--ink); line-height: 1.1; margin-bottom: .5rem; }
 
 /* The spectrum: the three schools as positions between two poles. */
 .spectrum {
   position: sticky; top: 0; z-index: 5;
   border-bottom: 1px solid var(--rule);
 }
-.spectrum-inner { max-width: 88rem; margin: 0 auto; padding: 1.4rem 2rem 2.4rem; }
+.spectrum-inner { max-width: 88rem; margin: 0 auto; padding: 2rem 2rem 3rem; }
 .poles {
   display: grid; grid-template-columns: 1fr auto 1fr; gap: 1rem;
   font-family: var(--sans); font-size: .82rem; letter-spacing: .08em; text-transform: uppercase; color: var(--soft);
@@ -128,7 +128,7 @@ header.hero {
 .poles span:last-child { text-align: right; }
 .pole-mid { color: var(--mid); text-align: center; }
 .bar {
-  position: relative; height: 10px; margin: .8rem 0 1rem; border-radius: 5px;
+  position: relative; height: 10px; margin: 1.2rem 0 1.5rem; border-radius: 5px;
   background: linear-gradient(to right, var(--ext), var(--mid) 50%, var(--inn));
 }
 .marks { display: grid; grid-template-columns: repeat(3, 1fr); }
@@ -136,24 +136,24 @@ header.hero {
   font: inherit; background: none; border: 0; padding: 0; cursor: pointer; color: var(--ink);
   font-family: var(--sans); font-size: 1.02rem; font-weight: 500; text-align: center;
 }
-.mark span { display: block; font-weight: 400; font-size: .86rem; color: var(--soft); }
+.mark span { display: block; margin-top: .3rem; font-weight: 400; font-size: .86rem; color: var(--soft); }
 .mark:first-child { text-align: left; }
 .mark:last-child { text-align: right; }
 .mark:hover { color: var(--accent); }
 
 /* The three columns */
-main { max-width: 88rem; margin: 0 auto; padding: 0 2rem 7rem; }
+main { max-width: 88rem; margin: 0 auto; padding: 0 2rem 9rem; }
 /* Each school spans three shared rows (head, names, definitions), so the
    heads are one length and the rule under the names runs straight across;
    the first two rows sit on the darker band. */
 .schools { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: auto auto auto; gap: 0; isolation: isolate; }
 .schools::before { content: ""; grid-row: 1 / 3; grid-column: 1 / -1; z-index: -1; border-bottom: 1px solid var(--ink); }
-.school { grid-row: 1 / span 3; display: grid; grid-template-rows: subgrid; padding: 0 2.6rem; border-right: 1px solid var(--rule); min-width: 0; }
+.school { grid-row: 1 / span 3; display: grid; grid-template-rows: subgrid; padding: 0 3.2rem; border-right: 1px solid var(--rule); min-width: 0; }
 .school:nth-child(1) { grid-column: 1; }
 .school:nth-child(2) { grid-column: 2; }
 .school:nth-child(3) { grid-column: 3; }
-.school-head { padding-top: 3.2rem; }
-.entries { padding-top: 4rem; }
+.school-head { padding-top: 4.2rem; }
+.entries { padding-top: 5rem; }
 .school:first-child { padding-left: 0; }
 .school:last-child { border-right: 0; padding-right: 0; }
 .school-head { scroll-margin-top: 7rem; }
@@ -165,34 +165,34 @@ main { max-width: 88rem; margin: 0 auto; padding: 0 2rem 7rem; }
 .school[data-pole="mid"] .school-kicker { color: var(--mid); }
 .school[data-pole="inn"] .school-kicker { color: var(--inn); }
 .school-count { color: var(--soft); font-weight: 500; letter-spacing: .06em; }
-.school h2 { margin: .6rem 0 1.2rem; font-weight: 400; font-size: 2.6rem; line-height: 1.05; }
-.school-text { margin: 0 0 2.4rem; color: var(--soft); font-size: 1.12rem; }
+.school h2 { margin: 1rem 0 1.6rem; font-weight: 400; font-size: 2.6rem; line-height: 1.05; }
+.school-text { margin: 0 0 3rem; color: var(--soft); font-size: 1.12rem; line-height: 1.8; }
 .school-text strong { color: var(--ink); font-weight: 600; }
 .roster {
-  display: flex; flex-wrap: wrap; align-content: flex-start; gap: .5rem 1.2rem; margin: 0; padding: .6rem 0 3.2rem; list-style: none;
+  display: flex; flex-wrap: wrap; align-content: flex-start; gap: .8rem 1.6rem; margin: 0; padding: .6rem 0 4rem; list-style: none;
   font-family: var(--sans); font-size: .95rem;
 }
 .roster a { text-decoration: none; color: var(--soft); }
 .roster a:hover { color: var(--ink); }
 
 /* An entry: name, numerals, definition, source */
-.entry { padding: 0 0 3rem; margin: 0 0 3rem; border-bottom: 1px solid var(--rule); scroll-margin-top: 7rem; }
+.entry { padding: 0 0 3.8rem; margin: 0 0 3.8rem; border-bottom: 1px solid var(--rule); scroll-margin-top: 7rem; }
 .entry:last-child { border-bottom: 0; }
-.entry-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 1rem; }
+.entry-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 1.4rem; }
 .entry h3 { margin: 0; font-family: var(--sans); font-weight: 600; font-size: 1.12rem; letter-spacing: .01em; }
 .entry h3 a { text-decoration: none; }
-.tabs { display: flex; gap: .25rem; }
+.tabs { display: flex; gap: .4rem; }
 .tab {
   font-family: var(--serif); font-size: 1.05rem; min-width: 1.9rem; padding: .05rem .4rem;
   background: none; border: 1px solid var(--rule); border-radius: 3px; color: var(--soft); cursor: pointer;
 }
 .tab:hover { color: var(--ink); border-color: var(--soft); }
 .tab[aria-pressed="true"] { color: var(--bg); background: var(--ink); border-color: var(--ink); }
-.def { margin: 0; font-size: 1.16rem; transition: opacity .25s ease; }
+.def { margin: 0; font-size: 1.16rem; line-height: 1.8; transition: opacity .25s ease; }
 .def strong { font-weight: 600; }
 .def.is-fading { opacity: 0; }
 .qm { color: var(--accent); }
-.src { margin: 1.1rem 0 0; font-size: 1.02rem; color: var(--soft); }
+.src { margin: 1.5rem 0 0; font-size: 1.02rem; color: var(--soft); }
 .entry.is-flash { animation: flash 1.6s ease; }
 @keyframes flash { 0%, 30% { background: color-mix(in srgb, var(--accent) 10%, transparent); } 100% { background: transparent; } }
 
@@ -205,19 +205,19 @@ main { max-width: 88rem; margin: 0 auto; padding: 0 2rem 7rem; }
 .view-switch:hover { color: var(--ink); border-color: var(--soft); }
 .view-switch svg { width: 1.1rem; height: 1.1rem; fill: none; stroke: currentColor; stroke-width: 1.4px; overflow: visible; }
 .view-switch svg * { vector-effect: non-scaling-stroke; }
-footer { max-width: 88rem; margin: 0 auto; padding: 2rem; border-top: 1px solid var(--rule); font-family: var(--sans); font-size: .9rem; color: var(--soft); display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+footer { max-width: 88rem; margin: 0 auto; padding: 2.4rem 2rem; border-top: 1px solid var(--rule); font-family: var(--sans); font-size: .9rem; color: var(--soft); display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
 
 @media (max-width: 1000px) {
-  .overview { grid-template-columns: 1fr; gap: 2.4rem; }
-  header.hero { grid-template-columns: 1fr; gap: 2.4rem; padding-top: 3rem; }
+  .overview { grid-template-columns: 1fr; gap: 3rem; }
+  header.hero { grid-template-columns: 1fr; gap: 3rem; padding-top: 4rem; }
   .schools { display: block; }
   .schools::before { display: none; }
   .school, .school:first-child, .school:last-child { display: block; padding: 0; border-right: 0; }
   .school-head, .roster { background: var(--deep); box-shadow: 0 0 0 100vmax var(--deep); clip-path: inset(0 -100vmax); }
-  .school-head { padding: 3rem 0 2rem; }
+  .school-head { padding: 3.6rem 0 2.4rem; }
   .school-text { margin-bottom: 0; }
   .roster { border-bottom: 1px solid var(--ink); }
-  .school + .school { margin-top: 2rem; }
+  .school + .school { margin-top: 2.6rem; }
   .mark span { display: none; }
 }
 @media (max-width: 600px) {
@@ -226,12 +226,12 @@ footer { max-width: 88rem; margin: 0 auto; padding: 2rem; border-top: 1px solid 
   .pole-mid { grid-column: 1 / -1; grid-row: 2; }
   .top { flex-wrap: wrap; padding-right: 3.2rem; }
   .site { padding-left: 2.4rem; }
-  .top .epi { flex-basis: 100%; order: 2; margin: .6rem 0 0; text-align: left; font-size: 1.02rem; }
+  .top .epi { flex-basis: 100%; order: 2; margin: 1rem 0 0; text-align: left; font-size: 1.02rem; }
   .split-key { flex-wrap: wrap; gap: .4rem 1rem; }
   .split-row { grid-template-columns: 5.5rem 1fr; }
   body { font-size: 18px; }
   .top, header.hero, .spectrum-inner, .overview, main, footer { padding-left: 1rem; padding-right: 1rem; }
-  .stats { gap: 2rem; }
+  .stats { gap: 2.4rem; }
 }
 @media (prefers-reduced-motion: reduce) { .def, .entry.is-flash { transition: none; animation: none; } }
 </style>
