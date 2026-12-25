@@ -188,6 +188,12 @@ main { max-width: 88rem; margin: 0 auto; padding: 0 2rem 9rem; }
 }
 .tab:hover { color: var(--ink); border-color: var(--soft); }
 .tab[aria-pressed="true"] { color: var(--bg); background: var(--ink); border-color: var(--ink); }
+.tab { position: relative; }
+.entry.is-cycling .tab[aria-pressed="true"]::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 2px; background: var(--accent);
+  transform-origin: left; animation: cycle-fill 20s linear both;
+}
+@keyframes cycle-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 .def { margin: 0; font-size: 1.16rem; line-height: 1.8; transition: opacity .25s ease; }
 .def strong { font-weight: 600; }
 .def.is-fading { opacity: 0; }
@@ -340,6 +346,18 @@ footer { max-width: 88rem; margin: 0 auto; padding: 2.4rem max(2rem, calc(5rem -
       bar('Theorists', function(l){ return l.length; }) + bar('Definitions', defsOf);
   })();
 
+  // Cycling: every 20 seconds each theorist with more than one definition
+  // steps to the next, unless a numeral has been picked; a line under the
+  // current numeral fills over the wait.
+  var CYCLE = 20000, cyclers = [];
+  setInterval(function(){
+    cyclers.forEach(function(c){
+      if (!c.art.classList.contains('is-cycling')) return;
+      c.next();
+      c.art.classList.remove('is-cycling'); void c.art.offsetWidth; c.art.classList.add('is-cycling');
+    });
+  }, CYCLE);
+
   var marks = document.getElementById('marks'), schools = document.getElementById('schools');
   ORDER.forEach(function(sc){
     var list = bySchool[sc.name] || [];
@@ -369,13 +387,21 @@ footer { max-width: 88rem; margin: 0 auto; padding: 2.4rem max(2rem, calc(5rem -
       var def = art.querySelector('.def'), src = art.querySelector('.src');
       function show(k){ def.innerHTML = defHTML(vs[k]); src.innerHTML = srcHTML(vs[k].source); }
       show(0);
-      [].forEach.call(art.querySelectorAll('.tab'), function(tab, k){
-        tab.addEventListener('click', function(){
-          [].forEach.call(art.querySelectorAll('.tab'), function(x, j){ x.setAttribute('aria-pressed', String(j === k)); });
-          def.classList.add('is-fading');
-          setTimeout(function(){ show(k); def.classList.remove('is-fading'); }, 220);
-        });
+      var tabs = art.querySelectorAll('.tab'), cur = 0;
+      function pick(k){
+        cur = k;
+        [].forEach.call(tabs, function(x, j){ x.setAttribute('aria-pressed', String(j === k)); });
+        def.classList.add('is-fading');
+        setTimeout(function(){ show(k); def.classList.remove('is-fading'); }, 220);
+      }
+      [].forEach.call(tabs, function(tab, k){
+        // Picking a numeral holds that definition: the entry stops cycling.
+        tab.addEventListener('click', function(){ art.classList.remove('is-cycling'); art.classList.add('is-held'); pick(k); });
       });
+      if (vs.length > 1) {
+        art.classList.add('is-cycling');
+        cyclers.push({ art: art, next: function(){ pick((cur + 1) % vs.length); } });
+      }
       entries.appendChild(art);
     });
     schools.appendChild(col);
