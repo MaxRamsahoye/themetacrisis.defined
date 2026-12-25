@@ -202,7 +202,7 @@ body {
   border: 0;
   border-radius: 50%;
   background: transparent;
-  color: var(--ink-soft);
+  color: var(--ink);
   cursor: var(--cursor-link);
   transition: color .2s ease;
 }
@@ -805,7 +805,7 @@ h1 {
    screens it keeps a legible size and scrolls sideways within its frame. */
 .essay-figure { margin: 4rem 0 0; padding: 4rem 0 0; border-top: 1px solid var(--rule); }
 .essay .figure-title { margin: 0; font-weight: 600; font-size: 1.45em; line-height: 1.3; text-align: center; text-wrap: balance; }
-.essay .figure-subtitle { margin: .4rem 0 2rem; font-size: 1.2em; font-style: italic; color: var(--ink-soft); text-align: center; }
+.essay .figure-subtitle { margin: .4rem 0 2rem; font-size: 1.2em; font-style: italic; color: var(--ink); text-align: center; }
 .figure-scroll { overflow-x: auto; }
 .diagram { display: block; width: 100%; max-width: 48rem; margin: 0 auto; min-width: 31rem; height: auto; overflow: visible; }
 .diagram line, .diagram path { fill: none; stroke: currentColor; stroke-width: 1px; vector-effect: non-scaling-stroke; }
@@ -813,11 +813,11 @@ h1 {
 .diagram .d-head { stroke: var(--ink-soft); stroke-linejoin: miter; }
 .diagram text { fill: currentColor; stroke: none; }
 .diagram .d-label { font-size: 17px; }
-.diagram .d-date { font-size: 13px; fill: var(--ink-soft); font-variant-numeric: lining-nums; }
+.diagram .d-date { font-size: 13px; fill: var(--ink); font-variant-numeric: lining-nums; }
 .diagram .d-stage { font-size: 18px; font-style: italic; }
-.diagram .d-note { font-size: 15px; fill: var(--ink-soft); }
-.diagram .d-axis { font-size: 15px; font-style: italic; fill: var(--ink-soft); }
-.essay-figure figcaption { margin-top: 1.75rem; font-size: 1em; line-height: 1.5; color: var(--ink-soft); text-align: center; text-wrap: balance; }
+.diagram .d-note { font-size: 15px; fill: var(--ink); }
+.diagram .d-axis { font-size: 15px; font-style: italic; fill: var(--ink); }
+.essay-figure figcaption { margin-top: 1.75rem; font-size: 1em; line-height: 1.5; color: var(--ink); text-align: center; text-wrap: balance; }
 /* Models of the Metacrisis: the views as a list, each with its sub-views
    indented beneath it on a fine rule. */
 .essay-models, .essay-models ul { list-style: none; margin: 0; padding: 0; }
@@ -825,7 +825,7 @@ h1 {
 .essay-models ul { margin: .75rem 0 0; padding-left: 1.25rem; border-left: 1px solid var(--rule); }
 .essay-models ul p { margin: 0; }
 .essay-models .model-name { font-weight: 600; }
-.essay-models .model-gloss { font-style: italic; color: var(--ink-soft); }
+.essay-models .model-gloss { font-style: italic; color: var(--ink); }
 /* While the article is open, the names menu fades away on desktop and comes
    back while the pointer is anywhere left of the article's text (or while
    the menu has keyboard focus). */
@@ -857,7 +857,7 @@ h1 {
   line-height: 1.25;
   text-wrap: balance;
 }
-.essay-notes, .essay-note, .essay-proponents { font-size: .82em; color: var(--ink-soft); }
+.essay-notes, .essay-note, .essay-proponents { font-size: .82em; color: var(--ink); }
 .essay-notes { margin: 1.75rem 0 0; padding-top: 1.25rem; border-top: 1px solid var(--rule); }
 .essay-notes p { margin-bottom: .7em; }
 .essay-views { margin: 1.25rem 0 1.5rem; padding-left: 1.25rem; border-left: 1px solid var(--rule); }
@@ -869,7 +869,7 @@ h1 {
   border-left: 1px solid var(--rule);
   font-size: .94em;
 }
-.essay-cite { font-size: .9em; color: var(--ink-soft); }
+.essay-cite { font-size: .9em; color: var(--ink); }
 .essay-cite::before { content: '— '; }
 .essay a {
   color: inherit;
@@ -900,7 +900,7 @@ h1 {
 .map-toggle, .dominoes-toggle {
   position: fixed; top: 1.25rem; z-index: 10; width: 2.5rem; height: 2.5rem;
   display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%;
-  background: transparent; color: var(--ink-soft); transition: color .2s ease;
+  background: transparent; color: var(--ink); transition: color .2s ease;
 }
 .map-toggle { right: 6.25rem; }
 .dominoes-toggle { right: 8.75rem; }
@@ -954,7 +954,7 @@ html.no-dominoes .page-dominoes { opacity: 0; visibility: hidden; transition: op
 .menu-cue {
   position: fixed; z-index: 11; width: 2.5rem; height: 2.5rem;
   display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%;
-  background: transparent; color: var(--ink-soft);
+  background: transparent; color: var(--ink);
   opacity: 0; pointer-events: none; transition: opacity .6s ease, color .2s ease;
 }
 .menu-cue:hover { color: var(--ink); }
@@ -1031,7 +1031,7 @@ html.intro-rest body > *:not(#topo):not(#loader) { animation: intro-fade 1s ease
 .view-switch {
   position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 10;
   width: 2.5rem; height: 2.5rem; display: grid; place-items: center; border-radius: 50%;
-  color: var(--ink-soft); cursor: var(--cursor-link); transition: color .2s ease;
+  color: var(--ink); cursor: var(--cursor-link); transition: color .2s ease;
 }
 .view-switch:hover { color: var(--ink); }
 .view-switch:focus-visible { outline: 2px solid var(--ink-soft); outline-offset: 3px; }
@@ -1044,10 +1044,10 @@ html.intro-rest body > *:not(#topo):not(#loader) { animation: intro-fade 1s ease
 /* ---------- v.3: the look of v.2 ---------- */
 /* Interface labels in IBM Plex, as on the Map: the credit, the path above each
    definition, the numerals' titles, the About entry's labels. */
-.credit { margin-top: .3rem; font-family: var(--sans); font-size: .95rem; font-weight: 500; letter-spacing: .02em; color: var(--ink-soft); }
+.credit { margin-top: .3rem; font-family: var(--sans); font-size: .95rem; font-weight: 500; letter-spacing: .02em; color: var(--ink); }
 .credit a { text-decoration-color: var(--link-underline); text-underline-offset: 3px; }
 .credit a:hover { color: var(--ink); }
-.epigraph { color: var(--ink-soft); }
+.epigraph { color: var(--ink); }
 .epigraph .qm { color: inherit; }
 .wordmark { font-weight: 600; }
 
@@ -1061,11 +1061,11 @@ html.intro-rest body > *:not(#topo):not(#loader) { animation: intro-fade 1s ease
   line-height: 2;
   letter-spacing: .02em;
   text-transform: none;
-  color: var(--ink-soft);
+  color: var(--ink);
 }
 .supertitle .sep { margin: 0 .5em; }
 .supertitle .node { white-space: nowrap; }
-.supertitle a { color: var(--ink-soft); text-decoration: none; }
+.supertitle a { color: var(--ink); text-decoration: none; }
 .supertitle a:hover { color: var(--ink); }
 .supertitle .node:last-child, .supertitle .node:last-child a { color: var(--ink); }
 .supertitle .node:last-child a { text-decoration: underline; text-decoration-color: var(--link-underline); text-underline-offset: 3px; }
@@ -1075,12 +1075,12 @@ h1 { font-weight: 700; line-height: 1.02; letter-spacing: -.005em; font-size: cl
 /* Links underlined in the Map's way: a fine, quiet rule 3px below. */
 .definition a, .source a, .essay a { text-decoration-color: var(--link-underline); text-underline-offset: 3px; }
 .definition a:hover, .source a:hover, .essay a:hover { text-decoration-color: var(--ink); }
-.source { color: var(--ink-soft); }
-.source a { color: var(--ink-soft); }
+.source { color: var(--ink); }
+.source a { color: var(--ink); }
 .source a:hover { color: var(--ink); }
 
 /* The menus: names in grey, the current one in ink, its tick in the accent. */
-.thinker { color: var(--ink-soft); }
+.thinker { color: var(--ink); }
 .thinker:hover, .thinker[aria-pressed="true"] { color: var(--ink); }
 .thinker[aria-pressed="true"]::after { background: var(--accent); }
 .thinker[aria-pressed="true"] .thinker-text { text-decoration-color: var(--link-underline); text-underline-offset: 3px; }
@@ -1101,9 +1101,9 @@ h1 { font-weight: 700; line-height: 1.02; letter-spacing: -.005em; font-size: cl
 }
 
 /* About: labels in Plex, the organisations ringed in the accent. */
-.orgs-label, .stat-label { font-family: var(--sans); font-style: normal; font-size: .92rem; font-weight: 500; letter-spacing: .04em; color: var(--ink-soft); }
+.orgs-label, .stat-label { font-family: var(--sans); font-style: normal; font-size: .92rem; font-weight: 500; letter-spacing: .04em; color: var(--ink); }
 .stat-num { font-weight: 400; }
-.org { color: var(--ink-soft); transition: color .2s ease, outline-color .25s ease, background-color .25s ease, box-shadow .25s ease; }
+.org { color: var(--ink); transition: color .2s ease, outline-color .25s ease, background-color .25s ease, box-shadow .25s ease; }
 .org:hover { color: var(--ink); }
 .org.is-ringed, .thinker.is-org .thinker-name { --ring-fill: var(--hl); outline-color: var(--accent); color: var(--ink); }
 .essay-models a.model-name { color: var(--accent); text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent); }
