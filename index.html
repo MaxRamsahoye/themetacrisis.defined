@@ -22,21 +22,21 @@
 <meta name="twitter:title" content="The Metacrisis Defined">
 <meta name="twitter:description" content="Definitions of the metacrisis from the theorists who have employed the concept, read side by side. A project by Max Ramsahoye.">
 <meta name="twitter:image" content="https://maxramsahoye.github.io/themetacrisisdefined/preview-card.png?v=3">
-<meta name="theme-color" content="#161f36">
+<meta name="theme-color" content="#000000">
 <link rel="canonical" href="https://maxramsahoye.github.io/themetacrisisdefined/">
 <link id="favicon-png" rel="icon" type="image/png" sizes="32x32" href="favicon-light.png">
 <link id="favicon-svg" rel="icon" type="image/svg+xml" href="favicon-light.svg">
 <script>
 /* v.3: the layout of v.1 in the look of v.2 (the Civilisational Map).
    Earlier designs are kept at /v1/ and /v2/.
-   Six themes: white, sepia, blue, charcoal, black and red (the crimson of
-   themetacrisis.global). With no saved choice
-   the page opens in blue, whatever the device's light/dark setting.
+   Two themes offered: black (the default, whatever the device's setting)
+   and white. The styles for sepia, blue, charcoal and red are kept but not
+   offered; a saved choice of one of them opens in black.
    The favicon M is black on the light pair, white on the dark pair. */
-var THEMES = ['light', 'sepia', 'midnight', 'dark', 'black', 'red'];
-// The device's setting is not followed: blue is the default for everyone.
+var THEMES = ['black', 'light'];
+// The device's setting is not followed: black is the default for everyone.
 var systemDark = null;
-function systemTheme(){ return 'midnight'; }
+function systemTheme(){ return 'black'; }
 function setFavicon(theme){
   var tone = theme === 'dark' || theme === 'midnight' || theme === 'black' || theme === 'red' ? 'dark' : 'light';
   document.getElementById('favicon-png').href = 'favicon-' + tone + '.png';
@@ -1160,7 +1160,7 @@ h1 { font-weight: 700; line-height: 1.02; letter-spacing: -.005em; font-size: cl
 <button class="menu-cue" id="cue-top" type="button" aria-label="Show the menu" title="Menu"><svg viewBox="0 0 100 100" aria-hidden="true"><line x1="14" y1="28" x2="86" y2="28"/><line x1="14" y1="50" x2="86" y2="50"/><line x1="14" y1="72" x2="86" y2="72"/></svg></button>
 <button class="menu-cue" id="cue-left" type="button" aria-label="Show the names" title="Names"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M38 20 L68 50 L38 80"/></svg></button>
 <button class="menu-cue" id="cue-right" type="button" aria-label="Show the definitions" title="Definitions"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M62 20 L32 50 L62 80"/></svg></button>
-<button class="theme-toggle" id="theme-toggle" type="button" aria-label="Change theme (white, sepia, blue, charcoal, black, red)" aria-keyshortcuts="T" title="Change theme (T)">
+<button class="theme-toggle" id="theme-toggle" type="button" aria-label="Change theme (black, white)" aria-keyshortcuts="T" title="Change theme (T)">
   <svg class="i-light" viewBox="-3.7 -3.7 107.3 107.3" aria-hidden="true"><circle cx="50" cy="50" r="18"/><line x1="81.0" y1="50.0" x2="94.0" y2="50.0"/><line x1="71.9" y1="71.9" x2="81.1" y2="81.1"/><line x1="50.0" y1="81.0" x2="50.0" y2="94.0"/><line x1="28.1" y1="71.9" x2="18.9" y2="81.1"/><line x1="19.0" y1="50.0" x2="6.0" y2="50.0"/><line x1="28.1" y1="28.1" x2="18.9" y2="18.9"/><line x1="50.0" y1="19.0" x2="50.0" y2="6.0"/><line x1="71.9" y1="28.1" x2="81.1" y2="18.9"/></svg>
   <svg class="i-dark" viewBox="-5.4 2.6 102.9 102.9" aria-hidden="true"><path class="fill" d="M40.3 18.4 A36 36 0 1 0 81.6 59.7 A30 30 0 0 1 40.3 18.4 Z"/></svg>
   <svg class="i-sepia" viewBox="-3.7 -3.7 107.3 107.3" aria-hidden="true"><circle class="fill" cx="50" cy="50" r="21.5"/><line x1="81.0" y1="50.0" x2="94.0" y2="50.0"/><line x1="71.9" y1="71.9" x2="81.1" y2="81.1"/><line x1="50.0" y1="81.0" x2="50.0" y2="94.0"/><line x1="28.1" y1="71.9" x2="18.9" y2="81.1"/><line x1="19.0" y1="50.0" x2="6.0" y2="50.0"/><line x1="28.1" y1="28.1" x2="18.9" y2="18.9"/><line x1="50.0" y1="19.0" x2="50.0" y2="6.0"/><line x1="71.9" y1="28.1" x2="81.1" y2="18.9"/></svg>
@@ -1462,7 +1462,7 @@ var Piano = (function(){
 
   var NAMES = { light: 'white', dark: 'charcoal', sepia: 'sepia', midnight: 'blue', black: 'black', red: 'red' };
   function sync(){
-    btn.setAttribute('aria-label', 'Change theme (now ' + NAMES[root.getAttribute('data-theme')] + '; white, sepia, blue, charcoal, black, red)');
+    btn.setAttribute('aria-label', 'Change theme (now ' + NAMES[root.getAttribute('data-theme')] + '; black, white)');
   }
   function toggleTheme(){
     var next = THEMES[(THEMES.indexOf(root.getAttribute('data-theme')) + 1) % THEMES.length];
