@@ -100,6 +100,7 @@ header.hero {
 .lines svg { width: 1.1rem; height: 1.1rem; fill: none; stroke: currentColor; stroke-width: 1.4px; overflow: visible; }
 .lines svg * { vector-effect: non-scaling-stroke; }
 .lines[aria-pressed="false"] { opacity: .5; }
+.lines { display: none; }  /* hidden: the L key toggles the lines */
 .lines:hover { opacity: 1; }
 /* With the lines off, the dividing rules are hidden (their space is kept). */
 .no-lines .spectrum, .no-lines .overview, .no-lines .schools::before, .no-lines .school,
@@ -255,7 +256,7 @@ footer { max-width: 88rem; margin: 0 auto; padding: 2.4rem max(2rem, calc(5rem -
   .poles { font-size: .68rem; letter-spacing: .03em; gap: .5rem 1rem; grid-template-columns: 1fr 1fr; }
   .spectrum-inner { padding-top: 3.2rem; }  /* clear of the corner buttons when stuck */
   .pole-mid { grid-column: 1 / -1; grid-row: 2; }
-  .top { flex-wrap: wrap; padding-right: 5.8rem; }
+  .top { flex-wrap: wrap; padding-right: 3.2rem; }
   .site { padding-left: 2.4rem; }
   .top .epi { flex-basis: 100%; order: 2; margin: 1rem 0 0; text-align: left; font-size: 1.02rem; }
   .split-key { flex-wrap: wrap; gap: .4rem 1rem; }
