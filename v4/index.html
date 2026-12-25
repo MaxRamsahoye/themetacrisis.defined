@@ -168,6 +168,15 @@ main { max-width: 88rem; margin: 0 auto; padding: 0 1.5rem 5rem; }
 .models p { margin: 0; }
 .model-name { font-weight: 600; text-decoration: none; }
 .model-gloss { font-style: italic; color: var(--soft); }
+/* The view switch, bottom right: back to the single-definition design. */
+.view-switch {
+  position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 10;
+  width: 2.6rem; height: 2.6rem; display: grid; place-items: center; border-radius: 50%;
+  background: var(--bg); border: 1px solid var(--rule); color: var(--soft);
+}
+.view-switch:hover { color: var(--ink); border-color: var(--soft); }
+.view-switch svg { width: 1.1rem; height: 1.1rem; fill: none; stroke: currentColor; stroke-width: 1.4px; overflow: visible; }
+.view-switch svg * { vector-effect: non-scaling-stroke; }
 footer { max-width: 88rem; margin: 0 auto; padding: 1.5rem; border-top: 1px solid var(--rule); font-family: var(--sans); font-size: .8rem; color: var(--soft); display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
 
 @media (max-width: 1000px) {
@@ -224,6 +233,7 @@ footer { max-width: 88rem; margin: 0 auto; padding: 1.5rem; border-top: 1px soli
   <span>v.4, an alternative design · <a href="../">the main site</a></span>
 </footer>
 
+<a class="view-switch" id="view-switch" href="../" aria-label="Switch to the single-definition view (v.3)" title="Single-definition view"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="28" y="14" width="44" height="72"/><line x1="38" y1="32" x2="62" y2="32"/><line x1="38" y1="44" x2="62" y2="44"/><line x1="38" y1="56" x2="62" y2="56"/></svg></a>
 <script src="../data.js"></script>
 <script>
 (function(){
@@ -321,6 +331,13 @@ footer { max-width: 88rem; margin: 0 auto; padding: 1.5rem; border-top: 1px soli
     if (document.getElementById(id)) { e.preventDefault(); go(id); }
   });
   if (location.hash && document.getElementById(location.hash.slice(1))) setTimeout(function(){ go(location.hash.slice(1)); }, 50);
+
+  // The view switch carries the current place back to the main design.
+  document.getElementById('view-switch').addEventListener('click', function(e){
+    var h = location.hash.slice(1);
+    e.preventDefault();
+    location.href = '../' + (h ? '#' + h.replace(/^school-/, '') : '');
+  });
 
   // Paper and ink.
   var btn = document.getElementById('theme'), root = document.documentElement;
