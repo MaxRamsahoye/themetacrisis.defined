@@ -30,20 +30,20 @@
   --sans: "Plex", "Helvetica Neue", Arial, sans-serif;
 }
 /* The main site's six themes, with its colours and accents; the choice is
-   shared with it (localStorage site-theme). --ext and --inn colour the two
-   poles of the spectrum. */
-:root[data-theme="sepia"] { --bg: #f4ecd8; --ink: #3b2e1e; --soft: #85735a; --rule: #d8c9a8; --accent: #1f6f6b; --ext: #2f5d8a; --inn: #9a5b22; color-scheme: light; }
-:root[data-theme="light"] { --bg: #FFFFF8; --ink: #111111; --soft: #6B6B64; --rule: #DCDAD0; --accent: #16a34a; --ext: #2f5d8a; --inn: #9a5b22; color-scheme: light; }
-:root[data-theme="midnight"] { --bg: #161f36; --ink: #e4e8f2; --soft: #9aa3bb; --rule: #2b3654; --accent: #8cc4f5; --ext: #8ab8e6; --inn: #e0b27f; color-scheme: dark; }
-:root[data-theme="dark"] { --bg: #151515; --ink: #E8E6DE; --soft: #8F8D85; --rule: #333330; --accent: #d9b45a; --ext: #8ab8e6; --inn: #e0a27f; color-scheme: dark; }
-:root[data-theme="black"] { --bg: #000000; --ink: #E8E6DE; --soft: #8A8881; --rule: #2A2A28; --accent: #d9b45a; --ext: #8ab8e6; --inn: #e0a27f; color-scheme: dark; }
+   shared with it (localStorage site-theme). --ext, --mid and --inn colour the three
+   schools along the spectrum. */
+:root[data-theme="sepia"] { --bg: #f4ecd8; --ink: #3b2e1e; --soft: #85735a; --rule: #d8c9a8; --accent: #1f6f6b; --ext: #2f5d8a; --mid: #1f6f6b; --inn: #9a5b22; color-scheme: light; }
+:root[data-theme="light"] { --bg: #FFFFF8; --ink: #111111; --soft: #6B6B64; --rule: #DCDAD0; --accent: #16a34a; --ext: #2f5d8a; --mid: #16a34a; --inn: #9a5b22; color-scheme: light; }
+:root[data-theme="midnight"] { --bg: #161f36; --ink: #e4e8f2; --soft: #9aa3bb; --rule: #2b3654; --accent: #8cc4f5; --ext: #8ab8e6; --mid: #c4a5f0; --inn: #e0b27f; color-scheme: dark; }
+:root[data-theme="dark"] { --bg: #151515; --ink: #E8E6DE; --soft: #8F8D85; --rule: #333330; --accent: #d9b45a; --ext: #8ab8e6; --mid: #9fd3a0; --inn: #e0a27f; color-scheme: dark; }
+:root[data-theme="black"] { --bg: #000000; --ink: #E8E6DE; --soft: #8A8881; --rule: #2A2A28; --accent: #d9b45a; --ext: #8ab8e6; --mid: #9fd3a0; --inn: #e0a27f; color-scheme: dark; }
 /* The top of the page (masthead, spectrum and the schools' heads) sits on a
    darker shade of the page colour. */
 :root { --deep: color-mix(in srgb, #000 30%, var(--bg)); }
 :root[data-theme="light"] { --deep: color-mix(in srgb, #000 5%, var(--bg)); }
 :root[data-theme="sepia"] { --deep: color-mix(in srgb, #3b2e1e 9%, var(--bg)); }
 :root[data-theme="black"] { --deep: #000; }
-:root[data-theme="red"] { --bg: #a50e2d; --ink: #fbf6ec; --soft: #e3b1b6; --rule: #c0475c; --accent: #ffb3bf; --ext: #cfe2ff; --inn: #ffd6a0; color-scheme: dark; }
+:root[data-theme="red"] { --bg: #a50e2d; --ink: #fbf6ec; --soft: #e3b1b6; --rule: #c0475c; --accent: #ffb3bf; --ext: #cfe2ff; --mid: #ffb3bf; --inn: #ffd6a0; color-scheme: dark; }
 * { box-sizing: border-box; }
 html { background: var(--bg); }
 body {
@@ -87,13 +87,21 @@ header.hero {
   margin: 0; font-weight: 400; font-size: clamp(3rem, 7.5vw, 6.6rem); line-height: .95; letter-spacing: -.01em;
 }
 .hero h1 em { font-style: italic; color: var(--accent); }
-.hero .epi { margin: 1.4rem 0 0; font-style: italic; color: var(--soft); font-size: 1.15rem; }
+.top .epi { margin: 0 2.2rem 0 0; font-family: var(--serif); font-style: italic; font-size: 1.05rem; letter-spacing: 0; text-transform: none; color: var(--soft); text-align: right; }
+/* The theme toggle sits in the window's top right corner. */
+.theme { position: fixed; top: .65rem; right: .75rem; z-index: 20; }
 .hero .about { margin: 0; font-size: 1.08rem; }
 .hero .about strong { font-weight: 600; }
 .stats {
   display: flex; gap: 2.5rem; margin-top: 1.4rem; padding-top: 1rem; border-top: 1px solid var(--rule);
   font-family: var(--sans); font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; color: var(--soft);
 }
+.split { margin: 1.4rem 0 0; font-family: var(--sans); font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--soft); }
+.split-key { display: flex; gap: 1.2rem; margin-bottom: .7rem; }
+.split-key span::before { content: ""; display: inline-block; width: .6rem; height: .6rem; margin-right: .4rem; border-radius: 1px; background: var(--c); vertical-align: -.02rem; }
+.split-row { display: grid; grid-template-columns: 6.5rem 1fr; align-items: center; gap: .8rem; margin-top: .45rem; }
+.split-bar { display: flex; gap: 2px; height: 1.35rem; }
+.split-bar span { background: var(--c); color: var(--deep); display: grid; place-items: center; font-weight: 600; letter-spacing: 0; font-size: .75rem; border-radius: 1px; min-width: 1.4rem; }
 .stats b { display: block; font-family: var(--serif); font-weight: 400; font-size: 2.2rem; letter-spacing: 0; text-transform: none; color: var(--ink); line-height: 1.1; }
 
 /* The spectrum: the three schools as positions between two poles. */
@@ -108,7 +116,7 @@ header.hero {
 }
 .bar {
   position: relative; height: 4px; margin: .5rem 0 .7rem; border-radius: 2px;
-  background: linear-gradient(to right, var(--ext), var(--accent) 50%, var(--inn));
+  background: linear-gradient(to right, var(--ext), var(--mid) 50%, var(--inn));
 }
 .marks { display: grid; grid-template-columns: repeat(3, 1fr); }
 .mark {
@@ -137,11 +145,13 @@ main { max-width: 88rem; margin: 0 auto; padding: 0 1.5rem 5rem; }
 .school:last-child { border-right: 0; padding-right: 0; }
 .school-head { scroll-margin-top: 7rem; }
 .school-kicker {
+  display: flex; justify-content: space-between; gap: 1rem;
   font-family: var(--sans); font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; font-weight: 600;
 }
 .school[data-pole="ext"] .school-kicker { color: var(--ext); }
-.school[data-pole="mid"] .school-kicker { color: var(--accent); }
+.school[data-pole="mid"] .school-kicker { color: var(--mid); }
 .school[data-pole="inn"] .school-kicker { color: var(--inn); }
+.school-count { color: var(--soft); font-weight: 500; letter-spacing: .06em; }
 .school h2 { margin: .35rem 0 .8rem; font-weight: 400; font-size: 2.3rem; line-height: 1.05; }
 .school-text { margin: 0 0 1.6rem; color: var(--soft); font-size: 1rem; }
 .school-text strong { color: var(--ink); font-weight: 600; }
@@ -190,12 +200,18 @@ footer { max-width: 88rem; margin: 0 auto; padding: 1.5rem; border-top: 1px soli
   .schools::before { display: none; }
   .school, .school:first-child, .school:last-child { display: block; padding: 0; border-right: 0; }
   .school-head, .roster { background: var(--deep); box-shadow: 0 0 0 100vmax var(--deep); clip-path: inset(0 -100vmax); }
-  .school-head { padding-top: 2rem; }
+  .school-head { padding: 2rem 0 1.6rem; }
+  .school-text { margin-bottom: 0; }
   .roster { border-bottom: 1px solid var(--ink); }
   .school + .school { margin-top: 1rem; }
   .mark span { display: none; }
 }
 @media (max-width: 600px) {
+  .poles { font-size: .62rem; gap: 1rem; }
+  .top { flex-wrap: wrap; padding-right: 3.2rem; }
+  .top .epi { flex-basis: 100%; order: 2; margin: .6rem 0 0; text-align: left; font-size: .95rem; }
+  .split-key { flex-wrap: wrap; gap: .4rem 1rem; }
+  .split-row { grid-template-columns: 5.5rem 1fr; }
   body { font-size: 17px; }
   .top, header.hero, .spectrum-inner, main, footer { padding-left: 1rem; padding-right: 1rem; }
   .stats { gap: 1.6rem; }
@@ -206,6 +222,7 @@ footer { max-width: 88rem; margin: 0 auto; padding: 1.5rem; border-top: 1px soli
 <body>
 <div class="top">
   <a class="back" id="back" href="../" aria-label="Back to the main view" title="Back to the main view"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M44 22 L16 50 L44 78"/><line x1="16" y1="50" x2="86" y2="50"/></svg><span>themetacrisis.defined</span></a>
+  <p class="epi">“We live in the interregnum between worlds, between paradigms”</p>
   <button class="theme" id="theme" type="button" aria-label="Change theme (white, sepia, blue, charcoal, black, red)" title="Change theme (T)">
   <svg class="i-light" viewBox="-3.7 -3.7 107.3 107.3" aria-hidden="true"><circle cx="50" cy="50" r="18"/><line x1="81.0" y1="50.0" x2="94.0" y2="50.0"/><line x1="71.9" y1="71.9" x2="81.1" y2="81.1"/><line x1="50.0" y1="81.0" x2="50.0" y2="94.0"/><line x1="28.1" y1="71.9" x2="18.9" y2="81.1"/><line x1="19.0" y1="50.0" x2="6.0" y2="50.0"/><line x1="28.1" y1="28.1" x2="18.9" y2="18.9"/><line x1="50.0" y1="19.0" x2="50.0" y2="6.0"/><line x1="71.9" y1="28.1" x2="81.1" y2="18.9"/></svg>
   <svg class="i-dark" viewBox="-5.4 2.6 102.9 102.9" aria-hidden="true"><path class="fill" d="M40.3 18.4 A36 36 0 1 0 81.6 59.7 A30 30 0 0 1 40.3 18.4 Z"/></svg>
@@ -219,11 +236,11 @@ footer { max-width: 88rem; margin: 0 auto; padding: 1.5rem; border-top: 1px soli
 <header class="hero">
   <div>
     <h1>The Metacrisis <em>Defined</em></h1>
-    <p class="epi">“We live in the interregnum between worlds, between paradigms”</p>
   </div>
   <div>
     <p class="about" id="about"></p>
     <div class="stats"><div><b id="n-theorists">–</b>Theorists</div><div><b id="n-defs">–</b>Definitions</div><div><b>3</b>Schools</div></div>
+    <figure class="split" id="split" aria-label="Theorists and definitions by school"></figure>
   </div>
 </header>
 
@@ -270,6 +287,7 @@ footer { max-width: 88rem; margin: 0 auto; padding: 1.5rem; border-top: 1px soli
   // The About text's first sentence (the rest speaks of the main site's menus).
   document.getElementById('about').innerHTML = ABOUT.text.split(/(?<=\.)\s/)[0];
 
+  function defsOf(list){ return list.reduce(function(n, t){ return n + 1 + (t.also ? t.also.length : 0); }, 0); }
   function versions(t){
     return [{ text: t.text, source: t.source, quote: t.quote }].concat((t.also || []).map(function(v){
       return { text: v.text, source: v.source, quote: 'quote' in v ? v.quote : t.quote };
@@ -286,6 +304,20 @@ footer { max-width: 88rem; margin: 0 auto; padding: 1.5rem; border-top: 1px soli
     return 'from ' + link + (s.after || '');
   }
 
+  // The split diagram: each school's share of the theorists and definitions.
+  (function(){
+    var C = { ext: 'var(--ext)', mid: 'var(--mid)', inn: 'var(--inn)' };
+    function bar(label, f){
+      return '<div class="split-row"><span>' + label + '</span><div class="split-bar">' + ORDER.map(function(sc){
+        var n = f(bySchool[sc.name] || []);
+        return '<span style="--c:' + C[sc.pole] + ';flex:' + n + '" title="' + esc(sc.name) + ': ' + n + '">' + n + '</span>';
+      }).join('') + '</div></div>';
+    }
+    document.getElementById('split').innerHTML =
+      '<div class="split-key">' + ORDER.map(function(sc){ return '<span style="--c:' + C[sc.pole] + '">' + esc(sc.name.replace(/^The /, '')) + '</span>'; }).join('') + '</div>' +
+      bar('Theorists', function(l){ return l.length; }) + bar('Definitions', defsOf);
+  })();
+
   var marks = document.getElementById('marks'), schools = document.getElementById('schools');
   ORDER.forEach(function(sc){
     var list = bySchool[sc.name] || [];
@@ -299,7 +331,7 @@ footer { max-width: 88rem; margin: 0 auto; padding: 1.5rem; border-top: 1px soli
     col.className = 'school'; col.setAttribute('data-pole', sc.pole);
     col.innerHTML =
       '<div class="school-head" id="school-' + slug(sc.name) + '">' +
-        '<div class="school-kicker">' + esc(sc.kicker) + '</div>' +
+        '<div class="school-kicker"><span>' + esc(sc.kicker) + '</span><span class="school-count">' + list.length + ' theorist' + (list.length === 1 ? '' : 's') + ' · ' + defsOf(list) + ' definitions</span></div>' +
         '<h2>' + esc(sc.name) + '</h2>' +
         '<p class="school-text">' + ((GROUPS[sc.name] || {}).text || '') + '</p>' +
       '</div>' +
