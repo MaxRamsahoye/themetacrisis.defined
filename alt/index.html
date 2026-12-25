@@ -217,6 +217,8 @@ main { max-width: 88rem; margin: 0 auto; padding: 0 2rem 9rem; }
 .def.is-fading { opacity: 0; }
 .qm { color: var(--accent); }
 .src { margin: 1.5rem 0 0; font-size: 1.02rem; color: var(--ink); }
+/* The attribution, marked off from the quote by a hooked arrow. */
+.src::before { content: "↳\00a0"; color: var(--accent); }
 .entry { position: relative; }
 /* The highlight box drawn behind an entry when it is jumped to: padded
    round the text, with rounded corners. */
