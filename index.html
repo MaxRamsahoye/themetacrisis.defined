@@ -351,7 +351,8 @@ body {
 
 /* Page row (desktop only): across the middle third of the bottom, cycling. */
 .page-dominoes {
-  /* Centred at the foot of the page, drawn at a little over half size, in
+  /* Centred under the text (the script sets left to the text column's
+     middle) at the foot of the page, drawn at a little over half size, in
      the empty band below the text (the page's bottom padding), so it never
      sits over a definition. */
   position: absolute;
@@ -2292,6 +2293,19 @@ function Chain(row){
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
   window.addEventListener('resize', fit);
   new MutationObserver(fit).observe(document.getElementById('version-list'), { childList: true });
+})();
+
+// The page dominoes sit centred under the text column, not the window.
+(function(){
+  var row = document.getElementById('page-dominoes'), panel = document.getElementById('definition-panel');
+  if (!row || !panel) return;
+  function fit(){
+    var p = panel.getBoundingClientRect(), box = row.offsetParent ? row.offsetParent.getBoundingClientRect() : { left: 0 };
+    if (p.width) row.style.left = (p.left + p.width / 2 - box.left) + 'px';
+  }
+  fit();
+  if (window.ResizeObserver) new ResizeObserver(fit).observe(panel);
+  window.addEventListener('resize', fit);
 })();
 
 // The view switch carries the current entry across to v.4: a theorist keeps
