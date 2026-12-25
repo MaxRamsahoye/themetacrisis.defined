@@ -1326,6 +1326,7 @@ h1 { font-weight: 700; line-height: 1.02; letter-spacing: -.005em; font-size: cl
       <div class="stats">
         <p class="stat"><span class="stat-num" id="stat-theorists">0</span><span class="stat-label">Theorists</span></p>
         <p class="stat"><span class="stat-num" id="stat-definitions">0</span><span class="stat-label">Definitions</span></p>
+        <p class="stat"><span class="stat-num" id="stat-clusters">0</span><span class="stat-label">Clusters</span></p>
       </div>
     </div>
   </main>
@@ -1905,7 +1906,8 @@ var ARTICLE = {
   // plus any in `also`).
   var TOTALS = [
     [document.getElementById('stat-theorists'), THINKERS.length],
-    [document.getElementById('stat-definitions'), THINKERS.reduce(function(n, t){ return n + 1 + (t.also ? t.also.length : 0); }, 0)]
+    [document.getElementById('stat-definitions'), THINKERS.reduce(function(n, t){ return n + 1 + (t.also ? t.also.length : 0); }, 0)],
+    [document.getElementById('stat-clusters'), Object.keys(GROUPS).length]
   ];
   var countFrame;
   function countUp(){
