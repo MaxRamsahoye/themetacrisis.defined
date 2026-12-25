@@ -168,6 +168,11 @@ function setFavicon(theme){
 :root[data-theme="midnight"] { --accent: #8cc4f5; --link-underline: #5d6a8a; }
 :root[data-theme="red"] { --accent: #ffb3bf; --link-underline: #d98a98; }
 :root { --hl: color-mix(in srgb, var(--accent) 22%, var(--bg)); }
+/* The secondary accent: the alternative view's crimson, on the quotation
+   marks and on links under the pointer. */
+:root { --accent2: var(--accent); }
+:root[data-theme="light"] { --accent2: #B0102E; }
+:root[data-theme="black"] { --accent2: #E8364F; }
 ::selection { background: var(--hl); color: var(--ink); }
 
 * { box-sizing: border-box; }
@@ -1049,7 +1054,7 @@ html.intro-rest body > *:not(#topo):not(#loader) { animation: intro-fade 1s ease
 .credit a { text-decoration-color: var(--link-underline); text-underline-offset: 3px; }
 .credit a:hover { color: var(--ink); }
 .epigraph { color: var(--ink); }
-.epigraph .qm { color: inherit; }
+.epigraph .qm, .qm { color: var(--accent2); }
 .wordmark { font-weight: 600; }
 
 /* The path: the theorist's group, then the theorist (linked to their own
@@ -1075,7 +1080,7 @@ h1 { font-weight: 700; line-height: 1.02; letter-spacing: -.005em; font-size: cl
 
 /* Links underlined in the Map's way: a fine, quiet rule 3px below. */
 .definition a, .source a, .essay a { text-decoration-color: var(--link-underline); text-underline-offset: 3px; }
-.definition a:hover, .source a:hover, .essay a:hover { text-decoration-color: var(--ink); }
+.definition a:hover, .source a:hover, .essay a:hover, .credit a:hover, .supertitle a:hover { text-decoration-color: var(--accent2); }
 .source { color: var(--ink); }
 .source a { color: var(--ink); }
 .source a:hover { color: var(--ink); }
