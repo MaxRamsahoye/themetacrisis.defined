@@ -8,7 +8,7 @@
 <link rel="icon" type="image/png" href="../favicon-light.png">
 <script>
 /* v.4: an alternative design. The three schools side by side, along the
-   spectrum from the external to the inner, with every definition open to
+   spectrum from the external to the internal, with every definition open to
    read at once. Content comes from ../data.js, shared with the main site. */
 (function(){
   var t = null;
@@ -34,7 +34,7 @@
   --rule: #d6ccb9;
   --accent: #a50e2d;
   --ext: #2f5d8a;   /* the external pole */
-  --inn: #8a5a2f;   /* the inner pole */
+  --inn: #8a5a2f;   /* the internal pole */
   color-scheme: light;
 }
 :root[data-theme="ink"] {
@@ -214,7 +214,7 @@ footer { max-width: 88rem; margin: 0 auto; padding: 1.5rem; border-top: 1px soli
 
 <nav class="spectrum" aria-label="The three schools">
   <div class="spectrum-inner">
-    <div class="poles"><span>← External: structures</span><span>Inner: consciousness →</span></div>
+    <div class="poles"><span>← External: structures</span><span>Internal: consciousness →</span></div>
     <div class="bar" aria-hidden="true"></div>
     <div class="marks" id="marks"></div>
   </div>
@@ -241,7 +241,7 @@ footer { max-width: 88rem; margin: 0 auto; padding: 1.5rem; border-top: 1px soli
   var ORDER = [
     { name: 'The Structuralists', pole: 'ext', kicker: 'External', gloss: 'structures & incentives' },
     { name: 'The Holists', pole: 'mid', kicker: 'Integral', gloss: 'the life-world-system' },
-    { name: 'The Culturalists', pole: 'inn', kicker: 'Inner', gloss: 'meaning & consciousness' }
+    { name: 'The Culturalists', pole: 'inn', kicker: 'Internal', gloss: 'meaning & consciousness' }
   ];
   function slug(s){ return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/^the /, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
   function roman(n){ return ['I','II','III','IV','V','VI'][n - 1] || String(n); }
