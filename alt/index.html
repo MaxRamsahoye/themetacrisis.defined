@@ -51,7 +51,7 @@
 html { background: var(--bg); }
 body {
   margin: 0; background: var(--bg); color: var(--ink);
-  font-family: var(--serif); font-size: 19px; line-height: 1.72;
+  font-family: var(--serif); font-size: 19px; line-height: 1.55;  /* one line spacing for all the text */
   -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
 }
 a { color: inherit; text-decoration-color: var(--rule); text-underline-offset: .18em; }
@@ -106,7 +106,7 @@ header.hero {
 .no-lines .spectrum, .no-lines .overview, .no-lines .schools::before, .no-lines .school + .school::after,
 .no-lines .entry, .no-lines footer, .no-lines .roster { border-color: transparent; }
 .theme, .back, .lines { border-radius: 50%; background: color-mix(in srgb, var(--deep) 85%, transparent); }
-.hero .about { margin: 0; font-size: 1.2rem; line-height: 1.8; }
+.hero .about { margin: 0; font-size: 1.2rem; }
 /* The numbers and the split bars, across the page under the spectrum. */
 .overview {
   max-width: 88rem; margin: 0 auto; padding: 3.6rem 2rem 3.8rem;
@@ -179,7 +179,7 @@ main { max-width: 88rem; margin: 0 auto; padding: 0 2rem 9rem; }
 .school[data-pole="inn"] .school-kicker { color: var(--inn); }
 .school-count { color: var(--ink); font-weight: 500; letter-spacing: .06em; }
 .school h2 { margin: 1rem 0 1.6rem; font-weight: 400; font-size: 2.6rem; line-height: 1.05; }
-.school-text { margin: 0 0 3rem; color: var(--ink); font-size: 1.12rem; line-height: 1.8; }
+.school-text { margin: 0 0 3rem; color: var(--ink); font-size: 1.12rem; }
 .school-text strong { color: var(--ink); font-weight: 600; }
 .roster {
   display: flex; flex-wrap: wrap; align-content: flex-start; gap: .8rem 1.6rem; margin: 0; padding: .6rem 0 4rem; list-style: none;
@@ -213,7 +213,7 @@ main { max-width: 88rem; margin: 0 auto; padding: 0 2rem 9rem; }
   transform-origin: left; animation: cycle-fill 20s linear both;
 }
 @keyframes cycle-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-.def { margin: 0; font-size: 1.16rem; line-height: 1.55; transition: opacity .25s ease; }
+.def { margin: 0; font-size: 1.16rem; transition: opacity .25s ease; }
 .def strong { font-weight: 600; }
 .def.is-fading { opacity: 0; }
 .qm { color: var(--accent); }
