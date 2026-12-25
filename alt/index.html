@@ -32,14 +32,16 @@
   --serif: "ET Bembo", Palatino, Georgia, serif;
   --sans: "Plex", "Helvetica Neue", Arial, sans-serif;
 }
-/* The main site's six themes, with its colours and accents; the choice is
-   shared with it (localStorage site-theme). --ext, --mid and --inn colour the three
-   schools along the spectrum. */
+/* The main site's themes (black, the default, and white are offered); the
+   choice is shared with it (localStorage site-theme). --ext, --mid and --inn
+   colour the three clusters along the spectrum. In black and white the
+   accent is crimson, and the clusters cobalt (Structuralists), violet
+   (Holists) and vermilion (Culturalists). */
 :root[data-theme="sepia"] { --bg: #f4ecd8; --ink: #3b2e1e; --soft: #85735a; --rule: #d8c9a8; --accent: #1f6f6b; --ext: #2f5d8a; --mid: #1f6f6b; --inn: #9a5b22; color-scheme: light; }
-:root[data-theme="light"] { --bg: #FFFFF8; --ink: #111111; --soft: #6B6B64; --rule: #DCDAD0; --accent: #16a34a; --ext: #2f5d8a; --mid: #16a34a; --inn: #9a5b22; color-scheme: light; }
+:root[data-theme="light"] { --bg: #FFFFF8; --ink: #111111; --soft: #6B6B64; --rule: #DCDAD0; --accent: #B0102E; --ext: #1E4FB5; --mid: #6B34B8; --inn: #D23F1C; color-scheme: light; }
 :root[data-theme="midnight"] { --bg: #161f36; --ink: #e4e8f2; --soft: #9aa3bb; --rule: #2b3654; --accent: #8cc4f5; --ext: #8ab8e6; --mid: #c4a5f0; --inn: #e0b27f; color-scheme: dark; }
 :root[data-theme="dark"] { --bg: #151515; --ink: #E8E6DE; --soft: #8F8D85; --rule: #333330; --accent: #d9b45a; --ext: #8ab8e6; --mid: #9fd3a0; --inn: #e0a27f; color-scheme: dark; }
-:root[data-theme="black"] { --bg: #000000; --ink: #E8E6DE; --soft: #8A8881; --rule: #2A2A28; --accent: #d9b45a; --ext: #8ab8e6; --mid: #9fd3a0; --inn: #e0a27f; color-scheme: dark; }
+:root[data-theme="black"] { --bg: #000000; --ink: #E8E6DE; --soft: #8A8881; --rule: #2A2A28; --accent: #E8364F; --ext: #5B8DF2; --mid: #A97CF0; --inn: #F2683D; color-scheme: dark; }
 /* The top of the page (masthead, spectrum and the schools' heads) sits on a
    darker shade of the page colour. */
 :root { --deep: color-mix(in srgb, #000 30%, var(--bg)); }
