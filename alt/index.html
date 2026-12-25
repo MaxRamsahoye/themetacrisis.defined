@@ -306,7 +306,8 @@ footer { max-width: 88rem; margin: 0 auto; padding: 2.4rem 2rem; border-top: 1px
   document.getElementById('n-theorists').textContent = THINKERS.length;
   document.getElementById('n-defs').textContent = nDefs;
   // The About text's first sentence (the rest speaks of the main site's menus).
-  document.getElementById('about').innerHTML = ABOUT.text;
+  // The About text, less its sentence pointing to the main view's menus.
+  document.getElementById('about').innerHTML = ABOUT.text.replace(/ To proceed, select a name to read a definition of the Metacrisis in its theorist’s own words\./, '');
 
   function defsOf(list){ return list.reduce(function(n, t){ return n + 1 + (t.also ? t.also.length : 0); }, 0); }
   function versions(t){
