@@ -1027,7 +1027,7 @@ html.intro-rest body > *:not(#topo):not(#loader) { animation: intro-fade 1s ease
 @keyframes intro-fade { from { opacity: 0; } }
 
 /* The view switch, bottom right: opens the same entry in the side-by-side
-   design (v.4), which has a matching switch back. */
+   design (/alt/), which has a matching switch back. */
 .view-switch {
   position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 10;
   width: 2.5rem; height: 2.5rem; display: grid; place-items: center; border-radius: 50%;
@@ -1161,7 +1161,7 @@ h1 { font-weight: 700; line-height: 1.02; letter-spacing: -.005em; font-size: cl
 <button class="menu-cue" id="cue-top" type="button" aria-label="Show the menu" title="Menu"><svg viewBox="0 0 100 100" aria-hidden="true"><line x1="14" y1="28" x2="86" y2="28"/><line x1="14" y1="50" x2="86" y2="50"/><line x1="14" y1="72" x2="86" y2="72"/></svg></button>
 <button class="menu-cue" id="cue-left" type="button" aria-label="Show the names" title="Names"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M38 20 L68 50 L38 80"/></svg></button>
 <button class="menu-cue" id="cue-right" type="button" aria-label="Show the definitions" title="Definitions"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M62 20 L32 50 L62 80"/></svg></button>
-<a class="view-switch" id="view-switch" href="v4/" aria-label="Switch to the side-by-side view (v.4)" title="Side-by-side view"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="10" y="18" width="22" height="64"/><rect x="39" y="18" width="22" height="64"/><rect x="68" y="18" width="22" height="64"/></svg></a>
+<a class="view-switch" id="view-switch" href="alt/" aria-label="Switch to the alternative view" title="Side-by-side view"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="10" y="18" width="22" height="64"/><rect x="39" y="18" width="22" height="64"/><rect x="68" y="18" width="22" height="64"/></svg></a>
 <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Change theme (white, sepia, blue, charcoal, black, red)" aria-keyshortcuts="T" title="Change theme (T)">
   <svg class="i-light" viewBox="-3.7 -3.7 107.3 107.3" aria-hidden="true"><circle cx="50" cy="50" r="18"/><line x1="81.0" y1="50.0" x2="94.0" y2="50.0"/><line x1="71.9" y1="71.9" x2="81.1" y2="81.1"/><line x1="50.0" y1="81.0" x2="50.0" y2="94.0"/><line x1="28.1" y1="71.9" x2="18.9" y2="81.1"/><line x1="19.0" y1="50.0" x2="6.0" y2="50.0"/><line x1="28.1" y1="28.1" x2="18.9" y2="18.9"/><line x1="50.0" y1="19.0" x2="50.0" y2="6.0"/><line x1="71.9" y1="28.1" x2="81.1" y2="18.9"/></svg>
   <svg class="i-dark" viewBox="-5.4 2.6 102.9 102.9" aria-hidden="true"><path class="fill" d="M40.3 18.4 A36 36 0 1 0 81.6 59.7 A30 30 0 0 1 40.3 18.4 Z"/></svg>
@@ -2308,14 +2308,14 @@ function Chain(row){
   window.addEventListener('resize', fit);
 })();
 
-// The view switch carries the current entry across to v.4: a theorist keeps
+// The view switch carries the current entry across to /alt/: a theorist keeps
 // their address, a school becomes #school-…, Models stays, About opens the top.
 document.getElementById('view-switch').addEventListener('click', function(e){
   var h = decodeURIComponent(location.hash.slice(1)).split('/')[0];
   var schools = { holists: 1, structuralists: 1, culturalists: 1 };
   var to = !h || h === 'about' || h === 'article' ? '' : schools[h] ? '#school-' + h : '#' + h;
   e.preventDefault();
-  location.href = 'v4/' + to;
+  location.href = 'alt/' + to;
 });
 
 // The press on the top-right icons: a squeeze and a ring in the accent.
