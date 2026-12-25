@@ -156,7 +156,7 @@ main { max-width: 88rem; margin: 0 auto; padding: 0 2rem 9rem; }
 .entries { padding-top: 5rem; }
 .school:first-child { padding-left: 0; }
 .school:last-child { border-right: 0; padding-right: 0; }
-.school-head { scroll-margin-top: 7rem; }
+.school-head { scroll-margin-top: calc(var(--stick, 13rem) + 2rem); }
 .school-kicker {
   display: flex; justify-content: space-between; gap: 1rem;
   font-family: var(--sans); font-size: .82rem; letter-spacing: .1em; text-transform: uppercase; font-weight: 600;
@@ -176,7 +176,7 @@ main { max-width: 88rem; margin: 0 auto; padding: 0 2rem 9rem; }
 .roster a:hover { color: var(--ink); }
 
 /* An entry: name, numerals, definition, source */
-.entry { padding: 0 0 3.8rem; margin: 0 0 3.8rem; border-bottom: 1px solid var(--rule); scroll-margin-top: 7rem; }
+.entry { padding: 0 0 3.8rem; margin: 0 0 3.8rem; border-bottom: 1px solid var(--rule); scroll-margin-top: calc(var(--stick, 13rem) + 2rem); }
 .entry:last-child { border-bottom: 0; }
 .entry-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 1.4rem; }
 .entry h3 { margin: 0; font-family: var(--sans); font-weight: 600; font-size: 1.12rem; letter-spacing: .01em; }
@@ -380,6 +380,14 @@ footer { max-width: 88rem; margin: 0 auto; padding: 2.4rem max(2rem, calc(5rem -
     });
     schools.appendChild(col);
   });
+
+  // Anchors land below the sticky spectrum: its height, measured, sets the
+  // scroll margin of every entry and school.
+  var spec = document.querySelector('.spectrum');
+  function stick(){ document.documentElement.style.setProperty('--stick', spec.offsetHeight + 'px'); }
+  stick();
+  if (window.ResizeObserver) new ResizeObserver(stick).observe(spec);
+  window.addEventListener('resize', stick);
 
   // Links to a theorist or school scroll to it and flash it briefly.
   function go(id){
