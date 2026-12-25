@@ -12,10 +12,10 @@ var GROUPS = {
     text: 'The Holists treat the metacrisis as <strong>a unified phenomenon that cannot be reduced to any one of its domains</strong>. Rather than locating its cause on either side of the divide between <i>internal</i> and <i>external</i>, they hold the psychological and cultural together with the economic and structural, as integrated aspects of one civilisational whole: the <span class="nowrap">life-world-system</span>.'
   },
   'The Structuralists': {
-    text: 'The Structuralists locate the metacrisis in <strong>the <i>external</i> dynamics of civilisation</strong>: the economic, technological and geopolitical structures, and the incentives operating them, that generate catastrophic and existential risk. On this view, addressing the metacrisis means redesigning the world-system that produces it.'
+    text: 'The Structuralists claim that it is political economy and game-theory, institutions and incentives, that are driving global problems. On this view, the metacrisis lies in <strong>the <i>external</i> dynamics of civilisation</strong>: the economic, technological and geopolitical structures, and the incentives operating them, that generate catastrophic and existential risk. Addressing it means redesigning the world-system that produces it.'
   },
   'The Culturalists': {
-    text: 'The Culturalists locate the metacrisis in <strong>the <i>inner</i> dimension of civilisation</strong>: the worldviews, modes of attention, education and psychological dynamics through which humans understand themselves and the world. On this view, the visible crises are symptoms of a deeper crisis of meaning, perception and understanding, rooted in the exhausted paradigm of modernity.'
+    text: 'The Culturalists believe that it is the epistemology, ontology, axiology and phenomenology of modernity that is responsible. On this view, the visible crises are symptoms of a deeper crisis of meaning, perception and understanding in <strong>the <i>inner</i> dimension of civilisation</strong> (our collective consciousness or life-world): the worldviews, forms of attention and psychological schemas through which humans understand themselves, others and the world.'
   }
 };
 
