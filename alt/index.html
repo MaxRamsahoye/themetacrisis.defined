@@ -233,8 +233,8 @@ main { max-width: 88rem; margin: 0 auto; padding: 0 2rem 9rem; }
 .ref { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6.4rem; padding: .55rem 0; border-top: 1px solid var(--rule); scroll-margin-top: calc(var(--stick, 13rem) + 2rem); }
 .no-lines .ref { border-color: transparent; }
 .ref-who { font-family: var(--sans); font-weight: 600; font-size: 1.02rem; }
-.ref-who a { text-decoration: none; padding: .15rem .45rem; margin: -.15rem -.45rem; border-radius: 6px; transition: color .2s ease, background-color .2s ease; }
-.ref-who a:hover { color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.ref-who a { color: var(--c, var(--ink)); text-decoration: none; padding: .15rem .45rem; margin: -.15rem -.45rem; border-radius: 6px; transition: color .2s ease, background-color .2s ease; }
+.ref-who a:hover { color: var(--c, var(--accent)); background: color-mix(in srgb, var(--c, var(--accent)) 14%, transparent); }
 .ref-works, .refs-note { grid-column: 2 / -1; }
 .ref-works { margin: 0; padding: 0 0 0 1.3em; list-style: none; }
 .ref-works li { text-indent: -1.3em; }
