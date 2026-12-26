@@ -326,7 +326,7 @@ footer { max-width: 88rem; margin: 0 auto; padding: 2.4rem max(2rem, calc(5rem -
   .split-row { grid-template-columns: 5.5rem 1fr; }
   body { font-size: 18px; }
   .top, header.hero, .spectrum-inner, .overview, main, .refs, footer { padding-left: 1rem; padding-right: 1rem; }
-  .stats { gap: 2.4rem; }
+  .stats { display: grid; grid-template-columns: repeat(2, max-content); gap: 1.8rem 3.2rem; }
   .entry::before { inset: -1.2rem -.8rem 2.2rem; }
 }
 @media (prefers-reduced-motion: reduce) { .def, .entry.is-flash::before { transition: none; animation: none; } }
@@ -366,7 +366,7 @@ footer { max-width: 88rem; margin: 0 auto; padding: 2.4rem max(2rem, calc(5rem -
 </nav>
 
 <section class="overview" aria-label="The collection in numbers">
-  <div class="stats"><div><b id="n-theorists">–</b>Theorists</div><div><b id="n-defs">–</b>Definitions</div><div><b>3</b>Clusters</div></div>
+  <div class="stats"><div><b id="n-theorists">–</b>Theorists</div><div><b id="n-sources">–</b>Sources</div><div><b id="n-defs">–</b>Definitions</div><div><b>3</b>Clusters</div></div>
   <figure class="split" id="split" aria-label="Theorists and definitions by cluster"></figure>
 </section>
 
@@ -557,6 +557,7 @@ footer { max-width: 88rem; margin: 0 auto; padding: 2.4rem max(2rem, calc(5rem -
     });
     document.getElementById('ref-list').innerHTML = rows.join('');
     document.getElementById('refs-count').textContent = n + ' sources';
+    document.getElementById('n-sources').textContent = n;
   })();
 
   // Anchors land below the sticky spectrum: its height, measured, sets the
