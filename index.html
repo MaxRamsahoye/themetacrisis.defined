@@ -64,6 +64,7 @@ function setFavicon(theme){
   document.documentElement.classList.add('intro-map');
   try {
     if (localStorage.getItem('site-map') === 'off') document.documentElement.classList.add('no-map');
+    if (localStorage.getItem('site-underlines') === 'plain') document.documentElement.classList.add('plain-links');
   } catch (e) {}
 })();
 </script>
@@ -173,6 +174,12 @@ function setFavicon(theme){
 :root { --accent2: var(--accent); }
 :root[data-theme="light"] { --accent2: #B0102E; --link-underline: #B0102E; }
 :root[data-theme="black"] { --accent2: #E8364F; --link-underline: #E8364F; }
+:root { --link-hover: var(--accent2); }
+/* The underline switch (U): off, the links go back to grey underlines that
+   darken to the ink under the pointer. */
+:root.plain-links { --link-hover: var(--ink); }
+:root.plain-links[data-theme="light"] { --link-underline: #9a988e; }
+:root.plain-links[data-theme="black"] { --link-underline: #6d6b64; }
 ::selection { background: var(--hl); color: var(--ink); }
 
 * { box-sizing: border-box; }
@@ -901,7 +908,7 @@ h1 {
 }
 /* The map and dominoes switches: left of the i (and of the article button,
    when it shows). Switched off, the icon dims and a stroke crosses it. */
-.map-toggle, .dominoes-toggle {
+.ul-toggle, .map-toggle, .dominoes-toggle {
   position: fixed; top: 1.25rem; z-index: 10; width: 2.5rem; height: 2.5rem;
   display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%;
   background: transparent; color: var(--ink); transition: color .2s ease;
@@ -909,16 +916,22 @@ h1 {
 .map-toggle { right: 6.25rem; }
 .dominoes-toggle { right: 8.75rem; display: none; }  /* the books are hidden */
 .no-article .map-toggle { right: 3.75rem; }
-/* Left of the map switch: the (i), then the switch to the alternative view. */
-.view-switch { right: 8.75rem; }
-.info-toggle { right: 11.25rem; }
-.no-article .view-switch { right: 6.25rem; }
-.no-article .info-toggle { right: 8.75rem; }
+/* Left of the map switch: the underline switch, the view switch, the (i). */
+.ul-toggle { right: 8.75rem; }
+.view-switch { right: 11.25rem; }
+.info-toggle { right: 13.75rem; }
+.no-article .ul-toggle { right: 6.25rem; }
+.no-article .view-switch { right: 8.75rem; }
+.no-article .info-toggle { right: 11.25rem; }
+/* The underline switch: a U over a rule in the link colour. */
+.ul-toggle .rule { stroke: var(--link-underline); stroke-width: 2px; }
+.ul-toggle[aria-pressed="false"] { opacity: .6; }
+.ul-toggle[aria-pressed="false"]:hover { opacity: 1; }
 .no-article .dominoes-toggle { right: 6.25rem; }
-.map-toggle:hover, .dominoes-toggle:hover { color: var(--ink); }
-.map-toggle:focus-visible, .dominoes-toggle:focus-visible { outline: 2px solid var(--ink-soft); outline-offset: 3px; }
-.map-toggle svg, .dominoes-toggle svg { width: 1.15rem; height: 1.15rem; fill: none; stroke: currentColor; stroke-width: 1.4px; stroke-linejoin: miter; overflow: visible; }
-.map-toggle svg *, .dominoes-toggle svg * { vector-effect: non-scaling-stroke; }
+.ul-toggle:hover, .map-toggle:hover, .dominoes-toggle:hover { color: var(--ink); }
+.ul-toggle:focus-visible, .map-toggle:focus-visible, .dominoes-toggle:focus-visible { outline: 2px solid var(--ink-soft); outline-offset: 3px; }
+.ul-toggle svg, .map-toggle svg, .dominoes-toggle svg { width: 1.15rem; height: 1.15rem; fill: none; stroke: currentColor; stroke-width: 1.4px; stroke-linejoin: miter; overflow: visible; }
+.ul-toggle svg *, .map-toggle svg *, .dominoes-toggle svg * { vector-effect: non-scaling-stroke; }
 .dominoes-toggle .fill { fill: currentColor; stroke: none; }
 .map-toggle .off, .dominoes-toggle .off { display: none; }
 .map-toggle[aria-pressed="false"] .off, .dominoes-toggle[aria-pressed="false"] .off { display: inline; }
@@ -975,12 +988,12 @@ html.no-dominoes .page-dominoes { opacity: 0; visibility: hidden; transition: op
 #cue-left { left: 1rem; top: 50%; transform: translateY(-50%); }
 #cue-right { right: 1rem; top: 50%; transform: translateY(-50%); }
 #cue-top { right: 1.25rem; top: 1.25rem; }
-.thinkers, .versions, .theme-toggle, .info-toggle, .map-toggle, .dominoes-toggle, .article-toggle, .view-switch { transition: opacity .6s ease, color .2s ease; }
+.thinkers, .versions, .theme-toggle, .info-toggle, .map-toggle, .ul-toggle, .dominoes-toggle, .article-toggle, .view-switch { transition: opacity .6s ease, color .2s ease; }
 html.menus-auto .layout.is-article .thinkers { opacity: 1; }
 html.menus-auto.hide-left .layout .thinkers,
 html.menus-auto.hide-right .layout .versions,
 html.menus-auto.hide-top .theme-toggle,
-html.menus-auto.hide-top .map-toggle, html.menus-auto.hide-top .dominoes-toggle,
+html.menus-auto.hide-top .map-toggle, html.menus-auto.hide-top .dominoes-toggle, html.menus-auto.hide-top .ul-toggle,
 html.menus-auto.hide-top .article-toggle,
 html.menus-auto.hide-top .info-toggle, html.menus-auto.hide-top .view-switch { opacity: 0; pointer-events: none; }
 html.menus-auto.hide-left #cue-left,
@@ -1080,10 +1093,10 @@ h1 { font-weight: 700; line-height: 1.02; letter-spacing: -.005em; font-size: cl
 
 /* Links underlined in the Map's way: a fine, quiet rule 3px below. */
 .definition a, .source a, .essay a { text-decoration-color: var(--link-underline); text-underline-offset: 3px; }
-.definition a:hover, .source a:hover, .essay a:hover, .credit a:hover, .supertitle a:hover { color: var(--accent2); text-decoration-color: var(--accent2); }
+.definition a:hover, .source a:hover, .essay a:hover, .credit a:hover, .supertitle a:hover { color: var(--link-hover); text-decoration-color: var(--link-hover); }
 .source { color: var(--ink); }
 .source a { color: var(--ink); }
-.source a:hover { color: var(--accent2); }
+.source a:hover { color: var(--link-hover); }
 
 /* The menus: names in grey, the current one in ink, its tick in the accent. */
 .thinker { color: var(--ink); }
@@ -1115,7 +1128,7 @@ h1 { font-weight: 700; line-height: 1.02; letter-spacing: -.005em; font-size: cl
 .essay-models a.model-name { color: var(--accent2); text-decoration-color: color-mix(in srgb, var(--accent2) 45%, transparent); }
 
 /* The press: a squeeze and an expanding ring in the theme's accent. */
-.theme-toggle.pressed, .info-toggle.pressed, .article-toggle.pressed, .map-toggle.pressed, .dominoes-toggle.pressed { color: var(--accent); }
+.theme-toggle.pressed, .info-toggle.pressed, .article-toggle.pressed, .map-toggle.pressed, .ul-toggle.pressed, .dominoes-toggle.pressed { color: var(--accent); }
 .pressed svg { animation: press-squeeze .32s ease; }
 .pressed::after { content: ''; position: absolute; inset: .1rem; border-radius: 50%; border: 1.4px solid currentColor; pointer-events: none; animation: press-ring .55s ease-out forwards; }
 @keyframes press-squeeze { 0% { scale: 1; } 35% { scale: .78; } 100% { scale: 1; } }
@@ -1157,10 +1170,13 @@ h1 { font-weight: 700; line-height: 1.02; letter-spacing: -.005em; font-size: cl
 <button class="dominoes-toggle" id="dominoes-toggle" type="button" aria-pressed="true" aria-label="Animated dominoes" title="Animated dominoes">
   <svg viewBox="0 0 100 100" aria-hidden="true"><rect class="fill" x="14" y="30" width="11" height="52" rx="2" transform="rotate(-38 25 82)"/><rect class="fill" x="44" y="30" width="11" height="52" rx="2" transform="rotate(-18 55 82)"/><rect class="fill" x="72" y="30" width="11" height="52" rx="2"/><line class="off" x1="10" y1="10" x2="90" y2="90"/></svg>
 </button>
-<button class="map-toggle" id="map-toggle" type="button" aria-pressed="true" aria-label="Map background" title="Map background">
+<button class="ul-toggle" id="ul-toggle" type="button" aria-pressed="true" aria-keyshortcuts="U" aria-label="Coloured link underlines" title="Coloured underlines (U)">
+  <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M32 14 V48 A18 18 0 0 0 68 48 V14"/><line class="rule" x1="22" y1="86" x2="78" y2="86"/></svg>
+</button>
+<button class="map-toggle" id="map-toggle" type="button" aria-pressed="true" aria-keyshortcuts="M" aria-label="Map background" title="Map background (M)">
   <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M12 23 L37 14 L63 23 L88 14 V77 L63 86 L37 77 L12 86 Z"/><path d="M37 14 V77"/><path d="M63 23 V86"/><line class="off" x1="10" y1="10" x2="90" y2="90"/></svg>
 </button>
-<button class="article-toggle" id="article-toggle" type="button" aria-label="Article: What is the Metacrisis and What Should it Be?" aria-pressed="false" title="Article">
+<button class="article-toggle" id="article-toggle" type="button" aria-label="Article: What is the Metacrisis and What Should it Be?" aria-pressed="false" aria-keyshortcuts="A" title="Article (A)">
   <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M26 10 H61 L76 25 V90 H26 Z"/><path d="M61 10 V25 H76"/><line x1="37" y1="44" x2="65" y2="44"/><line x1="37" y1="56" x2="65" y2="56"/><line x1="37" y1="68" x2="65" y2="68"/><line x1="37" y1="80" x2="54" y2="80"/></svg>
 </button>
 <button class="menu-cue" id="cue-top" type="button" aria-label="Show the menu" title="Menu"><svg viewBox="0 0 100 100" aria-hidden="true"><line x1="14" y1="28" x2="86" y2="28"/><line x1="14" y1="50" x2="86" y2="50"/><line x1="14" y1="72" x2="86" y2="72"/></svg></button>
@@ -1174,10 +1190,10 @@ h1 { font-weight: 700; line-height: 1.02; letter-spacing: -.005em; font-size: cl
   <svg class="i-red" viewBox="-3.7 -3.7 107.3 107.3" aria-hidden="true"><circle class="fill" cx="50" cy="50" r="30"/></svg>
   <svg class="i-midnight" viewBox="-2.8 4.7 98.6 98.6" aria-hidden="true"><path d="M40.3 18.4 A36 36 0 1 0 81.6 59.7 A30 30 0 0 1 40.3 18.4 Z"/><path class="fill" d="M72 21 L75.2 28.8 L83 32 L75.2 35.2 L72 43 L68.8 35.2 L61 32 L68.8 28.8 Z"/></svg>
 </button>
-<button class="info-toggle" id="info-toggle" type="button" aria-label="About this project" aria-pressed="false" title="About this project">
+<button class="info-toggle" id="info-toggle" type="button" aria-label="About this project" aria-pressed="false" aria-keyshortcuts="I" title="About this project (I)">
   <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40"/><circle class="fill" cx="50" cy="31" r="4.5"/><line x1="50" y1="44" x2="50" y2="72"/></svg>
 </button>
-<a class="view-switch" id="view-switch" href="alt/" aria-label="Switch to the alternative view" title="Side-by-side view"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="10" y="18" width="22" height="64"/><rect x="39" y="18" width="22" height="64"/><rect x="68" y="18" width="22" height="64"/></svg></a>
+<a class="view-switch" id="view-switch" href="alt/" aria-label="Switch to the alternative view" aria-keyshortcuts="V" title="Side-by-side view (V)"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="10" y="18" width="22" height="64"/><rect x="39" y="18" width="22" height="64"/><rect x="68" y="18" width="22" height="64"/></svg></a>
 
 <header class="masthead">
   <p class="epigraph"><span class="qm qm-open" aria-hidden="true">“</span>We live in the interregnum between worlds, between&nbsp;paradigms<span class="qm qm-close" aria-hidden="true">”</span></p>
@@ -1496,10 +1512,14 @@ var Piano = (function(){
 
   document.addEventListener('keydown', function(e){
     if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
-    if (e.key !== 't' && e.key !== 'T') return;
     var t = e.target;
     if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
-    toggleTheme();
+    // T theme, M map, U underlines, I about, A article, V the other view.
+    var k = e.key.toLowerCase();
+    if (k === 't') { toggleTheme(); return; }
+    var id = { m: 'map-toggle', u: 'ul-toggle', i: 'info-toggle', a: 'article-toggle', v: 'view-switch' }[k];
+    var el = id && document.getElementById(id);
+    if (el && getComputedStyle(el).display !== 'none') { e.preventDefault(); el.click(); }
   });
 
   document.addEventListener('pointerdown', Piano.unlock, true);
@@ -2206,7 +2226,7 @@ function Chain(row){
       root.classList.add('hide-' + k);
     }, DELAY);
   }
-  var BOX = { left: '.thinkers', right: '.versions', top: '.theme-toggle, .map-toggle, .dominoes-toggle, .article-toggle, .info-toggle, .view-switch, #cue-top' };
+  var BOX = { left: '.thinkers', right: '.versions', top: '.theme-toggle, .map-toggle, .ul-toggle, .dominoes-toggle, .article-toggle, .info-toggle, .view-switch, #cue-top' };
   function focusIn(k){ var a = document.activeElement; return !!(a && a.closest && a.closest(BOX[k]) && a.matches(':focus-visible')); }
   // Which parts of the screen the pointer is in: left or right of the text
   // column, or the top-right corner over the icons.
@@ -2298,8 +2318,20 @@ document.getElementById('view-switch').addEventListener('click', function(e){
   location.href = 'alt/' + to;
 });
 
+// The underline switch: the links' underlines in crimson (on) or grey (off).
+(function(){
+  var root = document.documentElement, btn = document.getElementById('ul-toggle');
+  btn.setAttribute('aria-pressed', String(!root.classList.contains('plain-links')));
+  btn.addEventListener('click', function(){
+    var plain = !root.classList.contains('plain-links');
+    root.classList.toggle('plain-links', plain);
+    btn.setAttribute('aria-pressed', String(!plain));
+    try { localStorage.setItem('site-underlines', plain ? 'plain' : 'colour'); } catch (e) {}
+  });
+})();
+
 // The press on the top-right icons: a squeeze and a ring in the accent.
-['theme-toggle', 'info-toggle', 'article-toggle', 'map-toggle', 'dominoes-toggle'].forEach(function(id){
+['theme-toggle', 'info-toggle', 'article-toggle', 'map-toggle', 'ul-toggle', 'dominoes-toggle'].forEach(function(id){
   var el = document.getElementById(id);
   if (el) el.addEventListener('click', function(){ el.classList.remove('pressed'); void el.offsetWidth; el.classList.add('pressed'); setTimeout(function(){ el.classList.remove('pressed'); }, 600); });
 });
