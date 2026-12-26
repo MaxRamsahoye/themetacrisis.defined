@@ -216,6 +216,26 @@ main { max-width: 88rem; margin: 0 auto; padding: 0 2rem 9rem; }
   transform-origin: left; animation: cycle-fill 20s linear both;
 }
 
+/* The references: every source, by theorist, in surname order. */
+.refs { max-width: 88rem; margin: 0 auto; padding: 6rem 2rem 8rem; border-top: 1px solid var(--rule); }
+.no-lines .refs { border-color: transparent; }
+.refs-head { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6.4rem; align-items: baseline; margin-bottom: 3.6rem; }
+.refs-kicker { display: flex; justify-content: space-between; font-family: var(--sans); font-size: .82rem; letter-spacing: .1em; text-transform: uppercase; font-weight: 600; color: var(--accent); }
+.refs-kicker span:last-child { color: var(--ink); font-weight: 500; letter-spacing: .06em; }
+.refs h2 { margin: 1.6rem 0 0; font-weight: 400; font-size: 2.6rem; line-height: 1.05; }
+.refs-note { margin: 0; font-size: 1.12rem; }
+.ref-list { margin: 0; padding: 0; list-style: none; }
+.ref { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6.4rem; padding: 1.5rem 0; border-top: 1px solid var(--rule); scroll-margin-top: calc(var(--stick, 13rem) + 2rem); }
+.no-lines .ref { border-color: transparent; }
+.ref-who { font-family: var(--sans); font-weight: 600; font-size: 1.02rem; }
+.ref-who a { text-decoration: none; padding: .15rem .45rem; margin: -.15rem -.45rem; border-radius: 6px; transition: color .2s ease, background-color .2s ease; }
+.ref-who a:hover { color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.ref-works, .refs-note { grid-column: 2 / -1; }
+.ref-works { margin: 0; padding: 0 0 0 1.3em; list-style: none; }
+.ref-works li { text-indent: -1.3em; }
+.ref-works li + li { margin-top: .6rem; }
+.ref-works li::before { content: "↳\00a0"; color: var(--accent); }
+
 /* An entry: name, numerals, definition, source */
 .entry { padding: 0 0 3.8rem; margin: 0 0 3.8rem; border-bottom: 1px solid var(--rule); scroll-margin-top: calc(var(--stick, 13rem) + 2rem); }
 .entry:last-child { border-bottom: 0; }
@@ -280,6 +300,9 @@ footer { max-width: 88rem; margin: 0 auto; padding: 2.4rem max(2rem, calc(5rem -
   .roster { border-bottom: 1px solid var(--ink); }
   .school + .school { margin-top: 2.6rem; }
   .feature { padding: 4.5rem 0 4.8rem; margin-bottom: 2.6rem; }
+  .refs-head, .ref { grid-template-columns: 1fr; gap: 1rem; }
+  .ref-works, .refs-note { grid-column: auto; }
+  .refs-head { gap: 2rem; }
   .mark span { display: none; }
 }
 @media (max-width: 600px) {
@@ -292,7 +315,7 @@ footer { max-width: 88rem; margin: 0 auto; padding: 2.4rem max(2rem, calc(5rem -
   .split-key { flex-wrap: wrap; gap: .4rem 1rem; }
   .split-row { grid-template-columns: 5.5rem 1fr; }
   body { font-size: 18px; }
-  .top, header.hero, .spectrum-inner, .overview, main, footer { padding-left: 1rem; padding-right: 1rem; }
+  .top, header.hero, .spectrum-inner, .overview, main, .refs, footer { padding-left: 1rem; padding-right: 1rem; }
   .stats { gap: 2.4rem; }
   .entry::before { inset: -1.2rem -.8rem 2.2rem; }
 }
@@ -340,6 +363,14 @@ footer { max-width: 88rem; margin: 0 auto; padding: 2.4rem max(2rem, calc(5rem -
 <main>
   <div class="schools" id="schools"></div>
 </main>
+
+<section class="refs" id="references" aria-labelledby="refs-title">
+  <div class="refs-head">
+    <div><div class="refs-kicker"><span>Bibliography</span><span id="refs-count"></span></div><h2 id="refs-title">References</h2></div>
+    <p class="refs-note">The sources of every definition in the collection, listed by theorist in order of surname.</p>
+  </div>
+  <ol class="ref-list" id="ref-list"></ol>
+</section>
 
 <footer>
   <span>Curated by <a href="https://maxramsahoye.github.io/max/" target="_blank" rel="noopener">Max Ramsahoye</a></span>
@@ -488,6 +519,32 @@ footer { max-width: 88rem; margin: 0 auto; padding: 2.4rem max(2rem, calc(5rem -
     });
     if (vs.length > 1) { box.classList.add('is-cycling'); cyclers.push({ art: box, next: function(){ pick((cur + 1) % vs.length); } }); }
     schools.appendChild(box);
+  })();
+
+  // The references: each theorist's sources (repeats dropped), by surname.
+  (function(){
+    function surname(n){ return n.split(' ').slice(-1)[0]; }
+    function cap(x){ return x.charAt(0).toUpperCase() + x.slice(1); }
+    function work(src){
+      var t = esc(cap(src.title)), title = src.italic === false ? '‘' + t + '’' : '<i>' + t + '</i>';
+      var after = (src.after || '').replace(/<span class="source-more">[\s\S]*?<\/span><\/span>|<span class="source-more">[\s\S]*?<\/span>/g, '');
+      return (src.url ? '<a href="' + src.url + '" target="_blank" rel="noopener">' + title + '</a>' : title) + after;
+    }
+    var n = 0, rows = THINKERS.slice().sort(function(a, b){
+      return surname(a.name).localeCompare(surname(b.name)) || a.name.localeCompare(b.name);
+    }).map(function(t){
+      var seen = {}, works = [];
+      [t].concat(t.also || []).forEach(function(v){
+        var k = v.source && (v.source.url || v.source.title);
+        if (!k || seen[k]) return; seen[k] = 1; works.push(work(v.source));
+      });
+      n += works.length;
+      var parts = t.name.split(' '), last = parts.pop();
+      return '<li class="ref"><div class="ref-who"><a href="#' + slug(t.name) + '">' + esc(last + (parts.length ? ', ' + parts.join(' ') : '')) + '</a></div>' +
+        '<ul class="ref-works">' + works.map(function(w){ return '<li>' + w + '</li>'; }).join('') + '</ul></li>';
+    });
+    document.getElementById('ref-list').innerHTML = rows.join('');
+    document.getElementById('refs-count').textContent = n + ' sources';
   })();
 
   // Anchors land below the sticky spectrum: its height, measured, sets the
