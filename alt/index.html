@@ -274,6 +274,11 @@ main { max-width: 88rem; margin: 0 auto; padding: 0 2rem 9rem; }
 .school[data-pole="ext"] .src::before { color: var(--ext); }
 .school[data-pole="mid"] .src::before { color: var(--mid); }
 .school[data-pole="inn"] .src::before { color: var(--inn); }
+/* So does the cycling line under the current numeral. */
+.school[data-pole="ext"] .entry.is-cycling .tab[aria-pressed="true"]::after { background: var(--ext); }
+.school[data-pole="mid"] .entry.is-cycling .tab[aria-pressed="true"]::after { background: var(--mid); }
+.school[data-pole="inn"] .entry.is-cycling .tab[aria-pressed="true"]::after { background: var(--inn); }
+.feature.is-cycling .tab[aria-pressed="true"]::after { background: var(--mid); }
 .entry { position: relative; }
 /* The highlight box drawn behind an entry when it is jumped to: padded
    round the text, with rounded corners. */
