@@ -62,9 +62,10 @@ function setFavicon(theme){
   // middle level, then the rest of the page fades in (see finish() in the
   // dominoes script).
   document.documentElement.classList.add('intro-map');
+  document.documentElement.classList.add('plain-links');
   try {
     if (localStorage.getItem('site-map') === 'off') document.documentElement.classList.add('no-map');
-    if (localStorage.getItem('site-underlines') === 'plain') document.documentElement.classList.add('plain-links');
+    if (localStorage.getItem('site-underlines') === 'colour') document.documentElement.classList.remove('plain-links');
   } catch (e) {}
 })();
 </script>
@@ -175,7 +176,7 @@ function setFavicon(theme){
 :root[data-theme="light"] { --accent2: #B0102E; --link-underline: #B0102E; }
 :root[data-theme="black"] { --accent2: #E8364F; --link-underline: #E8364F; }
 :root { --link-hover: var(--accent2); }
-/* The underline switch (U): off, the links go back to grey underlines that
+/* The underline switch (U), off by default: the links go back to grey underlines that
    darken to the ink under the pointer. */
 :root.plain-links { --link-hover: var(--ink); }
 :root.plain-links[data-theme="light"] { --link-underline: #9a988e; }
@@ -1170,7 +1171,7 @@ h1 { font-weight: 700; line-height: 1.02; letter-spacing: -.005em; font-size: cl
 <button class="dominoes-toggle" id="dominoes-toggle" type="button" aria-pressed="true" aria-label="Animated dominoes" title="Animated dominoes">
   <svg viewBox="0 0 100 100" aria-hidden="true"><rect class="fill" x="14" y="30" width="11" height="52" rx="2" transform="rotate(-38 25 82)"/><rect class="fill" x="44" y="30" width="11" height="52" rx="2" transform="rotate(-18 55 82)"/><rect class="fill" x="72" y="30" width="11" height="52" rx="2"/><line class="off" x1="10" y1="10" x2="90" y2="90"/></svg>
 </button>
-<button class="ul-toggle" id="ul-toggle" type="button" aria-pressed="true" aria-keyshortcuts="U" aria-label="Coloured link underlines" title="Coloured underlines (U)">
+<button class="ul-toggle" id="ul-toggle" type="button" aria-pressed="false" aria-keyshortcuts="U" aria-label="Coloured link underlines" title="Coloured underlines (U)">
   <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M32 14 V48 A18 18 0 0 0 68 48 V14"/><line class="rule" x1="22" y1="86" x2="78" y2="86"/></svg>
 </button>
 <button class="map-toggle" id="map-toggle" type="button" aria-pressed="true" aria-keyshortcuts="M" aria-label="Map background" title="Map background (M)">
