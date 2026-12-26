@@ -51,6 +51,9 @@
 /* The featured quote's band: a wash of the crimson accent. */
 :root { --band: color-mix(in srgb, var(--accent) 14%, var(--bg)); }
 :root[data-theme="light"] { --band: color-mix(in srgb, var(--accent) 7%, var(--bg)); }
+/* The references' band: a raised grey on black, a warm stone on white. */
+:root { --refband: color-mix(in srgb, var(--ink) 7%, var(--bg)); }
+:root[data-theme="light"] { --refband: color-mix(in srgb, #D9CFB4 40%, var(--bg)); }
 :root[data-theme="red"] { --bg: #a50e2d; --ink: #fbf6ec; --soft: #e3b1b6; --rule: #c0475c; --accent: #ffb3bf; --ext: #cfe2ff; --mid: #ffb3bf; --inn: #ffd6a0; color-scheme: dark; }
 * { box-sizing: border-box; }
 html { background: var(--bg); }
@@ -217,7 +220,8 @@ main { max-width: 88rem; margin: 0 auto; padding: 0 2rem 9rem; }
 }
 
 /* The references: every source, by theorist, in surname order. */
-.refs { max-width: 88rem; margin: 0 auto; padding: 6rem 2rem 8rem; border-top: 1px solid var(--rule); }
+.refs { max-width: 88rem; margin: 0 auto; padding: 6rem 2rem 6.5rem; border-top: 1px solid var(--rule);
+  background: var(--refband); box-shadow: 0 0 0 100vmax var(--refband); clip-path: inset(0 -100vmax); }
 .no-lines .refs { border-color: transparent; }
 .refs-head { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6.4rem; align-items: baseline; margin-bottom: 3.6rem; }
 .refs-kicker { display: flex; justify-content: space-between; font-family: var(--sans); font-size: .82rem; letter-spacing: .1em; text-transform: uppercase; font-weight: 600; color: var(--accent); }
@@ -225,7 +229,7 @@ main { max-width: 88rem; margin: 0 auto; padding: 0 2rem 9rem; }
 .refs h2 { margin: 1.6rem 0 0; font-weight: 400; font-size: 2.6rem; line-height: 1.05; }
 .refs-note { margin: 0; font-size: 1.12rem; }
 .ref-list { margin: 0; padding: 0; list-style: none; }
-.ref { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6.4rem; padding: 1.5rem 0; border-top: 1px solid var(--rule); scroll-margin-top: calc(var(--stick, 13rem) + 2rem); }
+.ref { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6.4rem; padding: .55rem 0; border-top: 1px solid var(--rule); scroll-margin-top: calc(var(--stick, 13rem) + 2rem); }
 .no-lines .ref { border-color: transparent; }
 .ref-who { font-family: var(--sans); font-weight: 600; font-size: 1.02rem; }
 .ref-who a { text-decoration: none; padding: .15rem .45rem; margin: -.15rem -.45rem; border-radius: 6px; transition: color .2s ease, background-color .2s ease; }
@@ -233,7 +237,7 @@ main { max-width: 88rem; margin: 0 auto; padding: 0 2rem 9rem; }
 .ref-works, .refs-note { grid-column: 2 / -1; }
 .ref-works { margin: 0; padding: 0 0 0 1.3em; list-style: none; }
 .ref-works li { text-indent: -1.3em; }
-.ref-works li + li { margin-top: .6rem; }
+.ref-works li + li { margin-top: .25rem; }
 .ref-works li::before { content: "↳\00a0"; color: var(--accent); }
 
 /* An entry: name, numerals, definition, source */
@@ -300,7 +304,8 @@ footer { max-width: 88rem; margin: 0 auto; padding: 2.4rem max(2rem, calc(5rem -
   .roster { border-bottom: 1px solid var(--ink); }
   .school + .school { margin-top: 2.6rem; }
   .feature { padding: 4.5rem 0 4.8rem; margin-bottom: 2.6rem; }
-  .refs-head, .ref { grid-template-columns: 1fr; gap: 1rem; }
+  .refs-head, .ref { grid-template-columns: 1fr; gap: .3rem; }
+  .ref { padding: .8rem 0; }
   .ref-works, .refs-note { grid-column: auto; }
   .refs-head { gap: 2rem; }
   .mark span { display: none; }
@@ -524,7 +529,7 @@ footer { max-width: 88rem; margin: 0 auto; padding: 2.4rem max(2rem, calc(5rem -
   // The references: each theorist's sources (repeats dropped), by surname.
   (function(){
     function surname(n){ return n.split(' ').slice(-1)[0]; }
-    function cap(x){ return x.charAt(0).toUpperCase() + x.slice(1); }
+    function cap(x){ return /\s/.test(x) ? x.charAt(0).toUpperCase() + x.slice(1) : x; }  // site names stay as written
     function work(src){
       var t = esc(cap(src.title)), title = src.italic === false ? '‘' + t + '’' : '<i>' + t + '</i>';
       var after = (src.after || '').replace(/<span class="source-more">[\s\S]*?<\/span><\/span>|<span class="source-more">[\s\S]*?<\/span>/g, '');
