@@ -239,7 +239,7 @@ main { max-width: 88rem; margin: 0 auto; padding: 0 2rem 9rem; }
 .ref-works { margin: 0; padding: 0 0 0 1.3em; list-style: none; }
 .ref-works li { text-indent: -1.3em; }
 .ref-works li + li { margin-top: .25rem; }
-.ref-works li::before { content: "↳\00a0"; color: var(--accent); }
+.ref-works li::before { content: "↳\00a0"; color: var(--c, var(--accent)); }  /* the theorist's cluster colour */
 
 /* An entry: name, numerals, definition, source */
 .entry { padding: 0 0 3.8rem; margin: 0 0 3.8rem; border-bottom: 1px solid var(--rule); scroll-margin-top: calc(var(--stick, 13rem) + 2rem); }
@@ -530,6 +530,8 @@ footer { max-width: 88rem; margin: 0 auto; padding: 2.4rem max(2rem, calc(5rem -
   // The references: each theorist's sources (repeats dropped), by surname.
   (function(){
     function surname(n){ return n.split(' ').slice(-1)[0]; }
+    var pole = {};
+    ORDER.forEach(function(sc){ (bySchool[sc.name] || []).forEach(function(t){ pole[t.name] = sc.pole; }); });
     function cap(x){ return /\s/.test(x) ? x.charAt(0).toUpperCase() + x.slice(1) : x; }  // site names stay as written
     function work(src){
       var t = esc(cap(src.title)), title = src.italic === false ? '‘' + t + '’' : '<i>' + t + '</i>';
@@ -546,7 +548,7 @@ footer { max-width: 88rem; margin: 0 auto; padding: 2.4rem max(2rem, calc(5rem -
       });
       n += works.length;
       var parts = t.name.split(' '), last = parts.pop();
-      return '<li class="ref"><div class="ref-who"><a href="#' + slug(t.name) + '">' + esc(last + (parts.length ? ', ' + parts.join(' ') : '')) + '</a></div>' +
+      return '<li class="ref"' + (pole[t.name] ? ' style="--c:var(--' + pole[t.name] + ')"' : '') + '><div class="ref-who"><a href="#' + slug(t.name) + '">' + esc(last + (parts.length ? ', ' + parts.join(' ') : '')) + '</a></div>' +
         '<ul class="ref-works">' + works.map(function(w){ return '<li>' + w + '</li>'; }).join('') + '</ul></li>';
     });
     document.getElementById('ref-list').innerHTML = rows.join('');
