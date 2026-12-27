@@ -197,7 +197,12 @@ main { max-width: 88rem; margin: 0 auto; padding: 0 2rem 9rem; }
   text-decoration: none; color: var(--ink); padding: .15rem .45rem; margin: -.15rem -.45rem; border-radius: 6px;
   transition: color .2s ease, background-color .2s ease;
 }
-.roster a:hover, .roster a:focus-visible { color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
+/* Each cluster's hover colour (names, source links, the jump highlight). */
+.school[data-pole="ext"] { --pc: var(--ext); }
+.school[data-pole="mid"] { --pc: var(--mid); }
+.school[data-pole="inn"] { --pc: var(--inn); }
+.feature { --pc: var(--mid); }
+.roster a:hover, .roster a:focus-visible { color: var(--pc, var(--accent)); background: color-mix(in srgb, var(--pc, var(--accent)) 12%, transparent); }
 
 /* The featured quote: a band across the three columns, between the
    clusters' menus and their definitions, cycling through one theorist's
@@ -214,7 +219,7 @@ main { max-width: 88rem; margin: 0 auto; padding: 0 2rem 9rem; }
 .feature .def { font-size: clamp(1.18rem, 1.6vw, 1.38rem); line-height: 1.5; }
 .feature .src { margin-top: 2rem; font-size: 1.08rem; }
 .feature .src .who { font-family: var(--sans); font-weight: 600; font-size: .95em; text-decoration: none; }
-.feature .src .who:hover { color: var(--accent); }
+.feature .src .who:hover { color: var(--pc); }
 .feature.is-cycling .tab[aria-pressed="true"]::after {
   content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 2px; background: var(--accent);
   transform-origin: left; animation: cycle-fill 20s linear both;
@@ -234,11 +239,12 @@ main { max-width: 88rem; margin: 0 auto; padding: 0 2rem 9rem; }
 .no-lines .ref { border-color: transparent; }
 .ref-who { font-family: var(--sans); font-weight: 600; font-size: 1.02rem; }
 .ref-who a { text-decoration: none; padding: .15rem .45rem; margin: -.15rem -.45rem; border-radius: 6px; transition: color .2s ease, background-color .2s ease; }
-.ref-who a:hover { color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.ref-who a:hover { color: var(--c, var(--accent)); background: color-mix(in srgb, var(--c, var(--accent)) 12%, transparent); }
 .ref-works, .refs-note { grid-column: 2 / -1; }
 .ref-works { margin: 0; padding: 0 0 0 1.3em; list-style: none; }
 .ref-works li { text-indent: -1.3em; }
 .ref-works li + li { margin-top: .25rem; }
+.ref-works a:hover { color: var(--c, var(--accent)); text-decoration-color: var(--c, var(--accent)); }
 .ref-works li::before { content: "↳\00a0"; color: var(--c, var(--accent)); }  /* the theorist's cluster colour */
 
 /* An entry: name, numerals, definition, source */
@@ -249,7 +255,7 @@ main { max-width: 88rem; margin: 0 auto; padding: 0 2rem 9rem; }
 .entry h3 a { text-decoration: none; }
 /* A theorist's name: hover shows it can be clicked (it links to the entry). */
 .entry h3 .name { cursor: pointer; padding: .15rem .45rem; margin: -.15rem -.45rem; border-radius: 6px; transition: color .2s ease, background-color .2s ease; }
-.entry h3 .name:hover { color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.entry h3 .name:hover { color: var(--pc, var(--accent)); background: color-mix(in srgb, var(--pc, var(--accent)) 12%, transparent); }
 .tabs { display: flex; gap: .4rem; }
 .tab {
   font-family: var(--serif); font-size: 1.05rem; min-width: 1.9rem; padding: .05rem .4rem;
@@ -270,6 +276,7 @@ main { max-width: 88rem; margin: 0 auto; padding: 0 2rem 9rem; }
 .src { margin: 1.5rem 0 0; font-size: 1.02rem; color: var(--ink); }
 /* The attribution, marked off from the quote by a hooked arrow. */
 .src::before { content: "↳\00a0"; color: var(--accent); }
+.src a:hover { color: var(--pc, var(--accent)); text-decoration-color: var(--pc, var(--accent)); }
 /* In the columns, each arrow takes its cluster's colour. */
 .school[data-pole="ext"] .src::before { color: var(--ext); }
 .school[data-pole="mid"] .src::before { color: var(--mid); }
@@ -288,7 +295,7 @@ main { max-width: 88rem; margin: 0 auto; padding: 0 2rem 9rem; }
 }
 .entries { position: relative; z-index: 0; }
 .entry.is-flash::before { animation: flash 1.8s ease; }
-@keyframes flash { 0%, 35% { background: color-mix(in srgb, var(--accent) 14%, transparent); } 100% { background: transparent; } }
+@keyframes flash { 0%, 35% { background: color-mix(in srgb, var(--pc, var(--accent)) 14%, transparent); } 100% { background: transparent; } }
 
 /* The view switch, bottom right: back to the single-definition design. */
 .view-switch {
