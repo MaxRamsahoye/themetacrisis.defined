@@ -115,10 +115,11 @@ header.hero {
 .no-lines .entry, .no-lines footer, .no-lines .roster { border-color: transparent; }
 .theme, .back, .lines { border-radius: 50%; background: color-mix(in srgb, var(--deep) 85%, transparent); }
 .hero .about { margin: 0; font-size: 1.2rem; }
+.hero .stats { margin-top: 3rem; }
 /* The numbers and the split bars, across the page under the spectrum. */
 .overview {
   max-width: 88rem; margin: 0 auto; padding: 3.6rem 2rem 3.8rem;
-  display: grid; grid-template-columns: 1fr; gap: 3.4rem;  /* the split bars above, the numbers below */
+  display: block;
   background: var(--deep); box-shadow: 0 0 0 100vmax var(--deep); clip-path: inset(-1px -100vmax 0);
   border-bottom: 1px solid var(--rule);
 }
@@ -229,18 +230,19 @@ main { max-width: 88rem; margin: 0 auto; padding: 0 2rem 9rem; }
 .refs { max-width: 88rem; margin: 0 auto; padding: 6rem 2rem 6.5rem; border-top: 1px solid var(--rule);
   background: var(--refband); box-shadow: 0 0 0 100vmax var(--refband); clip-path: inset(0 -100vmax); }
 .no-lines .refs { border-color: transparent; }
-.refs-head { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6.4rem; align-items: baseline; margin-bottom: 3.6rem; }
+/* Two columns: the works start halfway between the longest name and where the third-width column put them. */
+.refs-head { display: grid; grid-template-columns: minmax(0, 18.5rem) minmax(0, 1fr); gap: 3rem; align-items: baseline; margin-bottom: 3.6rem; }
 .refs-kicker { display: flex; justify-content: space-between; font-family: var(--sans); font-size: .82rem; letter-spacing: .1em; text-transform: uppercase; font-weight: 600; color: var(--mid); }
 .refs-kicker span:last-child { color: var(--ink); font-weight: 500; letter-spacing: .06em; }
 .refs h2 { margin: 1.6rem 0 0; font-weight: 400; font-size: 2.6rem; line-height: 1.05; }
 .refs-note { margin: 0; font-size: 1.12rem; }
 .ref-list { margin: 0; padding: 0; list-style: none; }
-.ref { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6.4rem; padding: .55rem 0; border-top: 1px solid var(--rule); scroll-margin-top: calc(var(--stick, 13rem) + 2rem); }
+.ref { display: grid; grid-template-columns: minmax(0, 18.5rem) minmax(0, 1fr); gap: 3rem; padding: .55rem 0; border-top: 1px solid var(--rule); scroll-margin-top: calc(var(--stick, 13rem) + 2rem); }
 .no-lines .ref { border-color: transparent; }
 .ref-who { font-family: var(--sans); font-weight: 600; font-size: 1.02rem; }
 .ref-who a { text-decoration: none; padding: .15rem .45rem; margin: -.15rem -.45rem; border-radius: 6px; transition: color .2s ease, background-color .2s ease; }
 .ref-who a:hover { color: var(--c, var(--accent)); background: color-mix(in srgb, var(--c, var(--accent)) 12%, transparent); }
-.ref-works, .refs-note { grid-column: 2 / -1; }
+.ref-works, .refs-note { grid-column: 2; }
 .ref-works { margin: 0; padding: 0 0 0 1.3em; list-style: none; }
 .ref-works li { text-indent: -1.3em; }
 .ref-works li + li { margin-top: .25rem; }
@@ -363,6 +365,7 @@ footer { max-width: 88rem; margin: 0 auto; padding: 2.4rem max(2rem, calc(5rem -
 <header class="hero">
   <div>
     <h1>The Metacrisis <em>Defined</em></h1>
+    <div class="stats"><div><b id="n-theorists">–</b>Theorists</div><div><b id="n-sources">–</b>Sources</div><div><b id="n-defs">–</b>Definitions</div><div><b>3</b>Clusters</div></div>
   </div>
   <div>
     <p class="about" id="about"></p>
@@ -379,7 +382,6 @@ footer { max-width: 88rem; margin: 0 auto; padding: 2.4rem max(2rem, calc(5rem -
 
 <section class="overview" aria-label="The collection in numbers">
   <figure class="split" id="split" aria-label="Theorists and definitions by cluster"></figure>
-  <div class="stats"><div><b id="n-theorists">–</b>Theorists</div><div><b id="n-sources">–</b>Sources</div><div><b id="n-defs">–</b>Definitions</div><div><b>3</b>Clusters</div></div>
 </section>
 
 <main>
