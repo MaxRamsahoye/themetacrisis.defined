@@ -1811,7 +1811,7 @@ var ARTICLE = {
   // group's entry; group > name for a theorist, the name linked to their own
   // site where they have one. Earlier steps open their entries.
   var groupOf = {}, lastGroup = null;
-  THINKERS.forEach(function(t){ if (t.group) lastGroup = t.group; groupOf[t.name] = lastGroup; });
+  THINKERS.forEach(function(t){ if (t.group) lastGroup = t.group; groupOf[slugOf(t)] = lastGroup; });  // by address: a theorist can sit in two groups
   function pathNode(label, target){
     var span = document.createElement('span');
     span.className = 'node';
@@ -1830,7 +1830,7 @@ var ARTICLE = {
     var nodes = [];
     var entryNamed = function(n){ for (var j = 0; j < entries.length; j++) if (entries[j].name === n) return entries[j]; };
     if (GROUPS[e.name]) nodes.push(pathNode(MODELS.name, MODELS));
-    else if (groupOf[e.name]) nodes.push(pathNode(groupOf[e.name], entryNamed(groupOf[e.name])));
+    else if (groupOf[slugOf(e)]) nodes.push(pathNode(groupOf[slugOf(e)], entryNamed(groupOf[slugOf(e)])));
     var last = document.createElement('span');
     last.className = 'node';
     if (e.url) {
@@ -1920,7 +1920,7 @@ var ARTICLE = {
   // The counters: every theorist, and every definition (each theorist's own
   // plus any in `also`).
   var TOTALS = [
-    [document.getElementById('stat-theorists'), THINKERS.length],
+    [document.getElementById('stat-theorists'), THINKERS.filter(function(t, k){ return THINKERS.findIndex(function(u){ return u.name === t.name; }) === k; }).length],  // each name once
     [document.getElementById('stat-definitions'), THINKERS.reduce(function(n, t){ return n + 1 + (t.also ? t.also.length : 0); }, 0)],
     [document.getElementById('stat-clusters'), Object.keys(GROUPS).length]
   ];

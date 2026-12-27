@@ -79,6 +79,15 @@ var THINKERS = [
     source: { title: 'Metacrisis: A Conceptual History', italic: false, url: 'https://evanatlas.substack.com/p/metacrisis', after: ', <i>Mapping with Atlas</i> (2026)' }
   },
   {
+    // Hedlund's Holist definition. His others are under the Culturalists
+    // (further down); this entry shares his name but has its own address.
+    name: 'Nicholas Hedlund',
+    slug: 'nicholas-hedlund-holist',
+    quote: true,
+    text: 'According to visionary realism’s pandimensional realism, the <strong>underlying generative mechanisms or causal roots of the metacrisis exist, and actualize symptom-events, in all dimensions of social reality</strong>—in the interior-individual (psychological); interior-collective (cultural); exterior-individual (biological); and exterior-collective (socio-ecological) dimensions',
+    source: { title: 'Visionary Realism and The Emergence of a Eudaimonistic Society: Metatheory in A Time of Metacrisis', short: 'Visionary Realism and The Emergence of a Eudaimonistic Society', italic: false, url: 'https://discovery.ucl.ac.uk/id/eprint/10169200/7/Hedlund_10169200_thesis_revised.pdf', after: ', PhD thesis, <i>University College London</i> (2021)' }
+  },
+  {
     name: 'Daniel Schmachtenberger',
     group: 'The Structuralists',
     quote: true,
@@ -162,7 +171,7 @@ var THINKERS = [
   {
     name: 'Nicholas Hedlund',
     quote: true,
-    text: '<strong>The deep and complexly interrelated global crises—ecological, technological, political-economic, ethical, existential, and epistemic—and their underlying network of overlapping root causes.</strong> That is, the metacrisis is an emergent metasystem—a higher-order meta-structure or complex totality, that coheres in such a way that is endowed with irreducible causal powers and taxonomic properties.',
+    text: '<strong>The deep and complexly interrelated global crises—ecological, technological, political-economic, ethical, existential, and epistemic—and their underlying network of overlapping root causes.</strong> That is, the metacrisis is an emergent metasystem—a higher-order meta-structure or complex totality, that coheres in such a way that is endowed with irreducible causal powers and taxonomic properties. Those emergent powers modify, re-pattern, and determine its lower-order eco-social, ethical, existential, and epistemic components. Simultaneously, the structure of those lower-order eco-social, ethical, existential, and epistemic components causally codetermine each other, thereby causally codetermining the higher-order totality of the metacrisis.',
     width: '56rem',
     also: [
       {

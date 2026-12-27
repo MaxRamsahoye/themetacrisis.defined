@@ -422,7 +422,8 @@ footer { max-width: 88rem; margin: 0 auto; padding: 2.4rem max(2rem, calc(5rem -
     (bySchool[current] = bySchool[current] || []).push(t);
     nDefs += 1 + (t.also ? t.also.length : 0);
   });
-  document.getElementById('n-theorists').textContent = THINKERS.length;
+  function key(t){ return slug(t.slug || t.name); }  // an entry's address (a theorist split across schools has two)
+  document.getElementById('n-theorists').textContent = THINKERS.filter(function(t, k){ return THINKERS.findIndex(function(u){ return u.name === t.name; }) === k; }).length;
   document.getElementById('n-defs').textContent = nDefs;
   // The About text's first sentence (the rest speaks of the main site's menus).
   // The About text, less its sentence pointing to the main view's menus.
@@ -488,13 +489,13 @@ footer { max-width: 88rem; margin: 0 auto; padding: 2.4rem max(2rem, calc(5rem -
         '<h2>' + esc(sc.name) + '</h2>' +
         '<p class="school-text">' + ((GROUPS[sc.name] || {}).text || '') + '</p>' +
       '</div>' +
-      '<ul class="roster">' + list.map(function(t){ return '<li><a href="#' + slug(t.name) + '">' + esc(t.name) + '</a></li>'; }).join('') + '</ul>';
+      '<ul class="roster">' + list.map(function(t){ return '<li><a href="#' + key(t) + '">' + esc(t.name) + '</a></li>'; }).join('') + '</ul>';
     var entries = document.createElement('div'); entries.className = 'entries'; col.appendChild(entries);
     list.forEach(function(t){
       var vs = versions(t), art = document.createElement('article');
-      art.className = 'entry'; art.id = slug(t.name);
+      art.className = 'entry'; art.id = key(t);
       art.innerHTML =
-        '<div class="entry-head"><h3>' + (t.url ? '<a class="name" href="' + t.url + '" target="_blank" rel="noopener">' + esc(t.name) + '</a>' : '<a class="name" href="#' + slug(t.name) + '">' + esc(t.name) + '</a>') + '</h3>' +
+        '<div class="entry-head"><h3>' + (t.url ? '<a class="name" href="' + t.url + '" target="_blank" rel="noopener">' + esc(t.name) + '</a>' : '<a class="name" href="#' + key(t) + '">' + esc(t.name) + '</a>') + '</h3>' +
         (vs.length > 1 ? '<div class="tabs">' + vs.map(function(v, k){ return '<button type="button" class="tab" aria-pressed="' + (k === 0) + '" title="' + esc(v.source ? v.source.short || v.source.title : '') + '">' + roman(k + 1) + '</button>'; }).join('') + '</div>' : '') +
         '</div><p class="def"></p><p class="src"></p>';
       var def = art.querySelector('.def'), src = art.querySelector('.src');
@@ -530,7 +531,7 @@ footer { max-width: 88rem; margin: 0 auto; padding: 2.4rem max(2rem, calc(5rem -
       (vs.length > 1 ? '<div class="tabs">' + vs.map(function(v, k){ return '<button type="button" class="tab" aria-pressed="' + (k === 0) + '" title="' + esc(v.source ? v.source.short || v.source.title : '') + '">' + roman(k + 1) + '</button>'; }).join('') + '</div>' : '') +
       '</div><p class="def"></p><p class="src"></p></div>';
     var def = box.querySelector('.def'), src = box.querySelector('.src'), tabs = box.querySelectorAll('.tab'), cur = 0;
-    function show(k){ def.innerHTML = defHTML(vs[k]); src.innerHTML = '<a class="who" href="#' + slug(t.name) + '">' + esc(t.name) + '</a>, ' + srcHTML(vs[k].source); }
+    function show(k){ def.innerHTML = defHTML(vs[k]); src.innerHTML = '<a class="who" href="#' + key(t) + '">' + esc(t.name) + '</a>, ' + srcHTML(vs[k].source); }
     function pick(k){
       cur = k;
       [].forEach.call(tabs, function(x, j){ x.setAttribute('aria-pressed', String(j === k)); });
@@ -549,25 +550,32 @@ footer { max-width: 88rem; margin: 0 auto; padding: 2.4rem max(2rem, calc(5rem -
   (function(){
     function surname(n){ return n.split(' ').slice(-1)[0]; }
     var pole = {};
-    ORDER.forEach(function(sc){ (bySchool[sc.name] || []).forEach(function(t){ pole[t.name] = sc.pole; }); });
+    ORDER.forEach(function(sc){ (bySchool[sc.name] || []).forEach(function(t){ pole[key(t)] = sc.pole; }); });
     function cap(x){ return /\s/.test(x) ? x.charAt(0).toUpperCase() + x.slice(1) : x; }  // site names stay as written
     function work(src){
       var t = esc(cap(src.title)), title = src.italic === false ? '‘' + t + '’' : '<i>' + t + '</i>';
       var after = (src.after || '').replace(/<span class="source-more">[\s\S]*?<\/span><\/span>|<span class="source-more">[\s\S]*?<\/span>/g, '');
       return (src.url ? '<a href="' + src.url + '" target="_blank" rel="noopener">' + title + '</a>' : title) + after;
     }
-    var n = 0, rows = THINKERS.slice().sort(function(a, b){
-      return surname(a.name).localeCompare(surname(b.name)) || a.name.localeCompare(b.name);
-    }).map(function(t){
-      var seen = {}, works = [];
-      [t].concat(t.also || []).forEach(function(v){
-        var k = v.source && (v.source.url || v.source.title);
-        if (!k || seen[k]) return; seen[k] = 1; works.push(work(v.source));
+    // One row per name: a theorist split across schools gathers here, each
+    // work's arrow in the colour of the school it is quoted under.
+    var first = {}, people = [];
+    THINKERS.forEach(function(t){ if (!first[t.name]) { first[t.name] = t; people.push(t.name); } });
+    var n = 0, rows = people.sort(function(a, b){
+      return surname(a).localeCompare(surname(b)) || a.localeCompare(b);
+    }).map(function(name){
+      var t = first[name], seen = {}, works = [];
+      THINKERS.filter(function(u){ return u.name === name; }).forEach(function(u){
+        [u].concat(u.also || []).forEach(function(v){
+          var k = v.source && (v.source.url || v.source.title);
+          if (!k || seen[k]) return; seen[k] = 1;
+          works.push({ html: work(v.source), pole: pole[key(u)] });
+        });
       });
       n += works.length;
       var parts = t.name.split(' '), last = parts.pop();
-      return '<li class="ref"' + (pole[t.name] ? ' style="--c:var(--' + pole[t.name] + ')"' : '') + '><div class="ref-who"><a href="#' + slug(t.name) + '">' + esc(last + (parts.length ? ', ' + parts.join(' ') : '')) + '</a></div>' +
-        '<ul class="ref-works">' + works.map(function(w){ return '<li>' + w + '</li>'; }).join('') + '</ul></li>';
+      return '<li class="ref"' + (pole[key(t)] ? ' style="--c:var(--' + pole[key(t)] + ')"' : '') + '><div class="ref-who"><a href="#' + key(t) + '">' + esc(last + (parts.length ? ', ' + parts.join(' ') : '')) + '</a></div>' +
+        '<ul class="ref-works">' + works.map(function(w){ return '<li' + (w.pole ? ' style="--c:var(--' + w.pole + ')"' : '') + '>' + w.html + '</li>'; }).join('') + '</ul></li>';
     });
     document.getElementById('ref-list').innerHTML = rows.join('');
     document.getElementById('refs-count').textContent = n + ' sources';
