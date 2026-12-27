@@ -171,7 +171,7 @@ var THINKERS = [
   {
     name: 'Nicholas Hedlund',
     quote: true,
-    text: '<strong>The deep and complexly interrelated global crises—ecological, technological, political-economic, ethical, existential, and epistemic—and their underlying network of overlapping root causes.</strong> That is, the metacrisis is an emergent metasystem—a higher-order meta-structure or complex totality, that coheres in such a way that is endowed with irreducible causal powers and taxonomic properties. Those emergent powers modify, re-pattern, and determine its lower-order eco-social, ethical, existential, and epistemic components. Simultaneously, the structure of those lower-order eco-social, ethical, existential, and epistemic components causally codetermine each other, thereby causally codetermining the higher-order totality of the metacrisis.',
+    text: '<strong>The deep and complexly interrelated global crises—ecological, technological, political-economic, ethical, existential, and epistemic—and their underlying network of overlapping root causes.</strong> That is, the metacrisis is an emergent metasystem—a higher-order meta-structure or complex totality, that coheres in such a way that is endowed with irreducible causal powers and taxonomic properties. Those emergent powers modify, re-pattern, and determine its lower-order eco-social, ethical, existential, and epistemic components. Simultaneously, <strong>the structure of those lower-order eco-social, ethical, existential, and epistemic components causally codetermine each other, thereby causally codetermining the higher-order totality of the metacrisis</strong>.',
     width: '56rem',
     also: [
       {
