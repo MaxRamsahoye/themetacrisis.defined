@@ -118,7 +118,7 @@ header.hero {
 /* The numbers and the split bars, across the page under the spectrum. */
 .overview {
   max-width: 88rem; margin: 0 auto; padding: 3.6rem 2rem 3.8rem;
-  display: grid; grid-template-columns: auto 1fr; gap: 6rem; align-items: center;
+  display: grid; grid-template-columns: 1fr; gap: 3.4rem;  /* the split bars above, the numbers below */
   background: var(--deep); box-shadow: 0 0 0 100vmax var(--deep); clip-path: inset(-1px -100vmax 0);
   border-bottom: 1px solid var(--rule);
 }
@@ -378,8 +378,8 @@ footer { max-width: 88rem; margin: 0 auto; padding: 2.4rem max(2rem, calc(5rem -
 </nav>
 
 <section class="overview" aria-label="The collection in numbers">
-  <div class="stats"><div><b id="n-theorists">–</b>Theorists</div><div><b id="n-sources">–</b>Sources</div><div><b id="n-defs">–</b>Definitions</div><div><b>3</b>Clusters</div></div>
   <figure class="split" id="split" aria-label="Theorists and definitions by cluster"></figure>
+  <div class="stats"><div><b id="n-theorists">–</b>Theorists</div><div><b id="n-sources">–</b>Sources</div><div><b id="n-defs">–</b>Definitions</div><div><b>3</b>Clusters</div></div>
 </section>
 
 <main>
