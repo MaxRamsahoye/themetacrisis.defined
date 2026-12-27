@@ -521,17 +521,24 @@ footer { max-width: 88rem; margin: 0 auto; padding: 2.4rem max(2rem, calc(5rem -
     schools.appendChild(col);
   });
 
-  // The featured quote: Jonah Wilberg's definitions I and II, cycling.
+  // The featured quotes, cycling: Jonah Wilberg's definitions I and II,
+  // then Nicholas Hedlund's Holist definition. Each picks an entry (by its
+  // address) and which of its definitions to show.
   (function(){
-    var FEATURE = 'Jonah Wilberg', t = THINKERS.filter(function(x){ return x.name === FEATURE; })[0];
-    if (!t) return;
-    var vs = versions(t).slice(0, 2), box = document.createElement('section');
+    var FEATURE = [['jonah-wilberg', 0], ['jonah-wilberg', 1], ['nicholas-hedlund-holist', 0]];
+    var vs = [];
+    FEATURE.forEach(function(f){
+      var t = THINKERS.filter(function(x){ return key(x) === f[0]; })[0], v = t && versions(t)[f[1]];
+      if (v) vs.push({ text: v.text, source: v.source, quote: v.quote, who: t });
+    });
+    if (!vs.length) return;
+    var box = document.createElement('section');
     box.className = 'feature'; box.id = 'featured'; box.setAttribute('aria-label', 'Featured definition');
     box.innerHTML = '<div class="feature-inner"><div class="feature-head"><span class="feature-kicker">Featured definition</span>' +
       (vs.length > 1 ? '<div class="tabs">' + vs.map(function(v, k){ return '<button type="button" class="tab" aria-pressed="' + (k === 0) + '" title="' + esc(v.source ? v.source.short || v.source.title : '') + '">' + roman(k + 1) + '</button>'; }).join('') + '</div>' : '') +
       '</div><p class="def"></p><p class="src"></p></div>';
     var def = box.querySelector('.def'), src = box.querySelector('.src'), tabs = box.querySelectorAll('.tab'), cur = 0;
-    function show(k){ def.innerHTML = defHTML(vs[k]); src.innerHTML = '<a class="who" href="#' + key(t) + '">' + esc(t.name) + '</a>, ' + srcHTML(vs[k].source); }
+    function show(k){ def.innerHTML = defHTML(vs[k]); src.innerHTML = '<a class="who" href="#' + key(vs[k].who) + '">' + esc(vs[k].who.name) + '</a>, ' + srcHTML(vs[k].source); }
     function pick(k){
       cur = k;
       [].forEach.call(tabs, function(x, j){ x.setAttribute('aria-pressed', String(j === k)); });

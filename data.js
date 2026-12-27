@@ -84,7 +84,7 @@ var THINKERS = [
     name: 'Nicholas Hedlund',
     slug: 'nicholas-hedlund-holist',
     quote: true,
-    text: 'According to visionary realism’s pandimensional realism, the <strong>underlying generative mechanisms or causal roots of the metacrisis exist, and actualize symptom-events, in all dimensions of social reality</strong>—in the interior-individual (psychological); interior-collective (cultural); exterior-individual (biological); and exterior-collective (socio-ecological) dimensions',
+    text: 'According to visionary realism’s pandimensional realism, the <strong>underlying generative mechanisms or causal roots of the metacrisis exist, and actualize symptom-events, in all dimensions of social reality</strong>—in the interior-individual (psychological); interior-collective (cultural); exterior-individual (biological); and exterior-collective (socio-ecological) dimensions.',
     source: { title: 'Visionary Realism and The Emergence of a Eudaimonistic Society: Metatheory in A Time of Metacrisis', short: 'Visionary Realism and The Emergence of a Eudaimonistic Society', italic: false, url: 'https://discovery.ucl.ac.uk/id/eprint/10169200/7/Hedlund_10169200_thesis_revised.pdf', after: ', PhD thesis, <i>University College London</i> (2021)' }
   },
   {
