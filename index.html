@@ -2034,8 +2034,11 @@ var ARTICLE = {
       if (b.classList.contains('thinker')) b.classList.toggle('is-org', members.indexOf(entries[j].name) >= 0);
     });
   }
+  function holdNames(){ if (window.holdMenu) window.holdMenu('left', hovered >= 0 || picked >= 0); }
+  var hovered = -1;
   function pickOrg(k){
     picked = k;
+    holdNames();
     orgButtons.forEach(function(b, j){ b.setAttribute('aria-pressed', String(j === k)); });
     ring(k);
   }
@@ -2046,10 +2049,11 @@ var ARTICLE = {
     b.textContent = o.name;
     b.setAttribute('aria-pressed', 'false');
     b.addEventListener('click', function(){ pickOrg(picked === k ? -1 : k); });
-    b.addEventListener('pointerenter', function(e){ if (e.pointerType !== 'touch') ring(k); });
-    b.addEventListener('pointerleave', function(e){ if (e.pointerType !== 'touch') ring(picked); });
-    b.addEventListener('focus', function(){ ring(k); });
-    b.addEventListener('blur', function(){ ring(picked); });
+    // Hovering (or focusing) one also opens the names, to show its theorists.
+    b.addEventListener('pointerenter', function(e){ if (e.pointerType !== 'touch') { ring(k); hovered = k; holdNames(); } });
+    b.addEventListener('pointerleave', function(e){ if (e.pointerType !== 'touch') { ring(picked); hovered = -1; holdNames(); } });
+    b.addEventListener('focus', function(){ ring(k); hovered = k; holdNames(); });
+    b.addEventListener('blur', function(){ ring(picked); hovered = -1; holdNames(); });
     li.appendChild(b);
     document.getElementById('orgs-list').appendChild(li);
     orgButtons.push(b);
@@ -2306,7 +2310,14 @@ function Chain(row){
   var root = document.documentElement;
   var mq = window.matchMedia && matchMedia('(hover: hover) and (pointer: fine) and (min-width: 901px)');
   var panel = document.getElementById('definition-panel');
-  var DELAY = 3000, state = {}, timers = {};
+  var DELAY = 3000, state = {}, timers = {}, hold = {};
+  // Held open from elsewhere: the names while an organisation on About is
+  // hovered or picked (its theorists are ringed there).
+  window.holdMenu = function(k, on){
+    hold[k] = on;
+    if (!enabled()) return;
+    if (on) show(k); else if (!state[k] && ready) later(k);
+  };
   var NAMES = ['left', 'right', 'top'];
   var ready = false;
   function enabled(){ return !!(mq && mq.matches); }
@@ -2324,7 +2335,7 @@ function Chain(row){
   function later(k){
     clearTimeout(timers[k]);
     timers[k] = setTimeout(function(){
-      if (state[k] || focusIn(k)) return;
+      if (state[k] || hold[k] || focusIn(k)) return;
       root.classList.add('hide-' + k);
     }, DELAY);
   }
