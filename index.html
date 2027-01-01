@@ -1201,12 +1201,13 @@ h1 { font-weight: 700; line-height: 1.02; letter-spacing: -.005em; font-size: cl
   }
 }
 .layout { z-index: 1; }
-/* Desktop: About the Project starts where a theorist's definition of
-   middling length starts (those are centred in the window), rather than
-   at the top; it may run on below the fold. */
+/* Desktop: About the Project starts a little above where a theorist's
+   definition of middling length starts (those are centred in the window),
+   so that on a laptop screen it ends just inside the window. */
 @media (min-width: 901px) {
   .layout.is-about { align-items: start; }
-  .layout.is-about main { padding-top: max(0px, calc(50vh - 20rem + 4px)); }
+  .layout.is-about { padding-bottom: 1.5rem; }
+  .layout.is-about main { padding-top: max(0px, calc(50vh - 25.5rem)); }
 }
 /* Desktop: Models of the Metacrisis fits the window without scrolling:
    its type scales with the window's height (up to the usual size), the
