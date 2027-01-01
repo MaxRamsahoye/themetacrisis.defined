@@ -1208,6 +1208,18 @@ h1 { font-weight: 700; line-height: 1.02; letter-spacing: -.005em; font-size: cl
   .layout.is-about { align-items: start; }
   .layout.is-about main { padding-top: max(0px, calc(50vh - 20rem + 4px)); }
 }
+/* Desktop: Models of the Metacrisis fits the window without scrolling:
+   its type scales with the window's height (up to the usual size), the
+   spacing is tightened and the page's bottom padding dropped. */
+@media (min-width: 901px) {
+  .layout.is-models { padding-top: 4.5rem; padding-bottom: 1.5rem; }
+  #models-page { padding-bottom: 0; font-size: clamp(.85rem, min(calc(1.5vh + .28rem), calc(1.05vw + .2rem)), 1.3rem); line-height: 1.5; }
+  #models-page .essay-head { margin: 0 0 1.5rem; }
+  #models-page .essay-models > li { margin-bottom: 1.15rem; }
+  #models-page .essay-models > li:last-child { margin-bottom: 0; }
+  #models-page .essay-models ul { margin-top: .5rem; }
+  #models-page p { margin-bottom: 0; }
+}
 /* Desktop: the masthead (quote, wordmark, credit) stays put as a long page
    scrolls, over a band that fades the text passing beneath it. */
 @media (min-width: 901px) {
@@ -1859,7 +1871,8 @@ var ARTICLE = {
       if (i === about) countUp();
       if (i !== about) pickOrg(-1);
       panel.classList.toggle('is-quote', i !== home || !!e.quote);
-      layout.classList.toggle('is-about', i === about);  // the opening entry too, when it is a quotation
+      layout.classList.toggle('is-about', i === about);
+      layout.classList.toggle('is-models', e === MODELS);  // the opening entry too, when it is a quotation
       // On phones the menu sits below the definition: after a pick from it,
       // bring the start of the new definition back into view.
       if (!instant && panel.getBoundingClientRect().top < 0) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
