@@ -161,6 +161,48 @@ header.hero {
 .mark:first-child { text-align: left; }
 .mark:last-child { text-align: right; }
 .mark:hover { color: var(--accent); }
+/* Pinned, the spectrum slims to the bar and the school names: the poles
+   and glosses fold away, and a bottom margin of the height it lost keeps
+   the page below from jumping. Sideways it keeps clear of the corner
+   buttons. */
+.spectrum.is-stuck .spectrum-inner {
+  padding-top: 1rem; padding-bottom: .9rem;
+  padding-left: max(2rem, calc(3.4rem - max(0px, (100vw - 88rem) / 2))); padding-right: max(2rem, calc(3.4rem - max(0px, (100vw - 88rem) / 2)));
+}
+.spectrum.is-stuck .poles, .spectrum.is-stuck .mark span { display: none; }
+.spectrum.is-stuck .bar { height: 6px; margin: 0 0 .7rem; }
+.spectrum.is-stuck .mark { font-size: .95rem; }
+.spectrum.is-stuck { animation: slim-in .35s ease; }
+@keyframes slim-in { from { opacity: .4; } }
+/* The opening: the bar draws out from its middle, then the poles and the
+   schools come in. */
+.bar { transform-origin: 50% 50%; animation: bar-grow 1.3s cubic-bezier(.2, .7, .2, 1) .25s both; }
+@keyframes bar-grow { from { transform: scaleX(0); } }
+.poles span, .mark { animation: rise .7s ease both; }
+.poles span:nth-child(1), .mark:nth-child(1) { animation-delay: .9s; }
+.poles span:nth-child(2), .mark:nth-child(2) { animation-delay: .6s; }
+.poles span:nth-child(3), .mark:nth-child(3) { animation-delay: .9s; }
+@keyframes rise { from { opacity: 0; transform: translateY(6px); } }
+/* The split bars fill from the left as they come into view. */
+.split-bar { clip-path: inset(0 100% 0 0); transition: clip-path 1.2s cubic-bezier(.2, .7, .2, 1); }
+.split-row + .split-row .split-bar { transition-delay: .2s; }
+.split.is-in .split-bar { clip-path: inset(0); }
+/* Hover notes on the buttons: what each does, and its key. */
+.tip {
+  position: absolute; top: calc(100% + .45rem); right: 0; z-index: 30;
+  padding: .3rem .6rem; border-radius: 4px; white-space: nowrap; pointer-events: none;
+  font-family: var(--sans); font-style: normal; font-weight: 500; font-size: .8rem; letter-spacing: .02em; line-height: 1.3; text-transform: none;
+  background: var(--ink); color: var(--bg);
+  opacity: 0; transform: translateY(-2px); transition: opacity .15s ease, transform .15s ease;
+}
+.back .tip { right: auto; left: 0; }
+.view-switch .tip { top: auto; bottom: calc(100% + .45rem); }
+:hover > .tip, :focus-visible > .tip { opacity: 1; transform: none; transition-delay: .35s; }
+@media (hover: none), (max-width: 900px) { .tip { display: none; } }  /* phones: no hover notes */
+@media (prefers-reduced-motion: reduce) {
+  .bar, .poles span, .mark, .spectrum.is-stuck { animation: none; }
+  .split-bar { clip-path: none; transition: none; }
+}
 
 /* The three columns */
 main { max-width: 88rem; margin: 0 auto; padding: 0 2rem 9rem; }
@@ -593,7 +635,33 @@ footer { max-width: 88rem; margin: 0 auto; padding: 2.4rem max(2rem, calc(5rem -
   // Anchors land below the sticky spectrum: its height, measured, sets the
   // scroll margin of every entry and school.
   var spec = document.querySelector('.spectrum');
-  function stick(){ document.documentElement.style.setProperty('--stick', spec.offsetHeight + 'px'); }
+  // Pinned, it slims (see .is-stuck): a marker just above it says when it
+  // has reached the top; the margin keeps the page's length unchanged.
+  (function(){
+    var mark = document.createElement('div'), queued = false;
+    mark.setAttribute('aria-hidden', 'true'); mark.style.height = '1px'; mark.style.marginTop = '-1px';
+    spec.parentNode.insertBefore(mark, spec);
+    function check(){
+      queued = false;
+      var stuck = mark.getBoundingClientRect().top < 0;
+      if (stuck === spec.classList.contains('is-stuck')) return;
+      var full = spec.offsetHeight + (parseFloat(spec.style.marginBottom) || 0);
+      spec.classList.toggle('is-stuck', stuck);
+      spec.style.marginBottom = stuck ? (full - spec.offsetHeight) + 'px' : '';
+    }
+    window.addEventListener('scroll', function(){ if (!queued) { queued = true; requestAnimationFrame(check); } }, { passive: true });
+    window.addEventListener('resize', function(){ spec.classList.remove('is-stuck'); spec.style.marginBottom = ''; check(); });
+    check();
+  })();
+  // Anchors are reached with it pinned, so the slim height is the one measured.
+  function stick(){
+    var was = spec.classList.contains('is-stuck');
+    if (!was) spec.classList.add('is-stuck');
+    var h = spec.offsetHeight;
+    if (!was) spec.classList.remove('is-stuck');
+    if (getComputedStyle(spec).position !== 'sticky') h = 0;
+    document.documentElement.style.setProperty('--stick', h + 'px');
+  }
   stick();
   if (window.ResizeObserver) new ResizeObserver(stick).observe(spec);
   window.addEventListener('resize', stick);
@@ -636,6 +704,43 @@ footer { max-width: 88rem; margin: 0 auto; padding: 2.4rem max(2rem, calc(5rem -
   }
   label();
   btn.addEventListener('click', cycle);
+
+  // The numbers tick up from nought: the four under the title on opening,
+  // those in the split bars as they come into view.
+  var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function tick(el, delay){
+    var to = parseInt(el.textContent, 10); if (!(to > 0) || still) return;
+    el.textContent = '0';
+    setTimeout(function(){
+      var t0 = 0, dur = 900 + to * 25;
+      (function step(now){
+        if (!t0) t0 = now;
+        var k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+        el.textContent = String(Math.round(to * e));
+        if (k < 1) requestAnimationFrame(step);
+      })(performance.now());
+    }, delay || 0);
+  }
+  [].forEach.call(document.querySelectorAll('.stats b'), function(b, k){ tick(b, 300 + k * 120); });
+  (function(){
+    var split = document.getElementById('split');
+    function open(){
+      split.classList.add('is-in');
+      [].forEach.call(split.querySelectorAll('.split-bar span'), function(x, k){ tick(x, 150 + k * 60); });
+    }
+    if (still || !window.IntersectionObserver) return open();
+    var io = new IntersectionObserver(function(es){ if (es[0].isIntersecting) { io.disconnect(); open(); } }, { threshold: .4 });
+    io.observe(split);
+  })();
+
+  // Hover notes: each button's title becomes a note beside it, the key in brackets.
+  ['back', 'theme', 'view-switch'].forEach(function(id){
+    var el = document.getElementById(id);
+    if (!el || !el.title) return;
+    var tip = document.createElement('span');
+    tip.className = 'tip'; tip.setAttribute('aria-hidden', 'true'); tip.textContent = el.title;
+    el.appendChild(tip); el.removeAttribute('title');
+  });
 
   // The L toggle: the dividing lines on and off.
   var lbtn = document.getElementById('lines');

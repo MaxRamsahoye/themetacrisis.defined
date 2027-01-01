@@ -35,24 +35,8 @@ var ORGS = [
 
 var THINKERS = [
   {
-    name: 'Max Ramsahoye',
-    url: 'https://maxramsahoye.github.io/max/',  // the name above the title links here
-    group: 'The Holists',
-    numeralsOnly: true,  // the right menu shows numerals without source titles
-    width: '56rem',      // the column, and the text box of I and II alike
-    box: '56rem',
-    text: '‘The Metacrisis’ is (a conceptual frame for capturing) the <strong>problems</strong> of civilisation considered in totality, the underlying <strong>dynamics</strong> that give rise to them and the narrow set of future <strong>trajectories</strong> ahead. The causal thesis of the metacrisis is that <strong>global crises and catastrophic risks emerge from the prevailing civilisational paradigm:</strong> the interaction of its evolutionary game-theory, political economy and cultural psychology with advanced technology. Whilst the metacrisis has existed in proto-form throughout history, <strong>it is expressed most acutely in our current era of late-stage modernity where it has become existential.</strong>',
-    also: [
-      {
-        source: { title: 'themetacrisis.defined', url: 'https://maxramsahoye.github.io/themetacrisisdefined/', after: '<span class="source-more"><a href="#article">Read the article&nbsp;→</a></span>' },
-        width: '56rem',
-        text: '<a href="https://maxramsahoye.github.io/civilisationtheory/#metacrisis" target="_blank" rel="noopener">The Metacrisis</a> is (a conceptual frame for capturing) civilisation’s total <strong><a href="https://maxramsahoye.github.io/civilisationtheory/#problem-complex" target="_blank" rel="noopener"><i class="nowrap">problem complex</i></a></strong>, the <strong><a href="https://maxramsahoye.github.io/civilisationtheory/#generative-dynamics" target="_blank" rel="noopener"><i class="nowrap">generative dynamics</i></a></strong> that (re)produce it and the <strong><a href="https://maxramsahoye.github.io/civilisationtheory/#attractor-states" target="_blank" rel="noopener"><i class="nowrap">attractor states</i></a></strong> it vectors towards. It marks the terminal phase in the developmental process of the current <strong><a href="https://globalmaximum.substack.com/p/the-life-world-system-on-the-universal" target="_blank" rel="noopener"><span class="nowrap">life-world-system</span></a></strong>, which is now emergently posing an existential risk to humanity. It is a historical period in which the future of civilisation will be determined: exhibiting concurrent tendencies of collapse and catastrophe, dystopia and suffering, protopia and flourishing. The metacrisis results from a <strong><a href="https://maxramsahoye.github.io/civilisationtheory/#scarcity-rivalry-orientation" target="_blank" rel="noopener">fundamental orientation</a></strong> (separate, rivalrous, instrumentalising) operationalised in dominant <strong>institutional structures</strong> (nation-states, market-capitalism, corporations) and enacted in the dominant <strong><a href="https://www.civilizationresearchinstitute.org/research/reality-check/#:~:text=motivated%20by%20power.-,Nature%20of%20Mind%20and%20Moloch,-The%20nature%20of" target="_blank" rel="noopener">second nature of minds</a></strong> (self-preservation, resource-acquisition, power-seeking).'
-      }
-    ],
-    source: { title: 'themetacrisis.defined', url: 'https://maxramsahoye.github.io/themetacrisisdefined/', after: '<span class="source-more"><a href="#article">Read the article&nbsp;→</a></span>' }
-  },
-  {
     name: 'Jonah Wilberg',
+    group: 'The Holists',  // first of the Holists, and the entry that opens the site
     quote: true,
     text: '‘Metacrisis’ has emerged in recent years as a new concept for understanding 21st century global challenges. Probably its most well-known proponent is Daniel Schmachtenberger… On his way of presenting it, the concept refers to <strong>the existence of structural root causes or ‘generator functions’ of the many catastrophic and existential risks that humanity currently faces</strong>. While this framing may be the most widely known, there’s a wide range of other perspectives in recent metacrisis discussions – and this has led to confusion about what is meant by the term. … <strong>recent metacrisis framings fall into two main kinds, depending on whether they emphasise ‘inner’ psychological or cultural factors or ‘outer’ economic or structural dynamics.</strong> (… these two approaches complement each other, rather than being in conflict.)',
     width: '56rem',
@@ -65,6 +49,22 @@ var THINKERS = [
       }
     ],
     source: { title: 'Metacrisis: an Overview—key perspectives to date, and some open questions', short: 'Metacrisis: an Overview', italic: false, url: 'https://thewiderangle.substack.com/p/metacrisis-an-overview', after: ', <i>The Wider Angle</i> (2025)' }
+  },
+  {
+    name: 'Max Ramsahoye',
+    url: 'https://maxramsahoye.github.io/max/',  // the name above the title links here
+    numeralsOnly: true,  // the right menu shows numerals without source titles
+    width: '56rem',      // the column, and the text box of I and II alike
+    box: '56rem',
+    text: '‘The Metacrisis’ is (a conceptual frame for capturing) the <strong>problems</strong> of civilisation considered in totality, the underlying <strong>dynamics</strong> that give rise to them and the narrow set of future <strong>trajectories</strong> ahead. The causal thesis of the metacrisis is that <strong>global crises and catastrophic risks emerge from the prevailing civilisational paradigm:</strong> the interaction of its evolutionary game-theory, political economy and cultural psychology with advanced technology. Whilst the metacrisis has existed in proto-form throughout history, <strong>it is expressed most acutely in our current era of late-stage modernity where it has become existential.</strong>',
+    also: [
+      {
+        source: { title: 'themetacrisis.defined', url: 'https://maxramsahoye.github.io/themetacrisisdefined/', after: '<span class="source-more"><a href="#article">Read the article&nbsp;→</a></span>' },
+        width: '56rem',
+        text: '<a href="https://maxramsahoye.github.io/civilisationtheory/#metacrisis" target="_blank" rel="noopener">The Metacrisis</a> is (a conceptual frame for capturing) civilisation’s total <strong><a href="https://maxramsahoye.github.io/civilisationtheory/#problem-complex" target="_blank" rel="noopener"><i class="nowrap">problem complex</i></a></strong>, the <strong><a href="https://maxramsahoye.github.io/civilisationtheory/#generative-dynamics" target="_blank" rel="noopener"><i class="nowrap">generative dynamics</i></a></strong> that (re)produce it and the <strong><a href="https://maxramsahoye.github.io/civilisationtheory/#attractor-states" target="_blank" rel="noopener"><i class="nowrap">attractor states</i></a></strong> it vectors towards. It marks the terminal phase in the developmental process of the current <strong><a href="https://globalmaximum.substack.com/p/the-life-world-system-on-the-universal" target="_blank" rel="noopener"><span class="nowrap">life-world-system</span></a></strong>, which is now emergently posing an existential risk to humanity. The metacrisis results from a <strong><a href="https://maxramsahoye.github.io/civilisationtheory/#scarcity-rivalry-orientation" target="_blank" rel="noopener">fundamental orientation</a></strong> (separate, rivalrous, instrumentalising) operationalised in dominant <strong>institutional structures</strong> (nation-states, market-capitalism, corporations) and enacted in the dominant <strong><a href="https://www.civilizationresearchinstitute.org/research/reality-check/#:~:text=motivated%20by%20power.-,Nature%20of%20Mind%20and%20Moloch,-The%20nature%20of" target="_blank" rel="noopener">second nature of minds</a></strong> (self-preservation, resource-acquisition, power-seeking).'
+      }
+    ],
+    source: { title: 'themetacrisis.defined', url: 'https://maxramsahoye.github.io/themetacrisisdefined/', after: '<span class="source-more"><a href="#article">Read the article&nbsp;→</a></span>' }
   },
   {
     name: 'Terry Patten',
