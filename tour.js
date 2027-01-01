@@ -83,14 +83,16 @@
     if (skipped && lock) lock.style.pointerEvents = 'none';
   }
 
-  // The pace: every pause and glide is stretched by this much.
-  var SLOW = 1.5;
-  function wait(ms){ return new Promise(function(ok, no){ setTimeout(function(){ stopped ? no(new Stop()) : ok(); }, ms * SLOW); }); }
+  // The pace. Glides are eased and unhurried; a caption stays up for as long
+  // as it takes to read (see read()), so short ones don't drag and long ones
+  // aren't cut off; the pauses between steps are short beats.
+  var GLIDE = 1.25;
+  function wait(ms){ return new Promise(function(ok, no){ setTimeout(function(){ stopped ? no(new Stop()) : ok(); }, ms); }); }
   function place(x, y){ cursor.style.transform = 'translate(' + (x - 3) + 'px,' + (y - 2) + 'px)'; }
   // The cursor glides to a point; pointer moves go to the page on the way, so
   // the menus and the map answer to it as they would to a mouse.
   function move(x, y, ms){
-    ms = (ms || 900) * SLOW;
+    ms = (ms || 900) * GLIDE;
     var x0 = pos.x, y0 = pos.y, t0 = performance.now();
     return new Promise(function(ok, no){
       (function step(now){
@@ -111,7 +113,7 @@
     setTimeout(function(){ cursor.classList.remove('is-pressing'); }, 160);
     setTimeout(function(){ if (r.parentNode) r.parentNode.removeChild(r); }, 700);
     if (node) node.click();
-    return wait(450);
+    return wait(600);
   }
   function light(node, pad){
     if (!node) { spot.classList.remove('is-on'); return; }
@@ -128,13 +130,22 @@
       l = Math.min(l, q.left); t = Math.min(t, q.top); r = Math.max(r, q.right); b = Math.max(b, q.bottom); });
     return { left: l, top: t, width: r - l, height: b - t };
   }
-  var TOTAL = 7;
+  var TOTAL = 7, shown = 0, words = 0;
   function say(n, html){
+    var swap = !!cap.textContent;
     cap.classList.remove('is-on');
-    return wait(cap.textContent ? 250 : 0).then(function(){
+    return wait(swap ? 380 : 0).then(function(){
       cap.innerHTML = '<div>' + html + '</div><div class="tour-meta"><span>Tour · ' + n + ' of ' + TOTAL + '</span><span>Double-click to skip</span></div>';
       cap.classList.add('is-on');
+      shown = performance.now(); words = html.replace(/<[^>]+>/g, ' ').trim().split(/\s+/).length;
     });
+  }
+  // Holds until the caption has been up long enough to read (about 240 words
+  // a minute, and never under 2.6s), counting the time the cursor spent
+  // moving meanwhile; then a beat of `after` ms.
+  function read(after){
+    var need = Math.max(2600, 900 + words * 250), left = need - (performance.now() - shown);
+    return wait(Math.max(0, left) + (after || 0));
   }
   function $(s){ return document.querySelector(s); }
   function hidden(k){ return document.documentElement.classList.contains('hide-' + k); }
@@ -148,51 +159,59 @@
   // The main view, on a first visit: it lands on About the Project.
   function start(){
     var mapBtn = $('#map-toggle'), info = $('#info-toggle');
-    return wait(900)
+    return wait(600)
       .then(function(){ cursor.classList.add('is-on'); return say(1, 'Welcome to <b>themetacrisis.defined</b>. Here is a short tour of the site. It will drive itself: sit back, or double-click anywhere to skip it.'); })
-      .then(function(){ return wait(4200); })
+      .then(function(){ return read(300); })
       .then(function(){ light(rect([$('#supertitle'), $('#definition-panel h1'), $('#definition'), $('#orgs')]), 18); return say(2, 'You have landed on <b>About the Project</b>: what the site is for and where its definitions come from.'); })
-      .then(function(){ return wait(3200); })
-      .then(function(){ light(info, 4); return moveTo(info, 1000); })
-      .then(function(){ return say(2, 'The <b>i</b> beside the title brings you back here at any time (<kbd>I</kbd>).'); })
-      .then(function(){ return wait(3000); })
+      // The cursor heads for the i while the caption is read.
+      .then(function(){ return wait(900); })
+      .then(function(){ return moveTo(info, 1000); })
+      .then(function(){ return read(200); })
+      .then(function(){ light(info, 4); return say(2, 'The <b>i</b> beside the title brings you back here at any time (<kbd>I</kbd>).'); })
+      .then(function(){ return read(); })
       .then(function(){ light(null); return wake('top', 'cue-top'); })
-      .then(function(){ light(mapBtn, 6); return moveTo(mapBtn, 900); })
       .then(function(){
+        light(mapBtn, 6);
         var on = mapBtn.getAttribute('aria-pressed') === 'true';
         return say(3, 'The <b>map</b> behind the page can be switched ' + (on ? 'off and back on' : 'on and back off') + ' (<kbd>M</kbd>).');
       })
-      .then(function(){ return wait(1800); })
+      .then(function(){ return moveTo(mapBtn, 900); })
+      .then(function(){ return wait(500); })
       .then(function(){ return press(mapBtn); })
-      .then(function(){ return wait(2600); })
+      .then(function(){ return wait(2400); })  // long enough to see it fade
       .then(function(){ return press(mapBtn); })
-      .then(function(){ return wait(1400); })
+      .then(function(){ return wait(1200); })
       .then(function(){ light(null); return wake('left', 'cue-left'); })
-      .then(function(){ light($('.thinkers'), 6); return move(centre($('.thinkers')).x + 40, innerHeight * .45, 900); })
-      .then(function(){ return say(4, 'On the left, the <b>names</b>: every theorist, in the three clusters of the Holists, Structuralists and Culturalists.'); })
-      .then(function(){ return wait(3400); })
+      .then(function(){ light($('.thinkers'), 6); return say(4, 'On the left, the <b>names</b>: every theorist, in the three clusters of the Holists, Structuralists and Culturalists.'); })
+      .then(function(){ return move(centre($('.thinkers')).x + 40, innerHeight * .45, 900); })
+      .then(function(){ return read(); })
       .then(function(){
         var jonah = $('.thinker-name[data-name="Jonah Wilberg"]'); jonah = jonah && jonah.closest('button');
         light(jonah, 8);
-        return say(4, 'Select a name to read their definition of the metacrisis in their own words.').then(function(){ return moveTo(jonah, 900); }).then(function(){ return wait(1200); }).then(function(){ return press(jonah); });
+        return say(4, 'Select a name to read their definition of the metacrisis in their own words.')
+          .then(function(){ return moveTo(jonah, 800); })
+          .then(function(){ return read(); })
+          .then(function(){ return press(jonah); });
       })
-      .then(function(){ light(null); return wait(1600); })
-      .then(function(){ return wake('right', 'cue-right'); })
+      .then(function(){ light($('#definition-panel'), 16); return wait(1800); })  // a moment on the new page
+      .then(function(){ light(null); return wake('right', 'cue-right'); })
       .then(function(){
         var list = $('#version-list'); light(list, 12);
-        return moveTo(list, 900).then(function(){ return say(5, 'On the right, a theorist’s further <b>definitions</b>. They take turns, or pick a numeral to hold one.'); });
+        return say(5, 'On the right, a theorist’s further <b>definitions</b>. They take turns, or pick a numeral to hold one.')
+          .then(function(){ return moveTo(list, 900); });
       })
-      .then(function(){ return wait(3200); })
+      .then(function(){ return read(); })
       .then(function(){
         var two = document.querySelectorAll('#version-list button')[1];
         light(two, 8);
-        return moveTo(two, 700).then(function(){ return wait(700); }).then(function(){ return press(two); });
+        return moveTo(two, 600).then(function(){ return wait(400); }).then(function(){ return press(two); });
       })
-      .then(function(){ light($('#definition-panel'), 16); return wait(3400); })
+      .then(function(){ light($('#definition-panel'), 16); return wait(2600); })
       .then(function(){
         var sw = $('#view-switch'); light(sw, 6);
-        return moveTo(sw, 1100).then(function(){ return say(6, 'The <b>alternative view</b> sets every definition side by side, in its cluster (<kbd>V</kbd>).'); })
-          .then(function(){ return wait(2800); })
+        return say(6, 'The <b>alternative view</b> sets every definition side by side, in its cluster (<kbd>V</kbd>).')
+          .then(function(){ return moveTo(sw, 1000); })
+          .then(function(){ return read(); })
           // To the alternative view's own address, at its top (not the theorist's place in it).
           .then(function(){ set('sessionStorage', STAGE, 'alt'); return press(null); })
           .then(function(){ location.href = sw.getAttribute('href'); });
@@ -201,25 +220,41 @@
 
   // The alternative view: a look round, then back.
   function alt(){
-    return wait(1600)
-      .then(function(){ window.scrollTo({ top: 0, behavior: 'smooth' }); return wait(1100); })
+    function stick(){ return parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--stick')) || 72; }
+    return wait(1000)
+      .then(function(){ window.scrollTo({ top: 0, behavior: 'smooth' }); return wait(700); })
       .then(function(){ cursor.classList.add('is-on'); light($('.spectrum-inner'), 4); return say(6, 'Here the three clusters sit along a <b>spectrum</b>, from the external (structures) to the internal (consciousness).'); })
       .then(function(){ return move(innerWidth / 2, centre($('.bar')).y, 1000); })
-      .then(function(){ return wait(3600); })
+      .then(function(){ return read(200); })
+      // Down to the definitions: the clusters' columns, every quotation open.
+      .then(function(){
+        light(null);
+        var first = $('.entry') || $('#schools');
+        window.scrollTo({ top: first.getBoundingClientRect().top + scrollY - stick() - 32, behavior: 'smooth' });
+        return wait(1700);
+      })
+      .then(function(){
+        var sc = $('#schools').getBoundingClientRect(), top = stick() + 16;
+        light({ left: sc.left, top: top, width: sc.width, height: innerHeight - top - 24 }, 8);
+        return say(6, 'Further down, every definition sits open in its cluster’s <b>column</b>, quoted in full with its source; a theorist’s others are under the numerals.');
+      })
+      .then(function(){ var q = $('.entry .tabs') || $('.entry .def'); return q ? moveTo(q, 1000) : null; })
+      .then(function(){ return read(300); })
       .then(function(){
         var sw = $('#view-switch'); light(sw, 6);
-        return moveTo(sw, 1100).then(function(){ return say(7, 'And back to the <b>single-definition view</b> (<kbd>V</kbd>).'); })
-          .then(function(){ return wait(2400); })
+        return say(7, 'And back to the <b>single-definition view</b> (<kbd>V</kbd>).')
+          .then(function(){ return moveTo(sw, 1000); })
+          .then(function(){ return read(); })
           .then(function(){ set('sessionStorage', STAGE, 'back'); return press(sw); });
       });
   }
 
   // Back on the main view: the close.
   function finish(){
-    return wait(1400)
+    return wait(900)
       .then(function(){ cursor.classList.add('is-on'); return say(7, 'That’s the tour. The site is yours: <b>T</b> changes the theme, and the icons top right show their keys on hover.'); })
       .then(function(){ return move(innerWidth - 80, 40, 1200); })
-      .then(function(){ return wait(4000); })
+      .then(function(){ return read(400); })
       .then(function(){ end(false); });
   }
 
