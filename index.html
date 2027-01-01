@@ -1201,6 +1201,23 @@ h1 { font-weight: 700; line-height: 1.02; letter-spacing: -.005em; font-size: cl
   }
 }
 .layout { z-index: 1; }
+/* Desktop: About the Project starts where a theorist's definition of
+   middling length starts (those are centred in the window), rather than
+   at the top; it may run on below the fold. */
+@media (min-width: 901px) {
+  .layout.is-about { align-items: start; }
+  .layout.is-about main { padding-top: max(0px, calc(50vh - 20rem + 4px)); }
+}
+/* Desktop: the masthead (quote, wordmark, credit) stays put as a long page
+   scrolls, over a band that fades the text passing beneath it. */
+@media (min-width: 901px) {
+  .masthead { position: fixed; }
+  body.is-reading::before {
+    content: ""; position: fixed; left: 0; right: 0; top: 0; height: 8.5rem; z-index: 2; pointer-events: none;
+    background: linear-gradient(to bottom, var(--bg) 0, var(--bg) 60%, color-mix(in srgb, var(--bg) 0%, transparent) 100%);
+  }
+  body.is-reading .masthead { z-index: 3; }
+}
 /* The masthead and the epigraph stay above the layout, which now has a
    stacking level of its own over the topography. */
 .masthead, .epigraph { z-index: 2; }
@@ -1841,7 +1858,8 @@ var ARTICLE = {
       if (e.page) layout.classList.remove('nav-awake');
       if (i === about) countUp();
       if (i !== about) pickOrg(-1);
-      panel.classList.toggle('is-quote', i !== home || !!e.quote);  // the opening entry too, when it is a quotation
+      panel.classList.toggle('is-quote', i !== home || !!e.quote);
+      layout.classList.toggle('is-about', i === about);  // the opening entry too, when it is a quotation
       // On phones the menu sits below the definition: after a pick from it,
       // bring the start of the new definition back into view.
       if (!instant && panel.getBoundingClientRect().top < 0) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -2054,10 +2072,8 @@ var ARTICLE = {
   });
 
   var first = fromHash();
-  // A first visit (no address given) lands on About the Project.
-  var visited = null;
-  try { visited = localStorage.getItem('site-visited'); localStorage.setItem('site-visited', '1'); } catch (e) { visited = '1'; }
-  if (!visited && !location.hash) first = about;
+  // With no address given, the site opens on About the Project.
+  if (!location.hash) first = about;
   show(first, true, true, hashVersion);
 })();
 
