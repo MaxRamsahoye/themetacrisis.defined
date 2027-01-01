@@ -1071,6 +1071,7 @@ html.menus-auto.hide-right:has(.versions:not(.is-empty)) #cue-right { opacity: 1
    the middle level, then everything else fades in. */
 html.intro-map body > *:not(#topo) { visibility: hidden; }
 html.intro-map:not(.no-map) #topo { animation: intro-fade 1s ease; }
+html.intro-map #topo { --veil: 0; }
 html.intro-rest body > *:not(#topo):not(#loader) { animation: intro-fade 1s ease; }
 @keyframes intro-fade { from { opacity: 0; } }
 
@@ -1168,11 +1169,18 @@ h1 { font-weight: 700; line-height: 1.02; letter-spacing: -.005em; font-size: cl
 
 /* The drifting topography behind the page, fading to a whisper behind the
    definition. */
+/* The veil (0 to 1) is how far the lines fade behind the menus and the
+   text: none through the opening, when the map is alone, and in with the
+   text. Registered, so the masks can transition. */
+@property --veil { syntax: '<number>'; inherits: true; initial-value: 1; }
 #topo {
   position: fixed; inset: 0; z-index: 0; pointer-events: none;
-  transition: opacity .6s ease;
-  --side-fade: linear-gradient(to right, rgba(0,0,0,.3) 0, rgba(0,0,0,.3) 13rem, #000 19rem, #000 calc(100% - 19rem), rgba(0,0,0,.3) calc(100% - 13rem), rgba(0,0,0,.3) 100%);
-  --mid-fade: radial-gradient(ellipse 36% 40% at 50% 52%, rgba(0,0,0,.1) 0, rgba(0,0,0,.1) 55%, #000 100%);
+  --veil: 1;
+  transition: opacity .6s ease, --veil 1.4s ease;
+  --side: calc(1 - .7 * var(--veil));
+  --mid: calc(1 - .9 * var(--veil));
+  --side-fade: linear-gradient(to right, rgba(0,0,0,var(--side)) 0, rgba(0,0,0,var(--side)) 13rem, #000 19rem, #000 calc(100% - 19rem), rgba(0,0,0,var(--side)) calc(100% - 13rem), rgba(0,0,0,var(--side)) 100%);
+  --mid-fade: radial-gradient(ellipse 36% 40% at 50% 52%, rgba(0,0,0,var(--mid)) 0, rgba(0,0,0,var(--mid)) 55%, #000 100%);
   -webkit-mask-image: var(--side-fade), var(--mid-fade);
   -webkit-mask-composite: source-in;
   mask-image: var(--side-fade), var(--mid-fade);
@@ -1183,8 +1191,8 @@ h1 { font-weight: 700; line-height: 1.02; letter-spacing: -.005em; font-size: cl
    whisper down the whole text column instead of around one definition. */
 @media (min-width: 901px) {
   body.is-reading #topo {
-    -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(50% - 41rem), rgba(0,0,0,.1) calc(50% - 34rem), rgba(0,0,0,.1) calc(50% + 34rem), #000 calc(50% + 41rem));
-    mask-image: linear-gradient(to right, #000 0, #000 calc(50% - 41rem), rgba(0,0,0,.1) calc(50% - 34rem), rgba(0,0,0,.1) calc(50% + 34rem), #000 calc(50% + 41rem));
+    -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(50% - 41rem), rgba(0,0,0,var(--mid)) calc(50% - 34rem), rgba(0,0,0,var(--mid)) calc(50% + 34rem), #000 calc(50% + 41rem));
+    mask-image: linear-gradient(to right, #000 0, #000 calc(50% - 41rem), rgba(0,0,0,var(--mid)) calc(50% - 34rem), rgba(0,0,0,var(--mid)) calc(50% + 34rem), #000 calc(50% + 41rem));
   }
 }
 .layout { z-index: 1; }
@@ -1192,7 +1200,7 @@ h1 { font-weight: 700; line-height: 1.02; letter-spacing: -.005em; font-size: cl
    stacking level of its own over the topography. */
 .masthead, .epigraph { z-index: 2; }
 @media (max-width: 900px) {
-  #topo { opacity: .55; -webkit-mask-composite: source-over; mask-composite: add; -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 12%, rgba(0,0,0,.25) 30%, rgba(0,0,0,.25) 100%); mask-image: linear-gradient(to bottom, #000 0, #000 12%, rgba(0,0,0,.25) 30%, rgba(0,0,0,.25) 100%); }
+  #topo { --low: calc(1 - .75 * var(--veil)); opacity: .55; -webkit-mask-composite: source-over; mask-composite: add; -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 12%, rgba(0,0,0,var(--low)) 30%, rgba(0,0,0,var(--low)) 100%); mask-image: linear-gradient(to bottom, #000 0, #000 12%, rgba(0,0,0,var(--low)) 30%, rgba(0,0,0,var(--low)) 100%); }
 }
 @media (prefers-reduced-motion: reduce) { .pressed svg, .pressed::after { animation: none; } }
 </style>
@@ -1828,7 +1836,7 @@ var ARTICLE = {
       if (e.page) layout.classList.remove('nav-awake');
       if (i === about) countUp();
       if (i !== about) pickOrg(-1);
-      panel.classList.toggle('is-quote', i !== home);
+      panel.classList.toggle('is-quote', i !== home || !!e.quote);  // the opening entry too, when it is a quotation
       // On phones the menu sits below the definition: after a pick from it,
       // bring the start of the new definition back into view.
       if (!instant && panel.getBoundingClientRect().top < 0) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });

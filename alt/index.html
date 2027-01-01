@@ -148,10 +148,21 @@ header.hero {
 }
 .poles span:last-child { text-align: right; }
 .pole-mid { color: var(--mid); text-align: center; }
+/* The bar's colours drift: the violet middle sways left and right, and a
+   sheen passes along it. */
+@property --flow { syntax: '<percentage>'; inherits: false; initial-value: 50%; }
 .bar {
-  position: relative; height: 10px; margin: 1.2rem 0 1.5rem; border-radius: 5px;
-  background: linear-gradient(to right, var(--ext), var(--mid) 50%, var(--inn));
+  position: relative; height: 10px; margin: 1.2rem 0 1.5rem; border-radius: 5px; overflow: hidden;
+  background: linear-gradient(to right, var(--ext), var(--mid) var(--flow), var(--inn));
 }
+.bar::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(100deg, transparent 0, transparent 40%, rgba(255,255,255,.5) 50%, transparent 60%, transparent 100%);
+  background-size: 300% 100%; background-position: 100% 0;
+  animation: bar-sheen 7s ease-in-out 1.8s infinite;
+}
+@keyframes bar-flow { 0% { --flow: 36%; } 100% { --flow: 64%; } }
+@keyframes bar-sheen { 0% { background-position: 100% 0; } 45%, 100% { background-position: 0 0; } }
 .marks { display: grid; grid-template-columns: repeat(3, 1fr); }
 .mark {
   font: inherit; background: none; border: 0; padding: 0; cursor: pointer; color: var(--ink);
@@ -165,18 +176,27 @@ header.hero {
    and glosses fold away, and a bottom margin of the height it lost keeps
    the page below from jumping. Sideways it keeps clear of the corner
    buttons. */
+/* The slimming is eased: every change runs on one curve and one length,
+   the bottom margin included, so the page below stays still as it goes.
+   The poles and glosses fold to nothing from their measured heights. */
+.spectrum { --ease: .5s cubic-bezier(.4, 0, .2, 1); transition: margin-bottom var(--ease); }
+.spectrum-inner { transition: padding var(--ease); }
+.poles { overflow: hidden; max-height: var(--poles-h, none); transition: max-height var(--ease), opacity var(--ease); }
+.mark span { overflow: hidden; max-height: var(--gloss-h, none); transition: max-height var(--ease), margin var(--ease), opacity var(--ease); }
+.bar { transition: height var(--ease), margin var(--ease); }
+.mark { transition: font-size var(--ease), color .2s ease; }
 .spectrum.is-stuck .spectrum-inner {
   padding-top: 1rem; padding-bottom: .9rem;
   padding-left: max(2rem, calc(3.4rem - max(0px, (100vw - 88rem) / 2))); padding-right: max(2rem, calc(3.4rem - max(0px, (100vw - 88rem) / 2)));
 }
-.spectrum.is-stuck .poles, .spectrum.is-stuck .mark span { display: none; }
+.spectrum.is-stuck .poles { max-height: 0; opacity: 0; }
+.spectrum.is-stuck .mark span { max-height: 0; margin-top: 0; opacity: 0; }
 .spectrum.is-stuck .bar { height: 6px; margin: 0 0 .7rem; }
 .spectrum.is-stuck .mark { font-size: .95rem; }
-.spectrum.is-stuck { animation: slim-in .35s ease; }
-@keyframes slim-in { from { opacity: .4; } }
+.spectrum.is-measuring, .spectrum.is-measuring * { transition: none !important; }
 /* The opening: the bar draws out from its middle, then the poles and the
    schools come in. */
-.bar { transform-origin: 50% 50%; animation: bar-grow 1.3s cubic-bezier(.2, .7, .2, 1) .25s both; }
+.bar { transform-origin: 50% 50%; animation: bar-grow 1.3s cubic-bezier(.2, .7, .2, 1) .25s both, bar-flow 9s ease-in-out 1.6s infinite alternate; }
 @keyframes bar-grow { from { transform: scaleX(0); } }
 .poles span, .mark { animation: rise .7s ease both; }
 .poles span:nth-child(1), .mark:nth-child(1) { animation-delay: .9s; }
@@ -200,7 +220,8 @@ header.hero {
 :hover > .tip, :focus-visible > .tip { opacity: 1; transform: none; transition-delay: .35s; }
 @media (hover: none), (max-width: 900px) { .tip { display: none; } }  /* phones: no hover notes */
 @media (prefers-reduced-motion: reduce) {
-  .bar, .poles span, .mark, .spectrum.is-stuck { animation: none; }
+  .bar, .bar::after, .poles span, .mark { animation: none; }
+  .spectrum, .spectrum * { transition: none !important; }
   .split-bar { clip-path: none; transition: none; }
 }
 
@@ -634,7 +655,26 @@ footer { max-width: 88rem; margin: 0 auto; padding: 2.4rem max(2rem, calc(5rem -
 
   // Anchors land below the sticky spectrum: its height, measured, sets the
   // scroll margin of every entry and school.
-  var spec = document.querySelector('.spectrum');
+  var spec = document.querySelector('.spectrum'), lost = 0;
+  function measure(){
+    var was = spec.classList.contains('is-stuck'), poles = spec.querySelector('.poles'), gloss = spec.querySelector('.mark span');
+    spec.classList.add('is-measuring');
+    spec.classList.remove('is-stuck');
+    spec.style.removeProperty('--poles-h'); spec.style.removeProperty('--gloss-h');
+    spec.style.setProperty('--poles-h', poles.scrollHeight + 'px');
+    if (gloss) spec.style.setProperty('--gloss-h', gloss.scrollHeight + 'px');
+    var full = spec.offsetHeight;
+    spec.classList.add('is-stuck');
+    var slim = spec.offsetHeight;
+    lost = full - slim;
+    spec.classList.toggle('is-stuck', was);
+    spec.style.marginBottom = was ? lost + 'px' : '0px';
+    void spec.offsetHeight;
+    spec.classList.remove('is-measuring');
+    document.documentElement.style.setProperty('--stick', (getComputedStyle(spec).position === 'sticky' ? slim : 0) + 'px');
+  }
+  measure();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
   // Pinned, it slims (see .is-stuck): a marker just above it says when it
   // has reached the top; the margin keeps the page's length unchanged.
   (function(){
@@ -645,26 +685,16 @@ footer { max-width: 88rem; margin: 0 auto; padding: 2.4rem max(2rem, calc(5rem -
       queued = false;
       var stuck = mark.getBoundingClientRect().top < 0;
       if (stuck === spec.classList.contains('is-stuck')) return;
-      var full = spec.offsetHeight + (parseFloat(spec.style.marginBottom) || 0);
       spec.classList.toggle('is-stuck', stuck);
-      spec.style.marginBottom = stuck ? (full - spec.offsetHeight) + 'px' : '';
+      spec.style.marginBottom = stuck ? lost + 'px' : '0px';
     }
     window.addEventListener('scroll', function(){ if (!queued) { queued = true; requestAnimationFrame(check); } }, { passive: true });
-    window.addEventListener('resize', function(){ spec.classList.remove('is-stuck'); spec.style.marginBottom = ''; check(); });
+    window.addEventListener('resize', function(){ measure(); check(); });
     check();
   })();
-  // Anchors are reached with it pinned, so the slim height is the one measured.
-  function stick(){
-    var was = spec.classList.contains('is-stuck');
-    if (!was) spec.classList.add('is-stuck');
-    var h = spec.offsetHeight;
-    if (!was) spec.classList.remove('is-stuck');
-    if (getComputedStyle(spec).position !== 'sticky') h = 0;
-    document.documentElement.style.setProperty('--stick', h + 'px');
-  }
-  stick();
-  if (window.ResizeObserver) new ResizeObserver(stick).observe(spec);
-  window.addEventListener('resize', stick);
+  // Its two heights, measured with the easing held off: full, and slim
+  // (lost is the difference, taken up by the bottom margin when pinned).
+  // Anchors are reached with it pinned, so the slim height sets --stick.
 
   // Links to a theorist or school scroll to it and flash it briefly.
   function go(id){
