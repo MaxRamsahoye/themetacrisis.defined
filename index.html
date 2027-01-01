@@ -2041,6 +2041,10 @@ var ARTICLE = {
   });
 
   var first = fromHash();
+  // A first visit (no address given) lands on About the Project.
+  var visited = null;
+  try { visited = localStorage.getItem('site-visited'); localStorage.setItem('site-visited', '1'); } catch (e) { visited = '1'; }
+  if (!visited && !location.hash) first = about;
   show(first, true, true, hashVersion);
 })();
 
@@ -2526,5 +2530,6 @@ document.getElementById('view-switch').addEventListener('click', function(e){
   size(); start();
 })();
 </script>
+<script src="tour.js"></script>
 </body>
 </html>
