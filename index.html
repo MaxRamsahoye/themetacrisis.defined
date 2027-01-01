@@ -63,6 +63,11 @@ function setFavicon(theme){
   // dominoes script).
   document.documentElement.classList.add('intro-map');
   document.documentElement.classList.add('plain-links');
+  // ?tour in the address replays a first visit: About the Project, then the tour.
+  if (/[?&]tour\b/.test(location.search)) {
+    try { localStorage.removeItem('site-visited'); localStorage.removeItem('site-toured'); sessionStorage.removeItem('site-tour-stage'); } catch (e) {}
+    history.replaceState(null, '', location.pathname + location.hash);
+  }
   // Text left-aligned unless centred was chosen (the L switch).
   document.documentElement.classList.add('left-text');
   // The map is off unless switched on: off, it shows only through the
@@ -2253,7 +2258,7 @@ function Chain(row){
     // The map off: it stays through the landing, then fades slowly away.
     if (root.classList.contains('map-intro')) setTimeout(function(){
       if (window.topoOutro) window.topoOutro();
-    }, still ? 0 : 2200);
+    }, still ? 0 : 1200);
   }
   // A click or key skips it.
   document.addEventListener('pointerdown', finish, { once: true });

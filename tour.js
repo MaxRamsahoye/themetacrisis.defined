@@ -83,12 +83,14 @@
     if (skipped && lock) lock.style.pointerEvents = 'none';
   }
 
-  function wait(ms){ return new Promise(function(ok, no){ setTimeout(function(){ stopped ? no(new Stop()) : ok(); }, ms); }); }
+  // The pace: every pause and glide is stretched by this much.
+  var SLOW = 1.5;
+  function wait(ms){ return new Promise(function(ok, no){ setTimeout(function(){ stopped ? no(new Stop()) : ok(); }, ms * SLOW); }); }
   function place(x, y){ cursor.style.transform = 'translate(' + (x - 3) + 'px,' + (y - 2) + 'px)'; }
   // The cursor glides to a point; pointer moves go to the page on the way, so
   // the menus and the map answer to it as they would to a mouse.
   function move(x, y, ms){
-    ms = ms || 900;
+    ms = (ms || 900) * SLOW;
     var x0 = pos.x, y0 = pos.y, t0 = performance.now();
     return new Promise(function(ok, no){
       (function step(now){
@@ -191,7 +193,9 @@
         var sw = $('#view-switch'); light(sw, 6);
         return moveTo(sw, 1100).then(function(){ return say(6, 'The <b>alternative view</b> sets every definition side by side, in its cluster (<kbd>V</kbd>).'); })
           .then(function(){ return wait(2800); })
-          .then(function(){ set('sessionStorage', STAGE, 'alt'); return press(sw); });
+          // To the alternative view's own address, at its top (not the theorist's place in it).
+          .then(function(){ set('sessionStorage', STAGE, 'alt'); return press(null); })
+          .then(function(){ location.href = sw.getAttribute('href'); });
       });
   }
 
