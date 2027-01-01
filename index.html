@@ -191,10 +191,10 @@ function setFavicon(theme){
 :root[data-theme="red"] { --accent: #ffb3bf; --link-underline: #d98a98; }
 :root { --hl: color-mix(in srgb, var(--accent) 22%, var(--bg)); }
 /* The secondary accent: the alternative view's crimson, on the quotation
-   marks, the selected name's dash, and links. */
+   marks, the selected name's dash, and links: now the accent itself, so
+   the links' hover and underlines follow the accent switch too. */
 :root { --accent2: var(--accent); }
-:root[data-theme="light"] { --accent2: #B0102E; --link-underline: #B0102E; }
-:root[data-theme="black"] { --accent2: #E8364F; --link-underline: #E8364F; }
+:root[data-theme="light"], :root[data-theme="black"] { --accent2: var(--accent); --link-underline: var(--accent); }  /* with the accent switch */
 :root { --link-hover: var(--accent2); }
 /* The underline switch (U), off by default: the links go back to grey underlines that
    darken to the ink under the pointer. */
@@ -2383,7 +2383,14 @@ function Chain(row){
   document.addEventListener('focusin', function(e){
     NAMES.forEach(function(k){ if (e.target.closest && e.target.closest(BOX[k]) && e.target.matches(':focus-visible')) show(k); });
   });
-  function start(){ root.classList.toggle('menus-auto', enabled()); if (enabled()) NAMES.forEach(function(k){ if (!state[k]) later(k); }); }
+  // On opening the controls (top right) start folded behind the settings
+  // icon; the names and the numerals show, then fade as usual.
+  function start(){
+    root.classList.toggle('menus-auto', enabled());
+    if (!enabled()) return;
+    if (!state.top && !focusIn('top')) root.classList.add('hide-top');
+    NAMES.forEach(function(k){ if (k !== 'top' && !state[k]) later(k); });
+  }
   // Choosing a theorist brings up the right menu (their definitions), which
   // fades again 3s later unless the pointer is there.
   function wakeRight(){ if (!enabled()) return; show('right'); if (!state.right) later('right'); }
