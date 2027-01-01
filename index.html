@@ -1004,8 +1004,8 @@ html.map-outro #topo { transition: opacity 2.4s ease, visibility 0s linear 2.4s;
 /* The menus fade (desktop, with a pointer): the names (left), the numerals
    (right) and the icons (top right) each fade 3s after the page opens and
    3s after the pointer leaves their part of the screen, leaving an arrow at
-   each side and a hamburger at the top right. Moving into that part of the
-   screen (or clicking its arrow or hamburger) brings the menu back. */
+   each side and a settings icon at the top right (the theme switch stays). Moving into that part of the
+   screen (or clicking its arrow or the settings icon) brings the menu back. */
 .menu-cue {
   position: fixed; z-index: 11; width: 2.5rem; height: 2.5rem;
   display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%;
@@ -1020,16 +1020,17 @@ html.map-outro #topo { transition: opacity 2.4s ease, visibility 0s linear 2.4s;
 #cue-left svg, #cue-right svg, #cue-top svg { width: 1.44rem; height: 1.44rem; }  /* 1.25x the other icons' */
 #cue-left { left: 1rem; top: 50%; transform: translateY(-50%); }
 #cue-right { right: 1rem; top: 50%; transform: translateY(-50%); }
-#cue-top { right: 1.25rem; top: 1.25rem; }
+#cue-top { right: 3.75rem; top: 1.25rem; }  /* left of the theme switch, which stays */
+#cue-top svg circle { fill: var(--bg); }
 .thinkers, .versions, .theme-toggle, .info-toggle, .map-toggle, .ul-toggle, .align-toggle, .dominoes-toggle, .article-toggle, .view-switch { transition: opacity .6s ease, color .2s ease; }
 html.menus-auto .layout.is-article .thinkers { opacity: 1; }
 html.menus-auto.hide-left .layout .thinkers,
 html.menus-auto.hide-right .layout .versions,
-html.menus-auto.hide-top .theme-toggle,
 html.menus-auto.hide-top .map-toggle, html.menus-auto.hide-top .dominoes-toggle, html.menus-auto.hide-top .ul-toggle, html.menus-auto.hide-top .align-toggle,
 html.menus-auto.hide-top .article-toggle { opacity: 0; pointer-events: none; }
 html.menus-auto.hide-left #cue-left,
 html.menus-auto.hide-top #cue-top { opacity: 1; pointer-events: auto; }
+html.waking-top .map-toggle, html.waking-top .ul-toggle, html.waking-top .align-toggle, html.waking-top .article-toggle { pointer-events: none; }
 html.menus-auto.hide-right:has(.versions:not(.is-empty)) #cue-right { opacity: 1; pointer-events: auto; }
 
 /* The cycling clock above the numerals: the ring fills (and the hand turns)
@@ -1261,7 +1262,7 @@ h1 { font-weight: 700; line-height: 1.02; letter-spacing: -.005em; font-size: cl
 <button class="article-toggle" id="article-toggle" type="button" aria-label="Article: What is the Metacrisis and What Should it Be?" aria-pressed="false" aria-keyshortcuts="A" title="Article (A)">
   <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M26 10 H61 L76 25 V90 H26 Z"/><path d="M61 10 V25 H76"/><line x1="37" y1="44" x2="65" y2="44"/><line x1="37" y1="56" x2="65" y2="56"/><line x1="37" y1="68" x2="65" y2="68"/><line x1="37" y1="80" x2="54" y2="80"/></svg>
 </button>
-<button class="menu-cue" id="cue-top" type="button" aria-label="Show the menu" title="Menu"><svg viewBox="0 0 100 100" aria-hidden="true"><line x1="14" y1="28" x2="86" y2="28"/><line x1="14" y1="50" x2="86" y2="50"/><line x1="14" y1="72" x2="86" y2="72"/></svg></button>
+<button class="menu-cue" id="cue-top" type="button" aria-label="Show the display settings" title="Display settings"><svg viewBox="0 0 100 100" aria-hidden="true"><line x1="10" y1="24" x2="90" y2="24"/><line x1="10" y1="50" x2="90" y2="50"/><line x1="10" y1="76" x2="90" y2="76"/><circle cx="34" cy="24" r="9"/><circle cx="66" cy="50" r="9"/><circle cx="44" cy="76" r="9"/></svg></button>
 <button class="menu-cue" id="cue-left" type="button" aria-label="Show the names" title="Names"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M38 20 L68 50 L38 80"/></svg></button>
 <button class="menu-cue" id="cue-right" type="button" aria-label="Show the definitions" title="Definitions"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M62 20 L32 50 L62 80"/></svg></button>
 <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Change theme (black, white)" aria-keyshortcuts="T" title="Change theme (T)">
@@ -2309,7 +2310,17 @@ function Chain(row){
   var NAMES = ['left', 'right', 'top'];
   var ready = false;
   function enabled(){ return !!(mq && mq.matches); }
-  function show(k){ clearTimeout(timers[k]); root.classList.remove('hide-' + k); }
+  // As the top icons come back they ignore clicks for a moment, so a click
+  // aimed at the settings icon does not land on the switch in its place.
+  var wakeT;
+  function show(k){
+    clearTimeout(timers[k]);
+    if (k === 'top' && root.classList.contains('hide-top')) {
+      root.classList.add('waking-top'); clearTimeout(wakeT);
+      wakeT = setTimeout(function(){ root.classList.remove('waking-top'); }, 450);
+    }
+    root.classList.remove('hide-' + k);
+  }
   function later(k){
     clearTimeout(timers[k]);
     timers[k] = setTimeout(function(){
