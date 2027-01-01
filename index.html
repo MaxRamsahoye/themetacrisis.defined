@@ -70,6 +70,8 @@ function setFavicon(theme){
   }
   // Text left-aligned unless centred was chosen (the L switch).
   document.documentElement.classList.add('left-text');
+  // The accent: crimson unless green/yellow was chosen (the C switch).
+  document.documentElement.classList.add('red-accent');
   // The map is off unless switched on: off, it shows only through the
   // opening and fades away once the page has come in (map-intro).
   var mapOn = false;
@@ -77,7 +79,7 @@ function setFavicon(theme){
     mapOn = localStorage.getItem('site-map') === 'on';
     if (localStorage.getItem('site-underlines') === 'colour') document.documentElement.classList.remove('plain-links');
     if (localStorage.getItem('site-align') === 'centre') document.documentElement.classList.remove('left-text');
-    if (localStorage.getItem('site-accent') === 'red') document.documentElement.classList.add('red-accent');
+    if (localStorage.getItem('site-accent') === 'default') document.documentElement.classList.remove('red-accent');
   } catch (e) {}
   if (!mapOn) document.documentElement.classList.add('map-intro');
 })();
@@ -180,7 +182,9 @@ function setFavicon(theme){
    for highlights. */
 :root[data-theme="light"] { --accent: #16a34a; --link-underline: #9a988e; }
 :root[data-theme="dark"], :root[data-theme="black"] { --accent: #d9b45a; --link-underline: #6d6b64; }
-/* The accent switch (C): green on white and yellow on black, or the crimson on both. */
+/* The accent switch (C): crimson on both (the default), or green on white
+   and yellow on black. It colours the hover effects, the menus' lines for
+   the open entry and the quotation marks. */
 :root.red-accent[data-theme="light"] { --accent: #B0102E; }
 :root.red-accent[data-theme="black"] { --accent: #E8364F; }
 :root[data-theme="midnight"] { --accent: #8cc4f5; --link-underline: #5d6a8a; }
@@ -989,7 +993,7 @@ html.map-outro #topo { transition: opacity 2.4s ease, visibility 0s linear 2.4s;
 .masthead .epigraph {
   position: static; top: auto; left: auto; right: auto; transform: none;
   width: max-content;
-  margin: 0 0 .2rem; padding: 0;
+  margin: 0 0 .6rem; padding: 0;  /* more room above the wordmark */
   font-size: min(1.05rem, calc((100vw - 2.6rem) / 24.5)); line-height: 1.4;
   white-space: nowrap; text-align: left;
 }
@@ -997,17 +1001,14 @@ html.map-outro #topo { transition: opacity 2.4s ease, visibility 0s linear 2.4s;
 .masthead .epigraph .qm-open { margin-right: .12em; }
 /* The menus start below the taller masthead. */
 @media (min-width: 901px) {
-  .thinkers { padding-top: 8.25rem; }
-}
-@media (min-width: 901px) and (max-height: 880px) {
-  .thinkers { padding-top: 8.25rem; }
+  .thinkers { padding-top: 9.25rem; }  /* below the taller masthead */
 }
 /* Phones: the masthead drops below the row of icons, so the wordmark (and
    the quote above it) can take the full width. */
 @media (max-width: 900px) {
   .masthead { top: 4.25rem; }
   .no-article .wordmark { font-size: clamp(.95rem, calc((100vw - 5.25rem) / 10), 2rem); }
-  .layout { padding-top: 13rem; }
+  .layout { padding-top: 14rem; }
 }
 
 /* The menus fade (desktop, with a pointer): the names (left), the numerals
@@ -1115,11 +1116,11 @@ html.intro-rest body > *:not(#topo):not(#loader) { animation: intro-fade 1s ease
 /* ---------- v.3: the look of v.2 ---------- */
 /* Interface labels in IBM Plex, as on the Map: the credit, the path above each
    definition, the numerals' titles, the About entry's labels. */
-.credit { margin-top: .3rem; font-family: var(--sans); font-size: .95rem; font-weight: 500; letter-spacing: .02em; color: var(--ink); }
+.credit { margin-top: .75rem; font-family: var(--sans); font-size: .95rem; font-weight: 500; letter-spacing: .02em; color: var(--ink); }
 .credit a { text-decoration-color: var(--link-underline); text-underline-offset: 3px; }
 .credit a:hover { color: var(--ink); }
 .epigraph { color: var(--ink); }
-.epigraph .qm, .qm { color: var(--accent2); }
+.epigraph .qm, .qm { color: var(--accent); }  /* with the accent switch */
 .wordmark { font-weight: 600; }
 
 /* The path: the theorist's group, then the theorist (linked to their own
@@ -1153,13 +1154,13 @@ h1 { font-weight: 700; line-height: 1.02; letter-spacing: -.005em; font-size: cl
 /* The menus: names in grey, the current one in ink, its tick in the accent. */
 .thinker { color: var(--ink); }
 .thinker:hover, .thinker[aria-pressed="true"] { color: var(--ink); }
-.thinker[aria-pressed="true"]::after { background: var(--accent2); }
+.thinker[aria-pressed="true"]::after { background: var(--accent); }
 .thinker[aria-pressed="true"] .thinker-text { text-decoration-color: var(--link-underline); text-underline-offset: 3px; }
 /* Section labels: upright and bold, as the Map's index sets its headings. */
 .thinker.thinker-group { font-style: normal; font-weight: 700; color: var(--ink); }
 .thinker-group .thinker-name::after { font-weight: 700; }
 .thinker-group[aria-pressed="true"] .thinker-name { font-weight: 700; -webkit-text-stroke: 0; }
-.thinker-group[aria-pressed="true"]::after { background: var(--accent2); }
+.thinker-group[aria-pressed="true"]::after { background: var(--accent); }
 .version-num { font-variant-numeric: normal; }
 .version-title { font-family: var(--sans); font-size: .9rem; font-weight: 500; letter-spacing: .02em; line-height: 1.4; padding-top: .2em; }
 .thinker.version::after { margin-top: .7em; }
@@ -1240,7 +1241,7 @@ h1 { font-weight: 700; line-height: 1.02; letter-spacing: -.005em; font-size: cl
 @media (min-width: 901px) {
   .masthead { position: fixed; }
   body.is-reading::before {
-    content: ""; position: fixed; left: 0; right: 0; top: 0; height: 8.5rem; z-index: 2; pointer-events: none;
+    content: ""; position: fixed; left: 0; right: 0; top: 0; height: 9.5rem; z-index: 2; pointer-events: none;
     background: linear-gradient(to bottom, var(--bg) 0, var(--bg) 60%, color-mix(in srgb, var(--bg) 0%, transparent) 100%);
   }
   body.is-reading .masthead { z-index: 3; }
