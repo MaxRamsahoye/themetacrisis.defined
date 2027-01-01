@@ -77,6 +77,7 @@ function setFavicon(theme){
     mapOn = localStorage.getItem('site-map') === 'on';
     if (localStorage.getItem('site-underlines') === 'colour') document.documentElement.classList.remove('plain-links');
     if (localStorage.getItem('site-align') === 'centre') document.documentElement.classList.remove('left-text');
+    if (localStorage.getItem('site-accent') === 'red') document.documentElement.classList.add('red-accent');
   } catch (e) {}
   if (!mapOn) document.documentElement.classList.add('map-intro');
 })();
@@ -179,6 +180,9 @@ function setFavicon(theme){
    for highlights. */
 :root[data-theme="light"] { --accent: #16a34a; --link-underline: #9a988e; }
 :root[data-theme="dark"], :root[data-theme="black"] { --accent: #d9b45a; --link-underline: #6d6b64; }
+/* The accent switch (C): green on white and yellow on black, or the crimson on both. */
+:root.red-accent[data-theme="light"] { --accent: #B0102E; }
+:root.red-accent[data-theme="black"] { --accent: #E8364F; }
 :root[data-theme="midnight"] { --accent: #8cc4f5; --link-underline: #5d6a8a; }
 :root[data-theme="red"] { --accent: #ffb3bf; --link-underline: #d98a98; }
 :root { --hl: color-mix(in srgb, var(--accent) 22%, var(--bg)); }
@@ -921,7 +925,7 @@ h1 {
 }
 /* The map and dominoes switches: left of the i (and of the article button,
    when it shows). Switched off, the icon dims and a stroke crosses it. */
-.align-toggle, .ul-toggle, .map-toggle, .dominoes-toggle {
+.accent-toggle, .align-toggle, .ul-toggle, .map-toggle, .dominoes-toggle {
   position: fixed; top: 1.25rem; z-index: 10; width: 2.5rem; height: 2.5rem;
   display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%;
   background: transparent; color: var(--ink); transition: color .2s ease;
@@ -930,8 +934,13 @@ h1 {
 .dominoes-toggle { right: 8.75rem; display: none; }  /* the books are hidden */
 .no-article .map-toggle { right: 3.75rem; }
 /* Left of the map switch: the underline switch. */
-.ul-toggle { right: 11.25rem; }
-.no-article .ul-toggle { right: 8.75rem; }
+.ul-toggle { right: 13.75rem; }
+.no-article .ul-toggle { right: 11.25rem; }
+/* Right of the underline switch: the accent colour, shown as a swatch
+   (pressed: the crimson). */
+.accent-toggle { right: 11.25rem; }
+.no-article .accent-toggle { right: 8.75rem; }
+.accent-toggle .swatch { fill: var(--accent); stroke: none; transition: fill .3s ease; }
 /* Between the underline switch (leftmost) and the map: the text alignment (pressed: left-aligned). */
 .align-toggle { right: 8.75rem; }
 .no-article .align-toggle { right: 6.25rem; }
@@ -959,10 +968,10 @@ html.left-text .orgs-list { justify-content: flex-start; }
 .ul-toggle[aria-pressed="false"] { opacity: .6; }
 .ul-toggle[aria-pressed="false"]:hover { opacity: 1; }
 .no-article .dominoes-toggle { right: 6.25rem; }
-.align-toggle:hover, .ul-toggle:hover, .map-toggle:hover, .dominoes-toggle:hover { color: var(--ink); }
-.align-toggle:focus-visible, .ul-toggle:focus-visible, .map-toggle:focus-visible, .dominoes-toggle:focus-visible { outline: 2px solid var(--ink-soft); outline-offset: 3px; }
-.align-toggle svg, .ul-toggle svg, .map-toggle svg, .dominoes-toggle svg { width: 1.15rem; height: 1.15rem; fill: none; stroke: currentColor; stroke-width: 1.4px; stroke-linejoin: miter; overflow: visible; }
-.align-toggle svg *, .ul-toggle svg *, .map-toggle svg *, .dominoes-toggle svg * { vector-effect: non-scaling-stroke; }
+.accent-toggle:hover, .align-toggle:hover, .ul-toggle:hover, .map-toggle:hover, .dominoes-toggle:hover { color: var(--ink); }
+.accent-toggle:focus-visible, .align-toggle:focus-visible, .ul-toggle:focus-visible, .map-toggle:focus-visible, .dominoes-toggle:focus-visible { outline: 2px solid var(--ink-soft); outline-offset: 3px; }
+.accent-toggle svg, .align-toggle svg, .ul-toggle svg, .map-toggle svg, .dominoes-toggle svg { width: 1.15rem; height: 1.15rem; fill: none; stroke: currentColor; stroke-width: 1.4px; stroke-linejoin: miter; overflow: visible; }
+.accent-toggle svg *, .align-toggle svg *, .ul-toggle svg *, .map-toggle svg *, .dominoes-toggle svg * { vector-effect: non-scaling-stroke; }
 .dominoes-toggle .fill { fill: currentColor; stroke: none; }
 .map-toggle .off, .dominoes-toggle .off { display: none; }
 .map-toggle[aria-pressed="false"] .off, .dominoes-toggle[aria-pressed="false"] .off { display: inline; }
@@ -1022,15 +1031,15 @@ html.map-outro #topo { transition: opacity 2.4s ease, visibility 0s linear 2.4s;
 #cue-right { right: 1rem; top: 50%; transform: translateY(-50%); }
 #cue-top { right: 3.75rem; top: 1.25rem; }  /* left of the theme switch, which stays */
 #cue-top svg circle { fill: var(--bg); }
-.thinkers, .versions, .theme-toggle, .info-toggle, .map-toggle, .ul-toggle, .align-toggle, .dominoes-toggle, .article-toggle, .view-switch { transition: opacity .6s ease, color .2s ease; }
+.thinkers, .versions, .theme-toggle, .info-toggle, .map-toggle, .ul-toggle, .align-toggle, .accent-toggle, .dominoes-toggle, .article-toggle, .view-switch { transition: opacity .6s ease, color .2s ease; }
 html.menus-auto .layout.is-article .thinkers { opacity: 1; }
 html.menus-auto.hide-left .layout .thinkers,
 html.menus-auto.hide-right .layout .versions,
-html.menus-auto.hide-top .map-toggle, html.menus-auto.hide-top .dominoes-toggle, html.menus-auto.hide-top .ul-toggle, html.menus-auto.hide-top .align-toggle,
+html.menus-auto.hide-top .map-toggle, html.menus-auto.hide-top .dominoes-toggle, html.menus-auto.hide-top .ul-toggle, html.menus-auto.hide-top .align-toggle, html.menus-auto.hide-top .accent-toggle,
 html.menus-auto.hide-top .article-toggle { opacity: 0; pointer-events: none; }
 html.menus-auto.hide-left #cue-left,
 html.menus-auto.hide-top #cue-top { opacity: 1; pointer-events: auto; }
-html.waking-top .map-toggle, html.waking-top .ul-toggle, html.waking-top .align-toggle, html.waking-top .article-toggle { pointer-events: none; }
+html.waking-top .map-toggle, html.waking-top .ul-toggle, html.waking-top .align-toggle, html.waking-top .accent-toggle, html.waking-top .article-toggle { pointer-events: none; }
 html.menus-auto.hide-right:has(.versions:not(.is-empty)) #cue-right { opacity: 1; pointer-events: auto; }
 
 /* The cycling clock above the numerals: the ring fills (and the hand turns)
@@ -1171,7 +1180,7 @@ h1 { font-weight: 700; line-height: 1.02; letter-spacing: -.005em; font-size: cl
 .essay-models a.model-name { color: var(--accent2); text-decoration-color: color-mix(in srgb, var(--accent2) 45%, transparent); }
 
 /* The press: a squeeze and an expanding ring in the theme's accent. */
-.theme-toggle.pressed, .info-toggle.pressed, .article-toggle.pressed, .map-toggle.pressed, .ul-toggle.pressed, .align-toggle.pressed, .dominoes-toggle.pressed { color: var(--accent); }
+.theme-toggle.pressed, .info-toggle.pressed, .article-toggle.pressed, .map-toggle.pressed, .ul-toggle.pressed, .align-toggle.pressed, .accent-toggle.pressed, .dominoes-toggle.pressed { color: var(--accent); }
 .pressed svg { animation: press-squeeze .32s ease; }
 .pressed::after { content: ''; position: absolute; inset: .1rem; border-radius: 50%; border: 1.4px solid currentColor; pointer-events: none; animation: press-ring .55s ease-out forwards; }
 @keyframes press-squeeze { 0% { scale: 1; } 35% { scale: .78; } 100% { scale: 1; } }
@@ -1252,6 +1261,9 @@ h1 { font-weight: 700; line-height: 1.02; letter-spacing: -.005em; font-size: cl
 </button>
 <button class="align-toggle" id="align-toggle" type="button" aria-pressed="true" aria-keyshortcuts="L" aria-label="Left-aligned text" title="Left-aligned text (L)">
   <svg viewBox="0 0 100 100" aria-hidden="true"><line x1="14" y1="22" x2="86" y2="22"/><line x1="14" y1="40" x2="62" y2="40"/><line x1="14" y1="58" x2="80" y2="58"/><line x1="14" y1="76" x2="54" y2="76"/></svg>
+</button>
+<button class="accent-toggle" id="accent-toggle" type="button" aria-pressed="false" aria-keyshortcuts="C" aria-label="Crimson accent colour" title="Accent colour (C)">
+  <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="36"/><circle class="swatch" cx="50" cy="50" r="24"/></svg>
 </button>
 <button class="ul-toggle" id="ul-toggle" type="button" aria-pressed="false" aria-keyshortcuts="U" aria-label="Coloured link underlines" title="Coloured underlines (U)">
   <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M32 14 V48 A18 18 0 0 0 68 48 V14"/><line class="rule" x1="22" y1="86" x2="78" y2="86"/></svg>
@@ -1598,10 +1610,10 @@ var Piano = (function(){
     if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
     var t = e.target;
     if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
-    // T theme, M map, U underlines, L alignment, I about, A article, V the other view.
+    // T theme, M map, U underlines, C accent, L alignment, I about, A article, V the other view.
     var k = e.key.toLowerCase();
     if (k === 't') { toggleTheme(); return; }
-    var id = { m: 'map-toggle', u: 'ul-toggle', l: 'align-toggle', i: 'info-toggle', a: 'article-toggle', v: 'view-switch' }[k];
+    var id = { m: 'map-toggle', u: 'ul-toggle', l: 'align-toggle', c: 'accent-toggle', i: 'info-toggle', a: 'article-toggle', v: 'view-switch' }[k];
     var el = id && document.getElementById(id);
     if (el && getComputedStyle(el).display !== 'none') { e.preventDefault(); el.click(); }
   });
@@ -2339,7 +2351,7 @@ function Chain(row){
       root.classList.add('hide-' + k);
     }, DELAY);
   }
-  var BOX = { left: '.thinkers', right: '.versions', top: '.theme-toggle, .map-toggle, .ul-toggle, .align-toggle, .dominoes-toggle, .article-toggle, #cue-top' };
+  var BOX = { left: '.thinkers', right: '.versions', top: '.theme-toggle, .map-toggle, .ul-toggle, .align-toggle, .accent-toggle, .dominoes-toggle, .article-toggle, #cue-top' };
   function focusIn(k){ var a = document.activeElement; return !!(a && a.closest && a.closest(BOX[k]) && a.matches(':focus-visible')); }
   // Which parts of the screen the pointer is in: left or right of the text
   // column, or the top-right corner over the icons.
@@ -2454,6 +2466,18 @@ document.getElementById('view-switch').addEventListener('click', function(e){
   });
 })();
 
+// The accent switch: green (white theme) and yellow (black), or crimson on both.
+(function(){
+  var root = document.documentElement, btn = document.getElementById('accent-toggle');
+  btn.setAttribute('aria-pressed', String(root.classList.contains('red-accent')));
+  btn.addEventListener('click', function(){
+    var red = !root.classList.contains('red-accent');
+    root.classList.toggle('red-accent', red);
+    btn.setAttribute('aria-pressed', String(red));
+    try { localStorage.setItem('site-accent', red ? 'red' : 'default'); } catch (e) {}
+  });
+})();
+
 // The alignment switch: text left-aligned (on, the default) or centred.
 (function(){
   var root = document.documentElement, btn = document.getElementById('align-toggle');
@@ -2468,7 +2492,7 @@ document.getElementById('view-switch').addEventListener('click', function(e){
 
 // Hover notes: each switch's title becomes a note beneath it (the key in
 // brackets), in place of the browser's slower tooltip.
-['align-toggle', 'ul-toggle', 'map-toggle', 'article-toggle', 'theme-toggle', 'info-toggle', 'view-switch'].forEach(function(id){
+['align-toggle', 'accent-toggle', 'ul-toggle', 'map-toggle', 'article-toggle', 'theme-toggle', 'info-toggle', 'view-switch'].forEach(function(id){
   var el = document.getElementById(id);
   if (!el || !el.title) return;
   var tip = document.createElement('span');
@@ -2477,7 +2501,7 @@ document.getElementById('view-switch').addEventListener('click', function(e){
 });
 
 // The press on the top-right icons: a squeeze and a ring in the accent.
-['theme-toggle', 'info-toggle', 'article-toggle', 'map-toggle', 'ul-toggle', 'align-toggle', 'dominoes-toggle'].forEach(function(id){
+['theme-toggle', 'info-toggle', 'article-toggle', 'map-toggle', 'ul-toggle', 'align-toggle', 'accent-toggle', 'dominoes-toggle'].forEach(function(id){
   var el = document.getElementById(id);
   if (el) el.addEventListener('click', function(){ el.classList.remove('pressed'); void el.offsetWidth; el.classList.add('pressed'); setTimeout(function(){ el.classList.remove('pressed'); }, 600); });
 });
