@@ -930,11 +930,11 @@ h1 {
 .dominoes-toggle { right: 8.75rem; display: none; }  /* the books are hidden */
 .no-article .map-toggle { right: 3.75rem; }
 /* Left of the map switch: the underline switch. */
-.ul-toggle { right: 8.75rem; }
-.no-article .ul-toggle { right: 6.25rem; }
-/* Left of the underline switch: the text alignment (pressed: left-aligned). */
-.align-toggle { right: 11.25rem; }
-.no-article .align-toggle { right: 8.75rem; }
+.ul-toggle { right: 11.25rem; }
+.no-article .ul-toggle { right: 8.75rem; }
+/* Between the underline switch (leftmost) and the map: the text alignment (pressed: left-aligned). */
+.align-toggle { right: 8.75rem; }
+.no-article .align-toggle { right: 6.25rem; }
 .align-toggle[aria-pressed="false"] { opacity: .6; }
 .align-toggle[aria-pressed="false"]:hover { opacity: 1; }
 /* Left-aligned text (the default): the path, title, definition and source
@@ -1094,6 +1094,10 @@ html.intro-rest body > *:not(#topo):not(#loader) { animation: intro-fade 1s ease
 .view-switch:focus-visible { outline: 2px solid var(--ink-soft); outline-offset: 3px; }
 .view-switch svg { width: 1.15rem; height: 1.15rem; fill: none; stroke: currentColor; stroke-width: 1.4px; overflow: visible; }
 .view-switch svg * { vector-effect: non-scaling-stroke; }
+/* The tour's replay, left of the view switch (placed by script), in the same pill. */
+.tour-button { border: 0; font: inherit; font-family: var(--sans); font-size: .9rem; font-weight: 500; letter-spacing: .02em; cursor: pointer; }
+.tour-button svg .fill { fill: currentColor; stroke: none; }
+@media (max-width: 900px), (hover: none) { .tour-button { display: none; } }  /* the tour runs on desktop only */
 
 /* A category's theorists, in the right menu: names alone, no numerals. */
 .version.is-member .version-label { grid-template-columns: auto; }
@@ -1268,6 +1272,7 @@ h1 { font-weight: 700; line-height: 1.02; letter-spacing: -.005em; font-size: cl
   <svg class="i-red" viewBox="-3.7 -3.7 107.3 107.3" aria-hidden="true"><circle class="fill" cx="50" cy="50" r="30"/></svg>
   <svg class="i-midnight" viewBox="-2.8 4.7 98.6 98.6" aria-hidden="true"><path d="M40.3 18.4 A36 36 0 1 0 81.6 59.7 A30 30 0 0 1 40.3 18.4 Z"/><path class="fill" d="M72 21 L75.2 28.8 L83 32 L75.2 35.2 L72 43 L68.8 35.2 L61 32 L68.8 28.8 Z"/></svg>
 </button>
+<button class="view-switch tour-button" id="tour-button" type="button" aria-label="Play the site tutorial"><span class="view-switch-label">Site tutorial</span><svg viewBox="0 0 100 100" aria-hidden="true"><path class="fill" d="M30 16 L84 50 L30 84 Z"/></svg></button>
 <a class="view-switch" id="view-switch" href="alt/" aria-label="Switch to the alternative view" aria-keyshortcuts="V" title="Alternative view (V)"><span class="view-switch-label">Alternative view</span><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="10" y="18" width="22" height="64"/><rect x="39" y="18" width="22" height="64"/><rect x="68" y="18" width="22" height="64"/></svg></a>
 
 <header class="masthead">
@@ -2317,7 +2322,7 @@ function Chain(row){
   // Which parts of the screen the pointer is in: left or right of the text
   // column, or the top-right corner over the icons.
   function zones(x, y){
-    var r = panel.getBoundingClientRect(), dom = document.getElementById('align-toggle').getBoundingClientRect();
+    var r = panel.getBoundingClientRect(), dom = document.getElementById('ul-toggle').getBoundingClientRect();  // the leftmost icon
     // The right menu wakes only in a band around the numerals, so the way up
     // to the hamburger in the top-right corner doesn't open it.
     var list = document.getElementById('version-list').getBoundingClientRect();
@@ -2403,6 +2408,17 @@ document.getElementById('view-switch').addEventListener('click', function(e){
   e.preventDefault();
   location.href = 'alt/' + to;
 });
+
+// The tutorial button: sits just left of the view switch, and replays the
+// tour from About the Project (the ?tour address clears the record of it).
+(function(){
+  var btn = document.getElementById('tour-button'), sw = document.getElementById('view-switch');
+  function place(){ btn.style.right = (document.documentElement.clientWidth - sw.getBoundingClientRect().left + 10) + 'px'; }
+  place();
+  window.addEventListener('resize', place);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
+  btn.addEventListener('click', function(){ location.href = location.pathname + '?tour'; });
+})();
 
 // The underline switch: the links' underlines in crimson (on) or grey (off).
 (function(){
